@@ -1,0 +1,1 @@
+arm 1 grade 10x630/10 tip 650/ postR 6e+08 bore 120.65 lossy .2,19.1,90,-188,1.55 sheets none grid 0.5 liner 0 wand 1.2G clip 0.6G depth 420 post 188 spark .2: rise 0.66 ns peak 30 A | 0.025/3.3e+03 | 0.013/2.9e+03 | 0.0035/1.1e+03 | 0.0011/3.8e+02

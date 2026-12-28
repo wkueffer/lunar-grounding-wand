@@ -1,0 +1,41 @@
+Suit comes back at 110 kV
+  0 faults: 1 cases, 0 climb charged, 0 drained but held
+    still charged, stays off {'eyelet': 'open'} 112800 V
+    drained but told to stay off {'plasma': 320} 850 V
+  1 faults: 22 cases, 0 climb charged, 1 drained but held
+    CLIMBS CHARGED {'wand1': 'opens at 1 s', 'wand2': 'open'} 16580 V
+    CLIMBS CHARGED {'wand1': 'opens at 1 s', 'cup2': 'open'} 16580 V
+    CLIMBS CHARGED {'wand1': 'opens at 1 s', 'power': 'out'} 13780 V
+    CLIMBS CHARGED {'wand2': 'open', 'cup1': 'opens at 1 s'} 16580 V
+    CLIMBS CHARGED {'wand2': 'open', 'light1': 'stuck amber'} 2895 V
+    CLIMBS CHARGED {'wand2': 'open', 'plasma': 320} 32850 V
+    CLIMBS CHARGED {'cup1': 'opens at 1 s', 'cup2': 'open'} 16580 V
+    CLIMBS CHARGED {'cup1': 'opens at 1 s', 'power': 'out'} 13780 V
+    CLIMBS CHARGED {'cup2': 'open', 'light1': 'stuck amber'} 2895 V
+    CLIMBS CHARGED {'cup2': 'open', 'plasma': 320} 32850 V
+  2 faults: 216 cases, 10 climb charged, 18 drained but held
+Suit comes back at 10 kV
+  0 faults: 1 cases, 0 climb charged, 0 drained but held
+    still charged, stays off {'eyelet': 'open'} 12800 V
+    drained but told to stay off {'plasma': 320} 850 V
+  1 faults: 22 cases, 0 climb charged, 1 drained but held
+    CLIMBS CHARGED {'wand1': 'opens at 1 s', 'wand2': 'open'} 4128 V
+    CLIMBS CHARGED {'wand1': 'opens at 1 s', 'cup2': 'open'} 4128 V
+    CLIMBS CHARGED {'wand1': 'opens at 1 s', 'power': 'out'} 1328 V
+    CLIMBS CHARGED {'wand2': 'open', 'cup1': 'opens at 1 s'} 4128 V
+    CLIMBS CHARGED {'wand2': 'open', 'light1': 'stuck amber'} 2895 V
+    CLIMBS CHARGED {'wand2': 'open', 'plasma': 320} 32850 V
+    CLIMBS CHARGED {'cup1': 'opens at 1 s', 'cup2': 'open'} 4128 V
+    CLIMBS CHARGED {'cup1': 'opens at 1 s', 'power': 'out'} 1328 V
+    CLIMBS CHARGED {'cup2': 'open', 'light1': 'stuck amber'} 2895 V
+    CLIMBS CHARGED {'cup2': 'open', 'plasma': 320} 32850 V
+  2 faults: 216 cases, 10 climb charged, 22 drained but held
+Suit comes back at 2 kV
+  0 faults: 1 cases, 0 climb charged, 0 drained but held
+    still charged, stays off {'eyelet': 'open'} 4800 V
+    drained but told to stay off {'power': 'out'} 95 V
+    drained but told to stay off {'plasma': 320} 850 V
+  1 faults: 22 cases, 0 climb charged, 2 drained but held
+    CLIMBS CHARGED {'wand2': 'open', 'plasma': 320} 32850 V
+    CLIMBS CHARGED {'cup2': 'open', 'plasma': 320} 32850 V
+  2 faults: 216 cases, 2 climb charged, 54 drained but held

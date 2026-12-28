@@ -1,0 +1,34 @@
+Plasma current into the suit, wand seated, 2.4 gigaohm
+0 nA                                                       suit at 4 s    100 V | under 100 V at   4.0 s | at 60 s       0 V | green 3.62 s, 135 V
+28 nA                                                      suit at 4 s    179 V | under 100 V at  19.0 s | at 60 s      95 V | green 3.68 s, 205 V
+50 nA                                                      suit at 4 s    222 V | under 100 V at   never | at 60 s     170 V | green 3.77 s, 239 V
+70 nA                                                      suit at 4 s    280 V | under 100 V at   never | at 60 s     238 V | green 3.82 s, 292 V
+105 nA                                                     suit at 4 s    361 V | under 100 V at   never | at 60 s     333 V | green 3.98 s, 362 V
+137 nA                                                     suit at 4 s    433 V | under 100 V at   never | at 60 s     407 V | green 4.21 s, 425 V
+155 nA                                                     suit at 4 s    483 V | under 100 V at   never | at 60 s     449 V | green 4.32 s, 464 V
+190 nA                                                     suit at 4 s    566 V | under 100 V at   never | at 60 s     536 V | green 5.27 s, 542 V
+200 nA                                                     suit at 4 s    587 V | under 100 V at   never | at 60 s     557 V | green never
+320 nA                                                     suit at 4 s    876 V | under 100 V at   never | at 60 s     849 V | green never
+1200 nA                                                    suit at 4 s   2996 V | under 100 V at   never | at 60 s    2969 V | green never
+Same, path drifted to 5.5 gigaohm
+0 nA, 5.5 gigaohm                                          suit at 4 s   2992 V | under 100 V at   8.8 s | at 60 s       0 V | green 6.07 s, 522 V
+28 nA, 5.5 gigaohm                                         suit at 4 s   3142 V | under 100 V at   never | at 60 s     182 V | green 6.23 s, 615 V
+70 nA, 5.5 gigaohm                                         suit at 4 s   3368 V | under 100 V at   never | at 60 s     455 V | green 6.55 s, 752 V
+137 nA, 5.5 gigaohm                                        suit at 4 s   3727 V | under 100 V at   never | at 60 s     833 V | green 7.36 s, 972 V
+155 nA, 5.5 gigaohm                                        suit at 4 s   3824 V | under 100 V at   never | at 60 s     930 V | green 7.74 s, 1031 V
+Two things wrong at once, 155 nA
+lamp dead, 5.5 gigaohm, 155 nA                             suit at 4 s   3989 V | under 100 V at   never | at 60 s    1008 V | green 7.70 s, 1189 V
+lamp wire open, 5.5 gigaohm, 155 nA                        suit at 4 s   4505 V | under 100 V at   never | at 60 s    1163 V | green 8.46 s, 1522 V
+Smallest suit voltage that can make the lamp blink once
+  strikes at 65 V: 2376 V
+  strikes at 90 V: 3290 V
+  strikes at 150 V: 5489 V
+Lamp strike and go-out voltage, time to 100 V
+  65/50 V: 3.81 s
+  90/60 V: 4.01 s
+  120/60 V: 4.65 s
+  150/100 V: 5.05 s
+  150/60 V: 5.27 s
+  gap between blinks first passes 20 ms at 0.91 s
+  gap between blinks first passes 50 ms at 1.40 s
+  gap between blinks first passes 100 ms at 1.72 s

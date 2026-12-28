@@ -1,0 +1,20 @@
+import os as _os; ROOT_=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))   # the repository folder
+import re,glob,subprocess,sys,os,zipfile
+P=sys.argv[1] if len(sys.argv)>1 else ROOT_+'/package-src/pkg'
+import openpyxl
+T={}
+for r,_,fs in os.walk(P):
+    for f in fs:
+        p=os.path.join(r,f); k=p[len(P)+1:]
+        if f.endswith('.pdf'): T[k]=subprocess.run(['pdftotext','-layout',p,'-'],capture_output=True,text=True).stdout
+        elif f.endswith('.xlsx'):
+            wb=openpyxl.load_workbook(p,data_only=False); T[k]='\n'.join(f'[{ws.title}!{c.coordinate}] {c.value}' for ws in wb for row in ws.iter_rows() for c in row if isinstance(c.value,str))
+        elif f.endswith(('.md','.py','.sh','.txt','.csv')): T[k]=open(p,errors='replace').read()
+pats={'old numbers':r'(?<![\d.])4\.7 (mA|if)|0\.94 mA|1\.2 to 4\.9|0\.35 to 0\.75|0\.7 to 1\.3|8 to 15 times|7 to 8 mA|2\.8 to 4\.9|2\.1 to 4\.6|\b12 runs|[Tt]welve runs|up to 1\.3 mA|5\.4 percent|11 to 15 times|4\.6 or 14','short runs':r'25 ns','old files':r'er20long|h50long|(?<![\w])long_\.','placeholders':r'\b(FOAM|WIDE3|WIDE17|SIDE) mA|\bSIDE\b|TODO|XXX','dashes':'[\u2013\u2014]','private':r'/Users/|/private/|walle3|zoom\.us|passcode|gmail','emoji':'[\U0001F300-\U0001FAFF]'}
+for n,p in pats.items():
+    for k,t in sorted(T.items()):
+        for m in re.finditer(p,t): print(n,'|',k,'|',t[max(0,m.start()-80):m.end()+60].replace('\n',' '))
+for k,t in T.items():
+    if k.startswith(('supplement','submission')):
+        for m in re.finditer(r'\b[Jj]udge|review/|coach',t): print('tone |',k,'|',t[max(0,m.start()-60):m.end()+60].replace('\n',' '))
+print(len(T),'files read')

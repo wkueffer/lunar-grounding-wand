@@ -1,0 +1,20 @@
+nominal                  3.62 s, suit 135 V, 1 s later 76 V
+28 nA                    3.68 s, suit 205 V, 1 s later 155 V
+155 nA                   4.32 s, suit 464 V, 1 s later 454 V
+strike 65/50             3.62 s, suit 119 V, 1 s later 62 V
+strike 150/100           3.62 s, suit 177 V, 1 s later 111 V
+150 kV                   3.76 s, suit 147 V, 1 s later 85 V
+5.5 G                    6.07 s, suit 522 V, 1 s later 252 V
+5.5 G 28 nA              6.23 s, suit 615 V, 1 s later 382 V
+5.5 G 155 nA             7.74 s, suit 1031 V, 1 s later 970 V
+lamp dead                3.61 s, suit 290 V, 1 s later 208 V
+lamp dead 28 nA          3.68 s, suit 359 V, 1 s later 286 V
+lamp dead 155 nA         4.33 s, suit 665 V, 1 s later 636 V
+lamp dead 5.5 G 28 nA    6.22 s, suit 792 V, 1 s later 547 V
+400 pF 28 nA             6.40 s, suit 289 V, 1 s later 196 V
+100 pF 28 nA             2.34 s, suit 153 V, 1 s later 139 V
+lamp wire open 28 nA     3.72 s, suit 663 V, 1 s later 469 V
+lamp wire open 155 nA    4.77 s, suit 991 V, 1 s later 884 V
+rod bridged 28 nA        2.52 s, suit 112 V, 1 s later 102 V
+300 V clamp short 28 nA  3.69 s, suit 120 V, 1 s later 74 V
+150 kV 155 nA            4.52 s, suit 466 V, 1 s later 449 V

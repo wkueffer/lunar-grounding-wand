@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this design, its code or its data, please cite it."
+title: "Lunar grounding wand and cup: design, models and data"
+type: software
+authors:
+  - family-names: Kueffer
+    given-names: Walter
+license: Apache-2.0
+url: "https://centradiant.space/lunar/grounding"
+repository-code: "https://github.com/wkueffer/lunar-grounding-wand"
+date-released: "2026-12-28"
+abstract: "A resistive wand and a foam-lined metal cup meant to drain a spacesuit charged to 110 kV before the astronaut touches a lunar lander. Calculated and simulated only: nothing has been built or measured."
+keywords: [lunar, spacesuit charging, electrostatic discharge, spacecraft charging, FDTD, CadQuery, open hardware, NASA challenge]

@@ -1,0 +1,255 @@
+{
+ "cup-shell": {
+  "cm3": 752.765,
+  "mat": "al",
+  "g": 2032.47,
+  "make": "stock tube, deburr, drill 3 holes 4.5",
+  "box": [
+   127.0,
+   127.0,
+   609.6
+  ]
+ },
+ "angle-clip": {
+  "cm3": 2.702,
+  "mat": "al",
+  "g": 7.29,
+  "make": "cut 25 long from 20 x 20 x 3 angle; wall leg tap M4, plate leg drill 4.5",
+  "box": [
+   20.0,
+   25.0,
+   20.0
+  ]
+ },
+ "end-plate": {
+  "cm3": 39.469,
+  "mat": "al",
+  "g": 106.57,
+  "make": "cut disc, drill; tap 2.5 holes M3 and 3.3 holes M4",
+  "box": [
+   127.0,
+   127.0,
+   3.2
+  ]
+ },
+ "base-board": {
+  "cm3": 10.769,
+  "mat": "g10",
+  "g": 19.92,
+  "make": "FR4 or G-10CR copper clad front, 3 notches for the angle clips",
+  "box": [
+   98.0,
+   96.2,
+   1.6
+  ]
+ },
+ "post-socket": {
+  "cm3": 8.748,
+  "mat": "peek",
+  "g": 11.55,
+  "make": "print",
+  "box": [
+   40.2,
+   40.2,
+   12.1
+  ]
+ },
+ "post-tube": {
+  "cm3": 11.686,
+  "mat": "g10",
+  "g": 21.62,
+  "make": "cut tube",
+  "box": [
+   15.9,
+   15.9,
+   164.0
+  ]
+ },
+ "contact-pad": {
+  "cm3": 1.662,
+  "mat": "silicone",
+  "g": 2.24,
+  "make": "molded resistive silicone cap (bench: thin printed flexible cap, brushed carbon coat)",
+  "box": [
+   16.0,
+   16.0,
+   24.0
+  ]
+ },
+ "aiming-cone": {
+  "cm3": 7.68,
+  "mat": "peek",
+  "g": 10.14,
+  "make": "print",
+  "box": [
+   50.3,
+   50.3,
+   38.2
+  ]
+ },
+ "foam-lining": {
+  "cm3": 3125.955,
+  "mat": "foam",
+  "g": 250.08,
+  "make": "one 19.1 sheet rolled into the bore, 3 pockets at the rear",
+  "box": [
+   120.7,
+   120.7,
+   518.0
+  ]
+ },
+ "collar": {
+  "cm3": 332.941,
+  "mat": "peek",
+  "g": 439.48,
+  "make": "print",
+  "box": [
+   196.7,
+   196.7,
+   120.1
+  ]
+ },
+ "centering-guide": {
+  "cm3": 128.896,
+  "mat": "peek",
+  "g": 170.14,
+  "make": "print or mill; saw six slits for the latch fingers",
+  "box": [
+   118.5,
+   118.5,
+   204.0
+  ]
+ },
+ "dust-petals": {
+  "cm3": 13.478,
+  "mat": "polyimide",
+  "g": 19.14,
+  "make": "cut film 0.5, use two layers turned 15 degrees",
+  "box": [
+   187.4,
+   187.4,
+   0.5
+  ]
+ },
+ "petal-keeper": {
+  "cm3": 11.388,
+  "mat": "peek",
+  "g": 15.03,
+  "make": "print",
+  "box": [
+   187.5,
+   187.5,
+   3.6
+  ]
+ },
+ "mount-standoff": {
+  "cm3": 3.02,
+  "mat": "g10",
+  "g": 5.59,
+  "make": "cut G10 rod 11.3, cope one end to the shell, bond",
+  "box": [
+   11.3,
+   34.2,
+   11.3
+  ]
+ },
+ "lamp-box": {
+  "cm3": 65.702,
+  "mat": "peek",
+  "g": 86.73,
+  "make": "print",
+  "box": [
+   110.0,
+   92.5,
+   42.0
+  ]
+ },
+ "lamp-hood": {
+  "cm3": 29.541,
+  "mat": "peek",
+  "g": 38.99,
+  "make": "print in black; 23 window for the neon lamp, 8 hole for the green light",
+  "box": [
+   110.0,
+   70.0,
+   43.0
+  ]
+ },
+ "rod-tube": {
+  "cm3": 51.304,
+  "mat": "g10",
+  "g": 94.91,
+  "make": "cut tube",
+  "box": [
+   15.9,
+   15.9,
+   720.0
+  ]
+ },
+ "resistive-tip": {
+  "cm3": 2.472,
+  "mat": "cfpeek",
+  "g": 3.46,
+  "make": "thin PEEK cap with a resistive skin (bench: thin print, brushed carbon coat), bonded",
+  "box": [
+   15.9,
+   15.9,
+   48.0
+  ]
+ },
+ "latch-ridge": {
+  "cm3": 0.338,
+  "mat": "peek",
+  "g": 0.45,
+  "make": "print or turn, bond on the rod",
+  "box": [
+   19.1,
+   19.1,
+   6.1
+  ]
+ },
+ "guard-disc": {
+  "cm3": 89.464,
+  "mat": "peek",
+  "g": 118.09,
+  "make": "print; its rear plug holds 60 of the rod inside the grip",
+  "box": [
+   100.1,
+   100.1,
+   62.0
+  ]
+ },
+ "grip": {
+  "cm3": 69.672,
+  "mat": "g10",
+  "g": 128.89,
+  "make": "cut tube",
+  "box": [
+   38.1,
+   38.1,
+   200.0
+  ]
+ },
+ "clip-sleeve": {
+  "cm3": 30.482,
+  "mat": "g10",
+  "g": 56.39,
+  "make": "cut 3/4 x 5/8 tube, fill with cryogenic epoxy",
+  "box": [
+   19.1,
+   19.1,
+   350.0
+  ]
+ },
+ "lead": {
+  "cm3": 214.07,
+  "mat": "lead",
+  "g": 288.99,
+  "make": "silicone insulated lead, carbon core, 17.5, includes 140 inside the grip",
+  "box": [
+   17.5,
+   17.5,
+   890.0
+  ]
+ }
+}

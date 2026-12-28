@@ -1,0 +1,6 @@
+# For the analysis, the workbooks and the figures (any Python from 3.11)
+numpy
+scipy
+matplotlib
+openpyxl
+pillow

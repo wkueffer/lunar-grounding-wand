@@ -1,0 +1,30 @@
+nominal                                t100 4.01 flashes 149 last 2.41 board max 492 tube fires 0 suit at 60 s 0.0
+old: 1 gigaohm at the lamp only        t100 3.97 flashes 150 last 2.51 board max 495 tube fires 0 suit at 60 s 0.0
+strike 65/50                           t100 3.81 flashes 298 last 2.54 board max 475 tube fires 0 suit at 60 s 0.0
+strike 150/100                         t100 5.05 flashes 88 last 2.3 board max 540 tube fires 0 suit at 60 s 0.0
+100 kV                                 t100 3.99 flashes 135 last 2.31 board max 454 tube fires 0 suit at 60 s 0.0
+150 kV                                 t100 4.34 flashes 204 last 2.32 board max 645 tube fires 0 suit at 60 s 0.0
+CS 100 pF                              t100 2.01 flashes 73 last 1.11 board max 467 tube fires 0 suit at 60 s 0.0
+CS 400 pF                              t100 7.99 flashes 301 last 5.05 board max 508 tube fires 0 suit at 60 s 0.0
+path 5.5 G                             t100 8.78 flashes 148 last 5.42 board max 265 tube fires 0 suit at 60 s 0.0
+lamp dead                              t100 8.72 flashes 0 last None board max 651 tube fires 0 suit at 60 s 0.0
+lamp dead, 5.5 G                       t100 12.58 flashes 0 last None board max 452 tube fires 0 suit at 60 s 0.0
+lamp dead, 5.5 G, board bleed open     t100 18.56 flashes 0 last None board max 454 tube fires 0 suit at 60 s 2.9
+board bleed open                       t100 3.95 flashes 151 last 3.09 board max 495 tube fires 0 suit at 60 s 0.6
+lamp bleed open                        t100 4.01 flashes 150 last 2.61 board max 492 tube fires 0 suit at 60 s 0.6
+10 M or lamp wire open                 t100 8.54 flashes 0 last None board max 1004 tube fires 42 suit at 60 s 0.0
+10 M open, 5.5 G                       t100 12.26 flashes 0 last None board max 1002 tube fires 40 suit at 60 s 0.0
+10 M open, 150 kV                      t100 8.55 flashes 0 last None board max 1006 tube fires 59 suit at 60 s 0.0
+10 M open, gas tube fires at 1200      t100 8.46 flashes 0 last None board max 1204 tube fires 30 suit at 60 s 0.0
+10 M open, OLD design                  t100 None flashes 0 last None board max 19298 tube fires 0 suit at 60 s 19298.2
+rod bridged                            t100 1.99 flashes 149 last 1.42 board max 864 tube fires 0 suit at 60 s 0.0
+rod and post bridged                   t100 1.09 flashes 119 last 0.61 board max 1005 tube fires 9 suit at 60 s 0.0
+rod bridged 150 kV                     t100 2.05 flashes 191 last 1.57 board max 1002 tube fires 4 suit at 60 s 0.0
+rod+post bridged 150 kV                t100 1.1 flashes 138 last 0.67 board max 1012 tube fires 20 suit at 60 s 0.0
+board tube missing                     t100 4.01 flashes 149 last 2.41 board max 492 tube fires 0 suit at 60 s 0.0
+28 nA                                  t100 18.96 flashes 149 last 2.26 board max 492 tube fires 0 suit at 60 s 95.3
+155 nA                                 t100 None flashes 183 last 59.6 board max 492 tube fires 0 suit at 60 s 448.9
+lifted at 1 keeps 13882
+lifted at 2 keeps 1811
+lifted at 3 keeps 293
+suit at last blink 824

@@ -1,0 +1,7 @@
+# For everything in cad/ and package-src/regbuild.py. Use Python 3.12 in its own environment: python3.12 -m venv .venv && .venv/bin/pip install -r requirements-cad.txt
+cadquery==2.8.0
+matplotlib
+openpyxl
+numpy
+scipy
+pillow

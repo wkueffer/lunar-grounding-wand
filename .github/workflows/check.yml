@@ -1,0 +1,27 @@
+# Recompute the entry's figures on a clean machine, so "anyone can rerun it" is tested on every change.
+name: Check the numbers
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: No private paths or meeting links
+        run: '! grep -rnIE "/Users/[a-z]|zoom\.us/|@gmail\.com" --exclude-dir=.git --exclude=check.yml --exclude=stale.py .'
+      - name: Recompute the figures
+        run: python3 package-src/code/reproduce.py
+      - name: Rerun two first-pulse runs, one in each field program
+        run: python3 package-src/code/reproduce.py --slow

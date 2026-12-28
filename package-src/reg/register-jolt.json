@@ -1,0 +1,443 @@
+[
+ {
+  "where": "01 summary, Table 1; 08 s1, s3, s4; 09 read me; 10 R01; 11 R01, V02; form text",
+  "claim": "Declared peak over the suit is 0.75 mA for a 0.3 ns spark, 1 ns average, at 110 kV.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/er20wall_.1.txt (out1 0.754); 09 sheet first jolt row 75",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Comes from the coarsest grid with the outer wall moved 1.5 m. Highest of a scatter that has not converged, not a bound."
+ },
+ {
+  "where": "08 s1; 01 summary; 11 R01, V02; 09 read me; form text",
+  "claim": "The 12 runs of the declared case read 0.35 to 0.75 mA.",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 72 to 75",
+  "reference": "",
+  "status": "supported",
+  "attack": "A 2.1 times spread for one case. Several runs stop at 25 ns, before the later peak seen in longer runs."
+ },
+ {
+  "where": "08 s1, s4; 01 summary; 10; 11 R01; form text",
+  "claim": "A 0.3 ns spark keeps the pulse under the 1.0 mA limit.",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 39 to 75; row 48",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "Only for a 0.5 mm spark, a 1 ns window and no glove current. A 2 mm spark gives 1.6 mA at 0.3 ns."
+ },
+ {
+  "where": "01 summary, Table 1; 08 s1; 11 R01, V02; 10 R01; form text",
+  "claim": "If the spark builds in 0.17 ns the same case reads 0.7 to 1.3 mA.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/er20h35_.06.txt (0.729); supplement/code/results/first-jolt-B/er20long_.06.txt (1.328)",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Only seven runs and five grid settings. The set-up that gave 0.75 was never run at 0.17 ns."
+ },
+ {
+  "where": "08 s1; 01 summary; 10 test 1",
+  "claim": "The limit cannot be shown to hold until spark speed and width are measured.",
+  "basis": "calculated",
+  "evidence": "09 sheet first jolt rows 37, 38, 45 to 48",
+  "reference": "",
+  "status": "supported",
+  "attack": "This concedes the main requirement is open."
+ },
+ {
+  "where": "08 s1",
+  "claim": "Spark speed is unknown; an 81 kV flashover on plastic lit its channel within 0.2 ns.",
+  "basis": "published",
+  "evidence": "supplement/references.md R02",
+  "reference": "R02",
+  "status": "supported with a caveat",
+  "attack": "Light onset is not current rise time. Other gap, material and voltage. A 6 kilohm resistor limited the current."
+ },
+ {
+  "where": "01 summary",
+  "claim": "Published work suggests sparks of 0.17 ns are possible.",
+  "basis": "published",
+  "evidence": "supplement/references.md R02",
+  "reference": "R02",
+  "status": "supported with a caveat",
+  "attack": "The source gives light onset only. 01 does not repeat that caveat."
+ },
+ {
+  "where": "08 s1, s4; 01 summary; 10; 11 R01",
+  "claim": "A spark 2 mm in radius gives 1.6 mA at 0.3 ns and 4.7 mA at 0.17 ns, over the limit.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/worst_.1.txt; supplement/code/results/first-jolt-B/worst_.06.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "One program, one grid, 25 ns stop. Real spark radius is not known."
+ },
+ {
+  "where": "11 R01; 01 unproven item 1",
+  "claim": "A 0.085 ns spark gives 3.4 mA over the suit.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/base_.03.txt; 09 sheet first jolt row 3",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Run at middle capacitance, not catalog. One run on one grid."
+ },
+ {
+  "where": "11 R01; 01 unproven item 1; 09 rows 12, 42",
+  "claim": "An instant spark gives 7 to 8 mA over the suit.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/base_step.txt; supplement/code/results/first-jolt-B/er20_step.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Energy balance is off 5.4 percent in these two runs. One program only."
+ },
+ {
+  "where": "08 s1 table; 09 rows 39, 40",
+  "claim": "Through the lead the declared case carries 0.005 mA at 0.3 ns and 0.03 mA at 0.17 ns.",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 37 to 40",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Holds only with the lead inside the modeled arm tube. Without it one program gives 0.11 to 0.44 mA."
+ },
+ {
+  "where": "11 R01",
+  "claim": "Through the lead 0.06 mA or less with a 0.5 mm spark.",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 3, 5, 7, 15, 16",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Holds for 0.17 and 0.3 ns (highest 0.062). Speed not stated: 0.27 at 0.085 ns, 4.7 for the instant step."
+ },
+ {
+  "where": "08 s4 table; 11 R01",
+  "claim": "Without hand and arm: lead 0.11 and suit 0.22 mA at 0.3 ns; 0.44 and 0.73 at 0.17 ns.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/noarm_.1.txt; supplement/code/results/first-jolt-B/noarm_.06.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Program B only. Program A reads 6 to 9 times less in the lead for the same cases."
+ },
+ {
+  "where": "08 s1, s3 Figure 2",
+  "claim": "The declared pulse peaks 15 to 30 ns after the spark.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/er20h125_.1.txt (13.6 ns); supplement/code/results/first-jolt-B/er20wall_.1.txt (30 ns)",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "One run peaks at 14 ns. Figure 2 shows the 0.46 mA run, not the 0.75 one."
+ },
+ {
+  "where": "08 s4; 01 summary; 09 read me",
+  "claim": "The current is a 1 ns average, a window chosen by the team.",
+  "basis": "design choice",
+  "evidence": "supplement/code/first-jolt/averaging_window.py",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "The contest asks for a justified window. No positive reason for 1 ns is given."
+ },
+ {
+  "where": "08 s4; 11 R01",
+  "claim": "Over 0.3 ns the declared case reads 1.8 to 3.0 mA, over the limit.",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 72 to 75",
+  "reference": "",
+  "status": "supported",
+  "attack": "A judge using a fast meter would fail the entry."
+ },
+ {
+  "where": "08 s4",
+  "claim": "Over 3 ns the declared case reads 0.2 to 0.3 mA.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/averaging-window.txt; 09 sheet first jolt rows 39, 65, 68 and the program A output files",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "No 3 ns value is saved for the two highest program B runs."
+ },
+ {
+  "where": "08 s4 table",
+  "claim": "Declared case over 0.3, 3, 10 ns: 2.3, 0.25, 0.06 mA; at 0.17 ns 5.8, 0.61, 0.13.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/averaging-window.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "This is the 0.46 mA run, not the declared 0.75 run."
+ },
+ {
+  "where": "08 s4",
+  "claim": "No standard found sets an averaging window or a limit for nanosecond pulses.",
+  "basis": "published",
+  "evidence": "08 s4 and closing note on NASA-STD-3001",
+  "reference": "R14",
+  "status": "supported",
+  "attack": "The team searched; absence is not proof."
+ },
+ {
+  "where": "08 s4",
+  "claim": "Light needs about 6 ns to cross a suit, which argues for a longer window.",
+  "basis": "calculated",
+  "evidence": "about 1.8 m / 3e8 m/s = 6 ns",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "It argues against the chosen window, so 1 ns stays unjustified."
+ },
+ {
+  "where": "08 s4",
+  "claim": "The peak nanosecond moves under 1 picocoulomb out of 22 microcoulombs.",
+  "basis": "calculated",
+  "evidence": "0.75 mA x 1 ns = 0.75 pC; 200 pF x 110 kV = 22 uC",
+  "reference": "",
+  "status": "supported",
+  "attack": "Charge is not the quantity the limit names."
+ },
+ {
+  "where": "08 s4; 09 row 1 of first jolt",
+  "claim": "Over the suit means the rate of change of charge on top, sides and arm of a body cylinder.",
+  "basis": "design choice",
+  "evidence": "supplement/code/first-jolt/jolt_solver2.py",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Not current along the fabric. Opposite local currents cancel. Boot soles left out."
+ },
+ {
+  "where": "08 s4; 01 assumptions; 11 R01",
+  "claim": "Current through the glove counts and has not been computed.",
+  "basis": "contest rule",
+  "evidence": "none in package",
+  "reference": "",
+  "status": "not shown",
+  "attack": "A required part of the scored current is missing."
+ },
+ {
+  "where": "08 s3 table",
+  "claim": "First jolt at 100, 110, 150 kV: 0.68, 0.75, 1.0 mA (0.3 ns); 1.2, 1.3, 1.8 (0.17 ns).",
+  "basis": "calculated",
+  "evidence": "linear scaling of 0.754 and 1.328 by voltage",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "At 150 kV the value is 1.03 mA, over the limit, printed as 1.0. Assumes the same spark."
+ },
+ {
+  "where": "08 s4; 01 cup section; 11 R09",
+  "claim": "The foam lining cuts the current over the suit 11 to 15 times.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/nofoam20_.1.txt; supplement/code/results/first-jolt-B/nofoam_.1.txt; supplement/code/results/first-jolt-A/nofoam_.1.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Foam properties below 2 GHz are not known. Instant-spark runs in program A give less."
+ },
+ {
+  "where": "08 s4 table, s7; 09 faults row 16; 11 R09",
+  "claim": "A cup without foam gives 2.1 to 4.6 mA at 0.3 ns and 5.0 to 14 mA at 0.17 ns.",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 29 to 32, 76",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "s7 and 11 print 4.5 where s4 prints 4.6. Programs differ 2 to 3 times."
+ },
+ {
+  "where": "08 s4; 01 tip and pad section",
+  "claim": "Solid plastic beside the spark raises the current about 2.4 times; so tip and pad are hollow.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/nose3_.1.txt / supplement/code/results/first-jolt-B/base_.1.txt = 0.735/0.308",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "One program, one spark speed, solid plastic stood for by permittivity 3."
+ },
+ {
+  "where": "08 s4; 05 lead row",
+  "claim": "A copper lead would put 0.41 mA into the clip instead of 0.007 mA.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/copper_.1.txt; supplement/code/results/first-jolt-B/base_.1.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "One program, one run each, lead inside the modeled arm."
+ },
+ {
+  "where": "08 s4",
+  "claim": "Program B spark channel carries 6 to 41 A (79 A at 2 mm); program A net gap current is 1.8 to 6.4 A.",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 3 to 9, 44, 45",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "The 0.15 mm run reads 5.4 A."
+ },
+ {
+  "where": "08 s4, s8; 09 read me",
+  "claim": "Two programs written separately share geometry, spark law and body shape.",
+  "basis": "design choice",
+  "evidence": "supplement/code/first-jolt/jolt_solver1.py; supplement/code/first-jolt/jolt_solver2.py",
+  "reference": "",
+  "status": "supported",
+  "attack": "Agreement would check code only, not the model or physics."
+ },
+ {
+  "where": "08 s4 side spark; 09 faults row 18; 11 R16; 10; 01",
+  "claim": "Stand-in for a side spark: 1.2 to 1.9 mA at 0.3 ns, 2.8 to 4.9 mA at 0.17 ns.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-A/side.2_.1.txt; supplement/code/results/first-jolt-A/side.3_.06.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Metal straight ahead, not a sideways spark. One program, one grid, middle capacitance."
+ },
+ {
+  "where": "08 s4; 01; 11 R16",
+  "claim": "The spark will land on the pad, not on the foam or metal at the side.",
+  "basis": "design choice",
+  "evidence": "none in package",
+  "reference": "",
+  "status": "not shown",
+  "attack": "Admitted as not shown. A side spark is over the limit in the stand-in."
+ },
+ {
+  "where": "08 s4; 09 faults row 3",
+  "claim": "A side spark leaves 0.061 mA steady, held by rod and clip.",
+  "basis": "calculated",
+  "evidence": "110 kV / 1.8 gigaohm = 0.061 mA",
+  "reference": "",
+  "status": "supported",
+  "attack": ""
+ },
+ {
+  "where": "08 s8; 01 limits",
+  "claim": "Neither program has converged: up to 2.4 times between grids.",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 5, 7, 13 to 22",
+  "reference": "",
+  "status": "supported",
+  "attack": "So no first-jolt figure has a known error bar."
+ },
+ {
+  "where": "08 s8; 01 limits",
+  "claim": "The two programs differ by up to 3 times at matched settings.",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 4 to 34",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "True over the suit only. Lead current without the arm differs 6 to 9 times."
+ },
+ {
+  "where": "08 s8",
+  "claim": "Model B conserves energy within 0.5 percent.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/base_step.txt and the balance field in every program B output",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Largest is 0.38 percent outside the two instant-step runs, which are off 5.4 percent."
+ },
+ {
+  "where": "08 s8; 09 read me",
+  "claim": "The spark is a resistance collapsing exponentially in a channel of 0.5 mm radius.",
+  "basis": "assumed",
+  "evidence": "supplement/code/first-jolt/jolt_solver2.py; supplement/code/first-jolt/runs_A.sh",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Program A radius follows its grid, about 0.54 to 0.75 mm. No measured spark law."
+ },
+ {
+  "where": "08 s8",
+  "claim": "Foam has 0.2 S/m and permittivity 1.55 at all frequencies.",
+  "basis": "estimate",
+  "evidence": "supplement/code/first-jolt/jolt_solver2.py",
+  "reference": "R09",
+  "status": "supported with a caveat",
+  "attack": "Read by eye from a plot that starts at 2 GHz; much of the spark lies below."
+ },
+ {
+  "where": "08 s8; 04 nose note",
+  "claim": "Hollow tip and pad are given an averaged permittivity of 1.7.",
+  "basis": "assumed",
+  "evidence": "supplement/code/first-jolt/runs_B.sh (TIPER=1.7)",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Drawing allows 2 or less. Current rises with this value."
+ },
+ {
+  "where": "08 s8; 09 read me",
+  "claim": "Declared peak uses resistor permittivity 20, about 0.67 pF per part; catalog lists 0.6.",
+  "basis": "calculated",
+  "evidence": "20 x 8.85e-12 x pi x (8 mm)^2 / 53 mm = 0.67 pF",
+  "reference": "R08",
+  "status": "supported with a caveat",
+  "attack": "Body formula only. The clip sleeve stays at permittivity 4 in both programs."
+ },
+ {
+  "where": "08 s8",
+  "claim": "The suit is a 0.7 m cylinder on a metal floor, wand straight up, lead in a metal arm.",
+  "basis": "assumed",
+  "evidence": "supplement/code/first-jolt/jolt_solver2.py",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Real limbs, pack, rail covers, second wand and bent lead could move the result either way."
+ },
+ {
+  "where": "08 s9; 10 test 1",
+  "claim": "If over 1.0 mA, a tip twice as long (1.1 to 0.67 mA) or nearer foam (0.94 mA) helps.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/tip80_.06.txt; supplement/code/results/first-jolt-B/foam30_.06.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Single runs on one grid, stopped at 25 ns. Neither is designed."
+ },
+ {
+  "where": "10 test 1",
+  "claim": "The model passes the 1.0 mA limit near a 0.17 ns spark.",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 38, 61, 63, 66, 71",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Unclear: the seven 0.17 ns runs read 0.73 to 1.33, on both sides of 1.0."
+ },
+ {
+  "where": "08 s7; 09 faults row 17; 11 R02; 10; 01",
+  "claim": "A flashover along the whole wand puts 1,400 to 3,500 mA over the suit.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-A/flash_.1.txt; supplement/code/results/first-jolt-A/flash_.5.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "One program on a coarse setting. Listed as a fault with no backup."
+ },
+ {
+  "where": "08 s9; 10 test 1",
+  "claim": "A 100 kV vacuum shot with a 0.1 ns current sensor would settle spark speed and current.",
+  "basis": "design choice",
+  "evidence": "08 s9 table; 11 sheet V02",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Nothing is ordered and no laboratory is arranged."
+ },
+ {
+  "where": "08 s1; 09 first jolt column 3",
+  "claim": "Spark speed is the 10 to 90 percent rise time of its current: 0.17, 0.3 ns.",
+  "basis": "assumed",
+  "evidence": "program A output files (rise 0.17, 0.28, 0.56 ns); supplement/code/first-jolt/jolt_solver2.py",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Program B saves no rise time. All values follow from the assumed exponential collapse law."
+ },
+ {
+  "where": "08 s5",
+  "claim": "A re-closing contact can spark again, by linear scaling no larger than the first.",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/contact-bounce.txt (re-contact up to 103 kV)",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "No bounce case was run in the field models."
+ },
+ {
+  "where": "11 R03, R11, R17; 09 faults row 13",
+  "claim": "The first jolt is not modelled for a mouth arc, a cracked lead or a charged wand near a person.",
+  "basis": "design choice",
+  "evidence": "09 sheet faults row 13; 11 sheet risks rows R03, R11, R17",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Three risk cases carry no pulse figure."
+ },
+ {
+  "where": "08 Figure 2; 09 waveforms",
+  "claim": "Figure and time series show the declared case in program B on one grid, peak 0.46 mA.",
+  "basis": "simulated",
+  "evidence": "09 sheet waveforms; supplement/code/results/first-jolt-B/er20long_.1.txt; supplement/code/results/first-jolt-B/er20long_.06.txt; supplement/code/results/first-jolt-B/er20_step.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Not the 0.75 run. Saved outputs hold peaks only; no time series file is shipped to trace the curves."
+ }
+]

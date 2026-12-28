@@ -1,0 +1,56 @@
+PEEK exponent 0.4739311883324123
+Vespel exponent 1.5-3 0.22239242133644802 1.5-4 0.3551145045875295
+
+L=14.7 cm, mean field 7.48 kV/cm
+ LLNL PEEK 3 cm, DC, conditione n=0.4: Vf=236 kV margin clean 2.15, x0.5 1.07, x0.33 0.71
+ LLNL PEEK 3 cm, DC, conditione n=0.5: Vf=277 kV margin clean 2.52, x0.5 1.26, x0.33 0.83
+ NASA 1984 Plexiglas 1 cm piece n=0.4: Vf=139 kV margin clean 1.27, x0.5 0.63, x0.33 0.42
+ NASA 1984 Plexiglas 1 cm piece n=0.5: Vf=183 kV margin clean 1.66, x0.5 0.83, x0.33 0.55
+ LLNL PEEK 3 cm, partial discha n=0.4: Vf=113 kV margin clean 1.03, x0.5 0.51, x0.33 0.34
+ LLNL PEEK 3 cm, partial discha n=0.5: Vf=133 kV margin clean 1.21, x0.5 0.60, x0.33 0.40
+
+L=14.2 cm, mean field 7.75 kV/cm
+ LLNL PEEK 3 cm, DC, conditione n=0.4: Vf=233 kV margin clean 2.12, x0.5 1.06, x0.33 0.70
+ LLNL PEEK 3 cm, DC, conditione n=0.5: Vf=272 kV margin clean 2.47, x0.5 1.24, x0.33 0.82
+ NASA 1984 Plexiglas 1 cm piece n=0.4: Vf=138 kV margin clean 1.25, x0.5 0.63, x0.33 0.41
+ NASA 1984 Plexiglas 1 cm piece n=0.5: Vf=179 kV margin clean 1.63, x0.5 0.82, x0.33 0.54
+ LLNL PEEK 3 cm, partial discha n=0.4: Vf=112 kV margin clean 1.02, x0.5 0.51, x0.33 0.34
+ LLNL PEEK 3 cm, partial discha n=0.5: Vf=131 kV margin clean 1.19, x0.5 0.59, x0.33 0.39
+
+L=16.0 cm, mean field 6.88 kV/cm
+ LLNL PEEK 3 cm, DC, conditione n=0.4: Vf=244 kV margin clean 2.22, x0.5 1.11, x0.33 0.73
+ LLNL PEEK 3 cm, DC, conditione n=0.5: Vf=289 kV margin clean 2.62, x0.5 1.31, x0.33 0.87
+ NASA 1984 Plexiglas 1 cm piece n=0.4: Vf=144 kV margin clean 1.31, x0.5 0.66, x0.33 0.43
+ NASA 1984 Plexiglas 1 cm piece n=0.5: Vf=190 kV margin clean 1.73, x0.5 0.87, x0.33 0.57
+ LLNL PEEK 3 cm, partial discha n=0.4: Vf=117 kV margin clean 1.07, x0.5 0.53, x0.33 0.35
+ LLNL PEEK 3 cm, partial discha n=0.5: Vf=139 kV margin clean 1.26, x0.5 0.63, x0.33 0.42
+
+length (cm) for factor 2, n=0.5
+LLNL PEEK 3 cm, DC, conditione [9.3, 37.2, 85.3]
+NASA 1984 Plexiglas 1 cm piece [21.4, 85.4, 196.2]
+LLNL PEEK 3 cm, partial discha [40.3, 161.3, 370.4]
+n=0.4 [('LLNL PEEK ', [12, 70, 197]), ('NASA 1984 ', [46, 260, 734])]
+rod steady 81.3 kV over 100 cm = 0.81 kV/cm; DC-anchor margin clean 8.9, x0.5 4.4, x0.33 2.9; B 5.9
+rod steady 110.0 kV over 100 cm = 1.10 kV/cm; DC-anchor margin clean 6.6, x0.5 3.3, x0.33 2.2; B 4.3
+
+stray 27.4 pF/m, 1.56 pF per part
+ Cs=0.1 pF: first three parts see [103.7, 5.9, 0.3] kV; redistribution time about 0.33 ms
+   decay length 14 mm, mean field over it 48 kV/cm
+ Cs=0.2 pF: first three parts see [98.6, 10.2, 1.1] kV; redistribution time about 0.35 ms
+   decay length 20 mm, mean field over it 34 kV/cm
+ Cs=0.5 pF: first three parts see [87.6, 17.8, 3.6] kV; redistribution time about 0.41 ms
+   decay length 32 mm, mean field over it 22 kV/cm
+ Cs=0.7 pF: first three parts see [82.3, 20.7, 5.2] kV; redistribution time about 0.45 ms
+   decay length 38 mm, mean field over it 18 kV/cm
+
+wall gap: coax field at rod 68.3187520120435 kV/cm
+uniform gap mm for breakdown (58 d^0.58): 3.0147372580565706  at 52 mm (123 d^0.34): 471.35297038538766
+closure time ns at 2.5 cm/us 120.58949032226282
+
+sensitivity: stray 0.7 pF per node
+0.1 pF first part 97.6 kV
+0.7 pF first part 68.0 kV
+diffusion width mm at 1e-06 5.807111922396346
+diffusion width mm at 1e-05 18.363700302291416
+diffusion width mm at 0.0001 58.07111922396347
+body margin [1.15, 1.46]

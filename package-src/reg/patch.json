@@ -1,0 +1,338 @@
+{
+ "concept:4": {
+  "attack": "Over 0.3 ns the declared case reads 1.8 to 3.0 mA, over the limit. A reader may not accept 1 ns."
+ },
+ "concept:13": {
+  "attack": "Over the suit only. Lead current differs 6 to 9 times between programs when the arm is left out.",
+  "evidence": "09 sheet first jolt rows 4 to 34; 08 s8"
+ },
+ "concept:15": {
+  "attack": "Over the suit is a charge rate on a cylinder, not fabric current. The first nanoseconds through the glove count and are not computed."
+ },
+ "concept:22": {
+  "attack": "No lander charge balance was solved. The area comes from R04 table values of 4 to 20 microamps per square meter."
+ },
+ "concept:46": {
+  "claim": "Green light means suit under about 500 V, 1,000 V with a fault or drift, 1,500 V with both",
+  "attack": "The circuit that decides this is not designed."
+ },
+ "concept:62": {
+  "attack": "Exposure time says nothing about adhesion, as the text admits."
+ },
+ "concept:72": {
+  "attack": "The deciding test, spark speed in vacuum, comes last and has no laboratory."
+ },
+ "jolt:11": {
+  "claim": "Through the lead 0.06 mA or less for a 0.5 mm spark of 0.17 ns or slower",
+  "attack": "0.27 mA at 0.085 ns and 2.6 to 4.7 for an instant spark."
+ },
+ "jolt:25": {
+  "attack": "The programs differ 2 to 3 times.",
+  "claim": "A cup without foam gives 2.6 to 5.8 mA at 0.3 ns and 5.9 to 23 mA at 0.17 ns.",
+  "evidence": "09 sheet first jolt rows 29 to 32, 76, 85"
+ },
+ "jolt:34": {
+  "claim": "Over the suit, the two programs differ by up to 3 times at matched settings",
+  "attack": "Lead current without the arm differs 6 to 9 times, and the cause was not found."
+ },
+ "operations:13": {
+  "attack": "Assumes the lamp strikes at once in the cold and dark."
+ },
+ "operations:26": {
+  "attack": "With a failed part and drift together it is up to 1,500 V, and the circuit is not designed."
+ },
+ "operations:43": {
+  "attack": "Clips not designed. Draw and stow untried."
+ },
+ "risk:0": {
+  "attack": "Neither model settles and nothing was measured. Over 0.3 ns the same case reads 1.8 to 3.0 mA.",
+  "claim": "Declared first jolt is 0.75 mA at a 0.3 ns spark, highest of 10 runs (0.37 to 0.75), 1 ns average",
+  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75"
+ },
+ "risk:26": {
+  "attack": "The map is our own list. A failure we did not think of has no row."
+ },
+ "risk:50": {
+  "attack": "Up to three times the 500 V healthy limit. V26 allows it only with two faults."
+ },
+ "jolt:2": {
+  "claim": "A 0.3 ns spark of 0.5 mm radius keeps the pulse under the 1.0 mA limit.",
+  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75; row 48"
+ },
+ "jolt:15": {
+  "attack": "A shorter averaging window would read over the 1.0 mA limit.",
+  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75, 0.3 ns column"
+ },
+ "jolt:19": {
+  "claim": "Averaging is fair because nerves respond over about 0.58 ms, so for a pulse this short the charge counts, not the peak",
+  "status": "assumption stated as such",
+  "basis": "design choice",
+  "evidence": "supplement/code/results/averaging-window.txt",
+  "attack": "We searched and found no standard. The nerve data stop at 0.05 ms, so the step to nanoseconds is ours. It supports averaging, not 1 ns itself. Over 0.3 ns the case is over the limit.",
+  "reference": "R32; R33"
+ },
+ "jolt:30": {
+  "evidence": "09 sheet first jolt, side spark rows",
+  "claim": "Stand-in for a side spark: 1.2 to 1.9 mA at 0.3 ns, 3.7 to 6.0 mA at 0.17 ns."
+ },
+ "jolt:46": {
+  "status": "not shown",
+  "evidence": "supplement/code/results/contact-bounce.txt gives re-contact voltages up to 103 kV, not the new pulse"
+ },
+ "electrical:4": {
+  "attack": "We searched and found no standard. The nerve data stop at 0.05 ms, so the step to nanoseconds is ours. It supports averaging, not 1 ns itself. Over 0.3 ns the case is over the limit.",
+  "reference": "R14; R32; R33"
+ },
+ "electrical:36": {
+  "evidence": "supplement/references.md R01 and R14"
+ },
+ "electrical:47": {
+  "attack": "The 5.3 s case needs a 60 V go-out voltage, which no maker data gives."
+ },
+ "electrical:50": {
+  "attack": "The two-failure rows are 09 sheet green light, last two rows. Circuit model only."
+ },
+ "electrical:55": {
+  "attack": "Circuit model only, see 09 sheet green light. The 2 square meter collecting area is assumed."
+ },
+ "electrical:73": {
+  "claim": "Foam missing: 5.8 or 23 mA first jolt at 0.3 or 0.17 ns",
+  "evidence": "09 sheet first jolt rows 29 to 32, 76, 85",
+  "attack": "Program A ran only the middle capacitance: 2.6 and 5.9 mA, against 4.5 and 14 for program B at the same setting."
+ },
+ "operations:21": {
+  "attack": "Read this way, the whole job likely misses 30 s."
+ },
+ "operations:47": {
+  "status": "not shown"
+ },
+ "operations:67": {
+  "claim": "Base board gas tube fires if the lamp circuit is open or part of the path is bridged.",
+  "status": "supported with a caveat",
+  "evidence": "supplement/code/results/drain.txt, lines 10 M or lamp wire open, and rod and post bridged",
+  "attack": "Calculated only; no tube has been tested."
+ },
+ "concept:0": {
+  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75; supplement/code/results/first-jolt-B/er20wall_.1.txt"
+ },
+ "concept:1": {
+  "claim": "0.75 mA is the highest of 10 model runs of one case, which read 0.37 to 0.75",
+  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75",
+  "attack": "Ten related runs of two programs sharing one geometry are not ten independent checks."
+ },
+ "concept:2": {
+  "claim": "A 0.17 ns spark gives 0.8 to 2.1 mA, so the limit is not shown to hold",
+  "evidence": "09 sheet first jolt rows 37, 38, 61, 63, 66, 80 to 84; supplement/code/results/first-jolt-B/er20wall_.06.txt",
+  "attack": "Eight of the ten runs are over 1.0 mA. The top run is the coarsest grid, so the true value is not known."
+ },
+ "concept:3": {
+  "claim": "A spark four times wider gives 1.6 mA at 0.3 ns and 5.4 mA at 0.17 ns",
+  "attack": "Real spark width in vacuum is unknown, so the 5.4 mA case cannot be excluded."
+ },
+ "concept:6": {
+  "claim": "A 0.085 ns spark gives 3.4 and 4.1 mA; an instant one 9 to 10 mA",
+  "evidence": "supplement/code/results/first-jolt-B/base_.03.txt; supplement/code/results/first-jolt-B/er20_.03.txt; supplement/code/results/first-jolt-B/base_step.txt; supplement/code/results/first-jolt-B/er20_step.txt",
+  "attack": "One program and one grid only."
+ },
+ "concept:7": {
+  "claim": "Early spark to bare metal gives 1.2 to 1.9 mA even at 0.3 ns, over the limit"
+ },
+ "concept:9": {
+  "claim": "The foam lining cuts the current over the suit 11 to 18 times",
+  "evidence": "09 sheet first jolt rows 4 to 7, 29 to 32, 38, 40, 76, 85; supplement/code/results/first-jolt-B/nofoam20_.1.txt",
+  "attack": "The declared case gives 12.6. Foam data start at 2 GHz, above much of the spark."
+ },
+ "concept:12": {
+  "attack": "Over the suit the change is only 0.41 to 0.31 mA. No supplier found for the carbon core lead."
+ },
+ "electrical:1": {
+  "claim": "A 0.17 ns spark reads 0.8 to 2.1 mA, so the 1.0 mA limit is not shown to be met",
+  "evidence": "09 sheet first jolt rows 37, 38, 61, 63, 66, 80 to 84"
+ },
+ "electrical:2": {
+  "claim": "Spark of 2 mm radius gives 1.6 mA at 0.3 ns and 5.4 mA at 0.17 ns",
+  "attack": "Only one program and one grid. Real spark width in vacuum is unknown."
+ },
+ "electrical:5": {
+  "claim": "Ten runs of the declared case read 0.37 to 0.75 mA",
+  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75; rows 72 and 73 repeat two of them to 150 ns",
+  "attack": "Program B falls steadily as its grid gets finer, program A does not. A moved outer wall is mixed in."
+ },
+ "electrical:18": {
+  "claim": "First jolt at 100 and 150 kV: 0.69 and 1.03 mA at 0.3 ns, 1.9 and 2.9 at 0.17 ns",
+  "evidence": "0.754 x 100/110 = 0.69; 0.754 x 150/110 = 1.03; 2.10 x 150/110 = 2.87"
+ },
+ "electrical:19": {
+  "claim": "If over 1.0 mA, try a longer tip: twice the length took 1.3 to 0.85 mA. Foam 60 mm nearer the rim gave 1.2 mA, not enough",
+  "evidence": "09 sheet first jolt rows 38, 77, 78, 86, 87; supplement/code/results/first-jolt-B/tip80_.06.txt",
+  "attack": "One program, one grid. The same cut from the highest run, 2.1 mA, would still be over 1.0.",
+  "where": "08 s4 table, s9; 10"
+ },
+ "electrical:21": {
+  "claim": "Spark to the cup side: 0.061 mA steady, 1.2 to 6.0 mA first jolt"
+ },
+ "electrical:34": {
+  "evidence": "09 sheet first jolt rows 37 to 40, 47, 48, 61 to 69, 74, 75, 80 to 84",
+  "claim": "Lead current in the first jolt is up to 0.006 mA (0.3 ns), 0.05 mA (0.17 ns), 0.02 and 0.12 mA (2 mm)",
+  "attack": "Highest of the ten runs; the 2 mm values are program B only. Lead current differs up to nine times between programs when the arm is left out."
+ },
+ "electrical:35": {
+  "evidence": "supplement/code/results/first-jolt-B/er20_.1.txt; supplement/code/results/first-jolt-B/er20h125_.1.txt (out1_t)",
+  "attack": "The finest grid peaks near 14 ns, the others near 30."
+ },
+ "electrical:8": {
+  "claim": "Results move up to 2.6 times between grids; A and B differ up to 3 times"
+ },
+ "jolt:33": {
+  "claim": "Neither program has converged: up to 2.6 times between grids.",
+  "evidence": "09 sheet first jolt rows 5, 7, 13 to 22 (program B); 37, 39, 65, 68, 80, 81 (program A)"
+ },
+ "jolt:0": {
+  "claim": "Declared peak over the suit is 0.75 mA for a 0.3 ns spark, 1 ns average, at 110 kV.",
+  "attack": "Coarsest grid, with the outer wall moved 1.5 m. Highest of a scatter that has not converged, not a bound. This run stops at 70 ns and was not repeated to 150."
+ },
+ "jolt:1": {
+  "claim": "The 10 runs of the declared case read 0.37 to 0.75 mA.",
+  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75",
+  "attack": "A 2 times spread for one case. Two of them repeated to 150 ns gave the same peaks, rows 72 and 73."
+ },
+ "jolt:3": {
+  "claim": "If the spark builds in 0.17 ns the same case reads 0.8 to 2.1 mA.",
+  "evidence": "supplement/code/results/first-jolt-B/er20h125_.06.txt (0.77); supplement/code/results/first-jolt-B/er20wall_.06.txt (2.10); 09 sheet first jolt rows 37, 38, 61, 63, 66, 80 to 84",
+  "attack": "Eight of ten runs are over the limit. The finest grid of program B is the lowest."
+ },
+ "jolt:7": {
+  "claim": "A spark 2 mm in radius gives 1.6 mA at 0.3 ns and 5.4 mA at 0.17 ns, over the limit.",
+  "attack": "Only one program and one grid. Real spark width in vacuum is unknown."
+ },
+ "jolt:8": {
+  "claim": "A 0.085 ns spark gives 3.4 to 4.1 mA over the suit.",
+  "evidence": "supplement/code/results/first-jolt-B/base_.03.txt; supplement/code/results/first-jolt-B/er20_.03.txt",
+  "attack": "Middle and catalog capacitance, one grid each."
+ },
+ "jolt:9": {
+  "claim": "An instant spark gives 9 to 10 mA over the suit.",
+  "attack": "Energy balance is off 3.9 percent in these two runs. One program only."
+ },
+ "jolt:35": {
+  "attack": "Largest is 0.27 percent outside the two instant step runs, which are off 3.9 percent."
+ },
+ "electrical:78": {
+  "attack": "The two instant step runs are off by 3.9 percent."
+ },
+ "jolt:16": {
+  "evidence": "supplement/code/results/averaging-window.txt and the program A output files",
+  "attack": "The 3 ns peak falls at another time than the 1 ns peak."
+ },
+ "jolt:23": {
+  "claim": "First jolt at 100, 110, 150 kV: 0.69, 0.75, 1.03 mA (0.3 ns); 1.9, 2.1, 2.9 (0.17 ns)",
+  "evidence": "linear scaling of 0.754 and 2.10 by voltage"
+ },
+ "jolt:24": {
+  "claim": "The foam lining cuts the current over the suit 11 to 18 times"
+ },
+ "jolt:28": {
+  "claim": "Program B spark channel carries 5 to 41 A (79 A at 2 mm); program A net gap current is 1.8 to 8.4 A.",
+  "evidence": "09 sheet first jolt peak spark current column",
+  "attack": "Left out: partial sparks (about 1.7 A in both programs) and program B's true instant steps (515 A)."
+ },
+ "jolt:41": {
+  "claim": "If over 1.0 mA, a tip twice as long helps (1.3 to 0.85 mA); foam nearer the rim is not enough (1.2 mA).",
+  "evidence": "supplement/code/results/first-jolt-B/tip80_.06.txt; supplement/code/results/first-jolt-B/foam30_.06.txt; supplement/code/results/first-jolt-B/er20_.06.txt",
+  "attack": "Single runs on one grid. A longer tip is not designed.",
+  "where": "08 s4 table, s9; 10 test 1"
+ },
+ "jolt:42": {
+  "claim": "The model reads 0.8 to 2.1 mA at a 0.17 ns spark",
+  "evidence": "09 sheet first jolt rows 37, 38, 61, 63, 66, 80 to 84"
+ },
+ "jolt:48": {
+  "evidence": "09 sheet waveforms; supplement/code/results/first-jolt-B/er20_.1.txt; supplement/code/results/first-jolt-B/er20_.06.txt; supplement/code/results/first-jolt-B/er20_step.txt",
+  "attack": "Not the 0.75 mA run. The full time series is in 09, sheet waveforms, thinned to about 500 points a case.",
+  "claim": "Figure 2 and the time series show program B on one grid: 0.46 mA at 0.3 ns, 1.3 mA at 0.17 ns."
+ },
+ "risk:1": {
+  "claim": "At a 0.17 ns spark the first jolt is 0.8 to 2.1 mA, over the 1.0 mA limit in eight of ten runs",
+  "evidence": "09 sheet first jolt rows 37, 38, 61, 63, 66, 80 to 84"
+ },
+ "risk:2": {
+  "claim": "A wide 2 mm spark gives 1.6 mA at 0.3 ns and 5.4 mA at 0.17 ns",
+  "evidence": "09 sheet first jolt rows 47 and 48",
+  "attack": "Faster sparks also read high: 3.4 to 4.1 mA at 0.085 ns, 9 to 10 mA instant. These are in 11, not in the one-page overview."
+ },
+ "risk:3": {
+  "evidence": "09 sheet first jolt, column over the suit 0.3 ns, rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75",
+  "attack": "The 1 ns window is the entrant's own choice and decides pass or fail. Not in the one-page overview."
+ },
+ "risk:17": {
+  "claim": "Without foam the first jolt is 2.6 to 5.8 mA at 0.3 ns and 5.9 to 23 mA at 0.17 ns, 11 to 18 times higher",
+  "evidence": "09 sheet first jolt rows 29 to 32, 76, 85"
+ },
+ "risk:22": {
+  "claim": "A spark to the side of the cup gives 1.2 to 6.0 mA, no backup"
+ },
+ "risk:33": {
+  "claim": "Pass: under 1.0 mA over the suit, 1 ns average; fail: try a longer hollow tip",
+  "evidence": "09 sheet first jolt rows 38 and 77",
+  "attack": "One program at 0.17 ns: 80 mm tip 0.85 against 1.33 mA. No stated way to measure current over the suit."
+ },
+ "concept:59": {
+  "attack": "None of the listed parts has been tested cold. Lead bend at 55 K is a real stopper."
+ },
+ "risk:21": {
+  "where": "10 backups text; 11 R19, FtB rows 18-19; 09 faults row 6"
+ },
+ "electrical:13": {
+  "attack": "These runs use permittivity 4 to 42, a different range from the 3 to 20 of the first-jolt runs. One grid."
+ },
+ "jolt:10": {
+  "claim": "Through the lead the declared case carries 0.006 mA or less at 0.3 ns and 0.05 mA or less at 0.17 ns.",
+  "evidence": "09 sheet first jolt rows 37 to 40, 61 to 69, 74, 75, 80 to 84"
+ },
+ "concept:74": {
+  "claim": "The challenge sets the case of a spacesuit charged to 100,000 volts"
+ },
+ "concept:63": {
+  "claim": "Nothing relies on weight; the foam must pass an outgassing test or be replaced"
+ },
+ "concept:14": {
+  "claim": "Current through the glove counts. After the first microsecond it is at most 0.065 mA; the first nanoseconds are not computed",
+  "basis": "calculated",
+  "status": "supported with a caveat",
+  "evidence": "supplement/code/results/glove-current.txt; 110 kV / 1.7 gigaohm = 0.065 mA",
+  "attack": "The nanosecond part is missing and could be the largest at the body. The 5 to 30 pF from hand to lead is assumed."
+ },
+ "jolt:22": {
+  "claim": "Current through the glove counts. After the first microsecond it is at most 0.065 mA; the first nanoseconds are not computed",
+  "basis": "calculated",
+  "status": "supported with a caveat",
+  "evidence": "supplement/code/results/glove-current.txt; 110 kV / 1.7 gigaohm = 0.065 mA",
+  "attack": "The nanosecond part is missing and could be the largest at the body. The 5 to 30 pF from hand to lead is assumed."
+ },
+ "jolt:14": {
+  "reference": "R33",
+  "attack": "We searched and found no standard. The nerve data stop at 0.05 ms, so the step to nanoseconds is ours. It supports averaging, not 1 ns itself. Over 0.3 ns the case is over the limit."
+ },
+ "jolt:5": {
+  "where": "08 s1",
+  "claim": "We assumed a 0.3 ns spark. An 81 kV flashover on plastic lit its channel within 0.2 ns."
+ },
+ "jolt:17": {
+  "where": "not in 08; supplement/code/results/averaging-window.txt"
+ },
+ "electrical:75": {
+  "where": "08 s7 (18.6 s only); 09 sheet cases; 06"
+ },
+ "electrical:61": {
+  "claim": "Bounce of 1 to 300 ms never raises the path current above 0.046 mA"
+ },
+ "risk:38": {
+  "claim": "Contact bounce never raises the path current above the unbroken peak of 0.046 mA"
+ },
+ "risk:57": {
+  "group": "First pulse"
+ },
+ "risk:58": {
+  "group": "First pulse"
+ }
+}

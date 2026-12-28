@@ -1,0 +1,6 @@
+223 K: petals 27.8 W, petals torn away 31.2 W
+   warm up from 55 K at 36.5 W total: 8.7 h
+233 K: petals 32.7 W, petals torn away 36.8 W
+   warm up from 55 K at 36.5 W total: 11.3 h
+243 K: petals 38.2 W, petals torn away 43.0 W
+   warm up from 55 K at 36.5 W total: 833.3 h

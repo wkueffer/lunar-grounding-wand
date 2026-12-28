@@ -1,0 +1,677 @@
+[
+ {
+  "where": "06 intro; 06 30 second limit; 04 s6",
+  "claim": "Suit drains from 110 kV to 100 V in about 4 s through 2.4 gigaohms.",
+  "basis": "simulated",
+  "evidence": "supplement/code/circuit/drain_split.py; supplement/code/results/drain.txt line nominal, t100 4.01",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Holds with no plasma only. One 200 pF conductor. Charge on insulating fabric is not drained."
+ },
+ {
+  "where": "04 s6; 05 rows 12, 47, 54",
+  "claim": "Path is 0.6 + 1.2 + 0.6 = 2.4 gigaohm; 0.046 mA; each 100 megohm part good to 15.8 kV.",
+  "basis": "calculated",
+  "evidence": "110 kV / 2.4 gigaohm = 0.046 mA; sqrt(2.5 W x 100 megohm) = 15.8 kV; 05 rows 12, 47, 54",
+  "reference": "R01; R08",
+  "status": "supported with a caveat",
+  "attack": "Steady current only. At contact single parts see 2 to 3 times rating."
+ },
+ {
+  "where": "04 s10 and s1",
+  "claim": "Spark 42 cm inside the metal; glove about 0.35 m outside the rim and 0.8 m from spark.",
+  "basis": "calculated",
+  "evidence": "04 sheets 1 and 10; supplement/code/results/check.txt section 9",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "Posture and reach are assumed. A dusty mouth or early side spark moves the arc."
+ },
+ {
+  "where": "06 intro",
+  "claim": "Plasma can hold the suit at 95 to 450 V.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/plasma-and-lamp.txt, at 60 s for 28 and 155 nA",
+  "reference": "R11",
+  "status": "supported with a caveat",
+  "attack": "Assumes 2 m2 area. A drifted path gives 930 V. Dayside plasma on a shaded suit is not analyzed."
+ },
+ {
+  "where": "06 30 second limit",
+  "claim": "Discharge meets 30 s: 4 s with no plasma, 18.6 s in the slowest fault modeled.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/drain.txt lines nominal and lamp dead, 5.5 G, board bleed open",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "Above about 50 nA the suit never reaches 100 V. Wake plasma alone takes 19 s, longer than the slowest fault quoted."
+ },
+ {
+  "where": "06 30 second limit and crew table; 07",
+  "claim": "Connecting through stowing is likely 27 s, low 15 s, high 75 s.",
+  "basis": "estimate",
+  "evidence": "supplement/code/reproduce.py crew time sum; supplement/bench-test-log.xlsx sheet 1a Handling",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Every step time is a guess. Nobody has tried it. Spare is 3 s."
+ },
+ {
+  "where": "07 table; 01 Table 1",
+  "claim": "System mass 14.88 kg, 17.86 kg with 20 percent growth, under 20 kg.",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/mass.txt",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "5.6 kg is allowance, not designed. Meter is not counted."
+ },
+ {
+  "where": "06 Gravity; 07",
+  "claim": "Lights, tone, check and heaters use about 36 W, capped at 40 W.",
+  "basis": "estimate",
+  "evidence": "supplement/code/results/heaters.txt 32.7 W plus 3 W",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "37 W heaters if petals tear. The controller is not designed."
+ },
+ {
+  "where": "06 Cold; 07",
+  "claim": "Lander heaters hold cups and lamp boxes at 233 K in 55 K surroundings.",
+  "basis": "calculated",
+  "evidence": "supplement/code/thermal/heater_cap.py",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Assumes a clean blanket with emissivity 0.03, no dust or sun."
+ },
+ {
+  "where": "06 Cold",
+  "claim": "Published data cover PEEK at 20 K and a related resistor at 87 K.",
+  "basis": "published",
+  "evidence": "supplement/references.md R19 and R06",
+  "reference": "R19; R06",
+  "status": "supported with a caveat",
+  "attack": "Resistors are rated only to 218 K. The 87 K part is a smaller one."
+ },
+ {
+  "where": "06 Cold",
+  "claim": "Lead, tip, pad, foam and bonds have no data at 55 K.",
+  "basis": "published",
+  "evidence": "supplement/references.md",
+  "reference": "R23; R09",
+  "status": "supported",
+  "attack": "A stated gap in a scored requirement. Worn parts are unheated."
+ },
+ {
+  "where": "06 Gravity, reuse; 01",
+  "claim": "Four walks mean 8 drains, 16 insertions with check pushes, 32 with margin.",
+  "basis": "calculated",
+  "evidence": "4 walks x 2 crew = 8; with a check push 16",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "Retries are not counted. No wear test."
+ },
+ {
+  "where": "04 s1 and s4",
+  "claim": "Surface path from rod to metal rim, behind petals and down the flare, is 147 mm.",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/check.txt section 8; supplement/code/results/surface-margins.txt",
+  "reference": "R03",
+  "status": "supported with a caveat",
+  "attack": "Dusty margin is 1.3 to 0.3, so flashover is not ruled out."
+ },
+ {
+  "where": "06 sees, hears, feels; 01",
+  "claim": "Neon lamp glows about 1 s, then blinks until 2.4 s.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/plasma-and-lamp.txt gap lines; supplement/code/circuit/drain_split.py, last flash 2.41",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "04 sheet 9 says steady about 2 s. Assumes the lamp strikes at once in the dark."
+ },
+ {
+  "where": "06 sees; 05 row 23; 04 s5",
+  "claim": "Black band showing means not seated; it hides about 2 mm before the click.",
+  "basis": "calculated",
+  "evidence": "supplement/code/mechanical/check.py; supplement/code/results/check.txt section 6",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "No black is not proof of seating. Seeing a band inside a dark cup is untested."
+ },
+ {
+  "where": "06 Forces; 04 s5; 05 row 22",
+  "claim": "Push about 22 N at the click, 7 N of it from the pad.",
+  "basis": "estimate",
+  "evidence": "supplement/code/results/check.txt friction lines, latch 15 N; 7 N pad on 04 sheet 3",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Pad force is an estimate for an unchosen material. Petal drag and cold are left out."
+ },
+ {
+  "where": "06 Forces; 05 row 22; 11",
+  "claim": "Pull about 26 N releases the wand, 19 to 37 N for friction 0.2 to 0.4.",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/check.txt, latch 26 to 44 N, less 7 N pad",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Range covers friction only. 04 sheet 5 says tight tolerance raises forces about 30 percent."
+ },
+ {
+  "where": "06 failure table summary",
+  "claim": "No single fault of 22 ends in a charged climb; 10 of 216 pairs do.",
+  "basis": "simulated",
+  "evidence": "supplement/code/circuit/procedure_check.py; supplement/code/results/failure-table.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Team model of its own table. Charged means over 1,100 V, not said in 06. Early pull, mid-run light failure left out."
+ },
+ {
+  "where": "05 Maturity; 01 Table 2",
+  "claim": "55 lines: 84% material, 67% tolerance, 60% all three, 24% named stock.",
+  "basis": "calculated",
+  "evidence": "05 sheet Maturity: 46, 37, 33 and 13 of 55",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Latch fingers repeat the guide part number; without that line all three is 59%. Some materials have no grade."
+ },
+ {
+  "where": "04 s8; 05 row 52; 07",
+  "claim": "Lead insulated for 110 kV with a 10 to 20 kilohm per meter carbon core.",
+  "basis": "design choice",
+  "evidence": "05 row 52",
+  "reference": "R23",
+  "status": "not shown",
+  "attack": "No supplier found. Cold bend and voltage rating unproven."
+ },
+ {
+  "where": "06 When something fails",
+  "claim": "Second try takes 45 s plus the step between cups, which misses 30 s.",
+  "basis": "estimate",
+  "evidence": "27 s + 18 s = 45 s; 06 crew table",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "The amber branch waits 15 s before the second try and counts 15 again, so about 60 s."
+ },
+ {
+  "where": "06 30 second limit",
+  "claim": "Apollo tasks ran 40 and 70 percent longer, so 27 s could become 38 to 46 s.",
+  "basis": "published",
+  "evidence": "supplement/references.md R16 and R17; 27 x 1.4 = 38, 27 x 1.7 = 46",
+  "reference": "R16; R17",
+  "status": "supported",
+  "attack": "A reviewer can say this shows the whole job likely misses 30 s."
+ },
+ {
+  "where": "06 crew table and figure",
+  "claim": "Step times: draw 7, push 6, hold 5, rail 1, pull 2, stow 4, margin 2 s.",
+  "basis": "estimate",
+  "evidence": "06 crew table rows sum to 27",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Hold high of 11 s is under the 15 s count fallback."
+ },
+ {
+  "where": "06 sees; 04 s9",
+  "claim": "Lamp runs only on the discharge and shows that charge flowed, not that the suit is safe.",
+  "basis": "design choice",
+  "evidence": "04 sheet 9; supplement/code/results/drain.txt, 149 flashes",
+  "reference": "R25; R26",
+  "status": "supported with a caveat",
+  "attack": "A connected suit under about 3 kV gives no blink. Cold and dark start are untested."
+ },
+ {
+  "where": "06 sees; 04 s9; 05 row 44",
+  "claim": "Amber before the push means the box has power and is waiting.",
+  "basis": "design choice",
+  "evidence": "04 sheet 9; 05 row 44",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "The light circuit is not designed."
+ },
+ {
+  "where": "06 sees",
+  "claim": "At about 4 s the light turns green and a tone sounds.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/green-light.txt, nominal 3.62 s",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "6 to 8 s on a drifted path. No suit audio link is defined. Circuit not designed."
+ },
+ {
+  "where": "06 sees; 01",
+  "claim": "Green means suit under about 500 V, or 1,000 V with a part failed or drifted.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/plasma-and-lamp.txt; 08 s4",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "With a failed part and drift together it is up to 1,500 V. 08 says so, 06 does not."
+ },
+ {
+  "where": "06 sees; 04 s9",
+  "claim": "A 40 V test pulse confirms the suit is still connected.",
+  "basis": "design choice",
+  "evidence": "04 sheet 9; 05 row 44",
+  "reference": "",
+  "status": "not shown",
+  "attack": "No circuit exists. The pulse must be told apart from plasma current of similar size."
+ },
+ {
+  "where": "06 sees; 05 row 22",
+  "claim": "The crew must feel the click through the grip to know the wand is seated.",
+  "basis": "assumed",
+  "evidence": "none in package",
+  "reference": "",
+  "status": "not shown",
+  "attack": "No evidence a pressurized glove feels this click through a long rod and grip."
+ },
+ {
+  "where": "06 In sun and in the dark",
+  "claim": "White flare about 18 cm across, lit by helmet lights, is the aiming mark.",
+  "basis": "design choice",
+  "evidence": "05 row 18; 04 sheet 4, 180 ID mouth",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Helmet lights are assumed. Dust on the white coat lowers contrast."
+ },
+ {
+  "where": "06 In sun and in the dark; 04 s4",
+  "claim": "Aim can be off by about 5 degrees and the guide leads the tip to center.",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/check.txt section 9, 5.1 to 5.7 degrees",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Pure geometry for a glove 0.8 to 0.9 m back. No suited trial."
+ },
+ {
+  "where": "04 s5",
+  "claim": "Off-center wand still clicks: rod shifts 0.56 mm, ridge stands 1.00 mm past the bumps.",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/check.txt section 6",
+  "reference": "",
+  "status": "supported",
+  "attack": "Geometry only. Printed fingers and dust not tested."
+ },
+ {
+  "where": "06 Staying connected; 04 s10; 05 row 61",
+  "claim": "Rail and rung covers of about 0.6 gigaohm run from cup to hatch.",
+  "basis": "design choice",
+  "evidence": "05 row 61; 04 sheet 10",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "No design, material or length. Carried as a 2 kg allowance."
+ },
+ {
+  "where": "06 Staying connected",
+  "claim": "Hand on rail keeps the suit near 17 V in wake plasma and 93 V in the plasma sheet.",
+  "basis": "calculated",
+  "evidence": "28 nA x 0.6 gigaohm = 17 V; 155 nA x 0.6 = 93 V",
+  "reference": "R11",
+  "status": "supported with a caveat",
+  "attack": "Needs the glove path. Glove resistance adds voltage. 2 m2 area is assumed."
+ },
+ {
+  "where": "06 Staying connected; 07; 04 s10",
+  "claim": "Glove palm must connect to suit conductor through 100,000 to 40 million ohms.",
+  "basis": "assumed",
+  "evidence": "04 sheet 10; 07 interfaces",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "No suit glove is known to do this. No derivation of the two limits is shown."
+ },
+ {
+  "where": "06 Staying connected",
+  "claim": "With an insulating glove a 30 s climb could put back about 4 kV or 23 kV.",
+  "basis": "calculated",
+  "evidence": "28 nA x 30 s / 200 pF = 4.2 kV; 155 nA gives 23 kV",
+  "reference": "R11",
+  "status": "supported",
+  "attack": "Shows the rail claim fails without a glove the suit does not yet have."
+ },
+ {
+  "where": "06 failure table summary",
+  "claim": "Plasma over 200 nA keeps the light amber; with no power a suit under about 3 kV gives no blink.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/plasma-and-lamp.txt; lamp strike lines 2.4 to 5.5 kV",
+  "reference": "",
+  "status": "supported",
+  "attack": "Both leave a drained crew told to stay off, with no next step beyond calling the lander."
+ },
+ {
+  "where": "06 failure table",
+  "claim": "If both lights are wrong, count 15 from the first blink, about 37 s.",
+  "basis": "estimate",
+  "evidence": "27 - 5 hold + 15 = 37; first flash 0.02 s in drain_split.py",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Misses 30 s. A late lamp start in the dark moves it later."
+ },
+ {
+  "where": "06 failure table",
+  "claim": "Wand pulled early leaves 13.9 kV at 1 s and 290 V at 3 s.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/drain.txt lines lifted at; supplement/code/circuit/drain_split.py",
+  "reference": "",
+  "status": "supported",
+  "attack": "Separate bounce model gives 15.9 kV at 1 s and 2.2 kV at 2 s. Pushing back gives a new spark, not in the table."
+ },
+ {
+  "where": "06 failure table",
+  "claim": "A new blink and still amber on the second try is a failed try; no new blink is most likely drained.",
+  "basis": "design choice",
+  "evidence": "supplement/code/circuit/procedure_check.py",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "No new blink also happens with a second open path below about 3 kV."
+ },
+ {
+  "where": "06 Operation",
+  "claim": "Each astronaut uses the cup on their own side, and neither touches until both have drained.",
+  "basis": "design choice",
+  "evidence": "04 sheet 10 plan view",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Second try uses the other cup. The table never says the crewmate clears it."
+ },
+ {
+  "where": "06 table note; 11",
+  "claim": "Both wands share one eyelet and suit conductor, with no backup.",
+  "basis": "design choice",
+  "evidence": "11 sheet Risk matrix R19",
+  "reference": "",
+  "status": "supported",
+  "attack": "A single point failure that stops every drain."
+ },
+ {
+  "where": "06 transport; 07",
+  "claim": "Each astronaut wears two wands, about 2.0 kg together.",
+  "basis": "calculated",
+  "evidence": "2 x 0.982 kg; supplement/code/results/mass.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Includes allowances for clips, crimps and suit clip."
+ },
+ {
+  "where": "06 transport; 04 s6",
+  "claim": "Wands ride in open snap clips at the backpack side, grips at the hip, under flaps.",
+  "basis": "design choice",
+  "evidence": "04 sheet 6; 05 row 60",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Clips not designed. 04 says one flap, 06 says flaps. Draw and stow untried."
+ },
+ {
+  "where": "06 Deployment; 07",
+  "claim": "A 900 mm wand stands about 120 mm above the backpack.",
+  "basis": "assumed",
+  "evidence": "none in package",
+  "reference": "",
+  "status": "not shown",
+  "attack": "No backpack height is given. Hatch fit is unchecked."
+ },
+ {
+  "where": "04 s6",
+  "claim": "Fallback sliding grip stows at about 790 mm.",
+  "basis": "assumed",
+  "evidence": "none in package",
+  "reference": "",
+  "status": "not shown",
+  "attack": "No drawing, mass or lead routing for the fallback."
+ },
+ {
+  "where": "06 Deployment",
+  "claim": "Crew meter each wand from eyelet to tip indoors before the walk.",
+  "basis": "design choice",
+  "evidence": "11 sheet Verification V14",
+  "reference": "",
+  "status": "not shown",
+  "attack": "No meter in the parts list or mass table, and no expected reading for the crew."
+ },
+ {
+  "where": "06 Deployment",
+  "claim": "Outbound push with a 40 V check confirms the path; no green, no walk.",
+  "basis": "design choice",
+  "evidence": "04 sheet 9",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Checks one wand at one cup. The backups are never tried. Check circuit not designed."
+ },
+ {
+  "where": "06 Deployment; 07",
+  "claim": "Heaters go on at least 12 h before first use; warm-up from 55 K takes about 11 h.",
+  "basis": "calculated",
+  "evidence": "supplement/code/thermal/heater_cap.py; supplement/code/results/heaters.txt, 11.3 h",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "0.7 h spare on assumed masses. At a 243 K set point the same model takes 833 h."
+ },
+ {
+  "where": "06 transport; 04 s10",
+  "claim": "Two cups are fitted to the lander before launch, at least 2 m from the hatch.",
+  "basis": "design choice",
+  "evidence": "04 sheet 10",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Needs the lander builder. Mouth height 1.1 m is assumed."
+ },
+ {
+  "where": "04 s6; 05 row 57",
+  "claim": "Path joints are crimped, but resistor terminals carry 96 percent tin solder.",
+  "basis": "published",
+  "evidence": "supplement/references.md R08 and R22; supplement/bench-test-log.xlsx sheet 3a Cold",
+  "reference": "R08; R22",
+  "status": "supported with a caveat",
+  "attack": "Not in the risk matrix. Dry ice at 195 K does not reach 55 K."
+ },
+ {
+  "where": "06 Dust",
+  "claim": "Two slit films cover the mouth, which points 10 to 20 degrees down.",
+  "basis": "design choice",
+  "evidence": "05 rows 20 and 21; 04 sheet 4",
+  "reference": "R27",
+  "status": "supported with a caveat",
+  "attack": "No dust test. No claim of how much dust is kept out."
+ },
+ {
+  "where": "06 Dust",
+  "claim": "Each wand is exposed about 2 minutes of an assumed 6 hour walk.",
+  "basis": "assumed",
+  "evidence": "none in package",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Exposure time is not adhesion. A charged wand attracts dust, not modelled."
+ },
+ {
+  "where": "07 power",
+  "claim": "Drain needs 0 W; light, tone and check take 0.5 W idle and 3 W active.",
+  "basis": "estimate",
+  "evidence": "05 row 44",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Circuit not designed, so the draw is a guess."
+ },
+ {
+  "where": "07 power",
+  "claim": "Heaters average 33 W; 33 W idle and 36 W active.",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/heaters.txt",
+  "reference": "",
+  "status": "supported",
+  "attack": "Hand calculation with assumed masses."
+ },
+ {
+  "where": "07 table note",
+  "claim": "Models give 9.3 kg, allowances 5.6 kg.",
+  "basis": "calculated",
+  "evidence": "supplement/code/mechanical/mass.py; supplement/code/results/mass.txt",
+  "reference": "",
+  "status": "supported",
+  "attack": "Densities for foam and lead are assumed."
+ },
+ {
+  "where": "07 table",
+  "claim": "Rail covers 2.00, electronics 1.00, blankets and heaters 0.60, mounts 0.50 kg.",
+  "basis": "assumed",
+  "evidence": "supplement/code/results/mass.txt allowance lines",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "No design behind any of these. Rail is the largest."
+ },
+ {
+  "where": "07 size; 01 Table 2",
+  "claim": "Cup with lamp box is 675 long, 195 wide, 234 high.",
+  "basis": "calculated",
+  "evidence": "03-cad-model.step bounding box",
+  "reference": "",
+  "status": "supported",
+  "attack": "Mounts and cables are outside this box."
+ },
+ {
+  "where": "07 size",
+  "claim": "Wand 900 long and 100 across; lead 1100: 750 flexible and 350 stiff sleeve.",
+  "basis": "design choice",
+  "evidence": "04 sheets 6 and 8; supplement/code/results/check.txt section 9",
+  "reference": "",
+  "status": "supported",
+  "attack": "The stiff 350 mm sleeve at the hip may snag. Not tried."
+ },
+ {
+  "where": "07 structure; 04 s6",
+  "claim": "Tip sags 0.3 mm on the Moon; 10 N bends it 33 mm at one eighth of breaking stress.",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/check.txt section 10",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "G-10 values are assumed, not from a maker sheet. Cold strength not used."
+ },
+ {
+  "where": "07 structure; 04 s6",
+  "claim": "Wand buckles at 172 N tip free, 1,400 N tip held; first bending 14 Hz.",
+  "basis": "calculated",
+  "evidence": "supplement/code/mechanical/rod_strength.py; supplement/code/results/check.txt section 10",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Grip held solid. Knocks, vibration and mounts not analyzed."
+ },
+ {
+  "where": "07 interfaces",
+  "claim": "Suit offers a bare hip eyelet joined to its inner conductor for both jaw clips.",
+  "basis": "assumed",
+  "evidence": "07 interfaces; 05 row 59",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "This suit feature does not exist yet. Clip jaw is not designed."
+ },
+ {
+  "where": "07 interfaces; 04 s2",
+  "claim": "Cup sits on four 30 mm G-10CR standoffs with a wide copper foil bond.",
+  "basis": "design choice",
+  "evidence": "05 rows 24 and 25; 04 sheet 2",
+  "reference": "R28",
+  "status": "supported with a caveat",
+  "attack": "Foil size not set. Lander interface not given."
+ },
+ {
+  "where": "04 s1 and s3",
+  "claim": "Spark lands on a hollow resistive pad 420 mm inside the metal, with no metal near it.",
+  "basis": "design choice",
+  "evidence": "04 sheets 1 and 3; 11 sheet Risk matrix R16",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Not shown that the spark avoids the side wall or foam first."
+ },
+ {
+  "where": "04 s4",
+  "claim": "Collar is 0.9 mm loose warm; 0.14 loose to 0.12 tight at 55 K.",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/check.txt section 7",
+  "reference": "R21",
+  "status": "supported with a caveat",
+  "attack": "PEEK shrinkage of 1.0 to 1.2 percent is a range, and the tight end stresses the bond."
+ },
+ {
+  "where": "04 s3; 05 row 12",
+  "claim": "SM108032006FE is rated 20 kV with a listed 12 week lead time.",
+  "basis": "published",
+  "evidence": "supplement/references.md R08 for 20 kV; none in package for lead time",
+  "reference": "R08",
+  "status": "supported with a caveat",
+  "attack": "No saved seller page backs the lead time or stock remark."
+ },
+ {
+  "where": "05 rows 36 to 43",
+  "claim": "Capacitors, gas tubes, lamp and small resistor are named catalog parts.",
+  "basis": "design choice",
+  "evidence": "05 rows 36 to 43",
+  "reference": "R08; R25",
+  "status": "supported with a caveat",
+  "attack": "Only Ohmite and VCC sheets are listed in references.md. No cold ratings for several."
+ },
+ {
+  "where": "05 row 40",
+  "claim": "Base board gas tube fires only if the lamp circuit is open.",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/drain.txt line rod and post bridged, tube fires 9",
+  "reference": "",
+  "status": "not shown",
+  "attack": "It also fires with the path bridged."
+ },
+ {
+  "where": "04 s7",
+  "claim": "Tip is hollow with a resistive skin, 1e5 to 1e7 ohm end to end.",
+  "basis": "design choice",
+  "evidence": "05 row 48; supplement/bench-test-log.xlsx sheet Tip resistance",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Coating not selected. No cold data."
+ },
+ {
+  "where": "bench log 2a",
+  "claim": "Expected bench drain times at 1, 2 and 5 kV for 2.4 gigaohm and 200 pF.",
+  "basis": "simulated",
+  "evidence": "supplement/code/circuit/drain_split.py rerun at 1, 2 and 5 kV",
+  "reference": "",
+  "status": "supported",
+  "attack": "Low voltage. Says nothing about the first spark or 110 kV."
+ },
+ {
+  "where": "bench log 1c",
+  "claim": "Maker lists 0.7 pF per resistor.",
+  "basis": "published",
+  "evidence": "supplement/references.md R08 lists 0.60 pF",
+  "reference": "R08",
+  "status": "not shown",
+  "attack": "Wrong value. The datasheet entry and 09 say 0.6 pF."
+ },
+ {
+  "where": "bench log 1a Latch",
+  "claim": "Latch passes at 26 to 44 N pull-out with the pad left out.",
+  "basis": "design choice",
+  "evidence": "supplement/bench-test-log.xlsx sheet 1a Latch",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "11 V13 gives 19 to 37 N without saying the pad is fitted."
+ },
+ {
+  "where": "06 Operation",
+  "claim": "One hand does the drain, with no knobs or fine finger motions.",
+  "basis": "design choice",
+  "evidence": "06 crew table; supplement/bench-test-log.xlsx sheet 1a Handling",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Flap, open clips and stow are untried with a pressurized glove."
+ },
+ {
+  "where": "06 Gravity, reuse and supplies",
+  "claim": "No consumables are used and nothing relies on weight.",
+  "basis": "design choice",
+  "evidence": "05 sheet Bill of materials; 06 transport",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "Life of pad, petals and fingers is untested. Wand sag and lead loop depend on gravity a little."
+ },
+ {
+  "where": "bench log 1a Handling",
+  "claim": "Handling passes if the step average total is at most the 75 s high total.",
+  "basis": "design choice",
+  "evidence": "supplement/bench-test-log.xlsx sheet 1a Handling",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "A 75 s pass line does not test the 30 s requirement."
+ }
+]

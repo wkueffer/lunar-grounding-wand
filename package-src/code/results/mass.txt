@@ -1,0 +1,54 @@
+Mass roll-up, kg. CAD = computed from the solid models with flight materials. est = allowance, not designed or assumed.
+Densities g/cm3: al 2.7, g10 1.85, peek 1.32, silicone 1.35, cfpeek 1.4, polyimide 1.42, foam 0.08, lead 1.35, ceramic 3.0, steel 7.9
+
+One cup assembly (foam and standoffs are listed further down; the latch fingers are part of the guide)
+  CAD  cup-shell x 1                                  2.032
+  CAD  angle-clip x 3                                 0.022
+  CAD  end-plate x 1                                  0.107
+  CAD  base-board x 1                                 0.020
+  CAD  post-tube x 1                                  0.022
+  CAD  post-socket x 1                                0.012
+  CAD  contact-pad x 1                                0.002
+  CAD  aiming-cone x 1                                0.010
+  CAD  collar x 1                                     0.439
+  CAD  centering-guide x 1                            0.170
+  CAD  dust-petals x 2                                0.038
+  CAD  petal-keeper x 1                               0.015
+  est  three post resistors (4 g each)                0.012
+  est  screws, copper, bond silicone, band clamp      0.060
+  total                                               2.961
+
+One lamp box
+  CAD  lamp-box x 1                                   0.087
+  CAD  lamp-hood x 1                                  0.039
+  est  board, capacitors, resistors, lamp, light, wires   0.090
+  total                                               0.216
+
+One wand set
+  CAD  rod-tube x 1                                   0.095
+  CAD  resistive-tip x 1                              0.003
+  CAD  latch-ridge x 1                                0.000
+  CAD  guard-disc x 1                                 0.118
+  CAD  grip x 1                                       0.129
+  CAD  lead x 1                                       0.289
+  CAD  clip-sleeve x 1                                0.056
+  est  12 rod + 6 clip resistors (4 g each)           0.072
+  est  epoxy filling the clip sleeve                  0.059
+  est  crimps, end fittings, suit clip                0.060
+  est  carry clips and flap                           0.100
+  total                                               0.982
+
+Whole system: 2 cups, 2 lamp boxes, 4 wand sets
+  2 cup assemblies                                                                               5.92
+  2 lamp boxes                                                                                   0.43
+  4 wand sets                                                                                    3.93
+  electronics (stated allowance)                                                                 1.00
+  mounts (stated allowance)                                                                      0.50
+  rail and rung covers (stated allowance)                                                        2.00
+  blankets, standoffs, heaters (allowance 0.6; CAD standoffs are 0.045 of it)                    0.60
+  foam lining x 2, from CAD at 80 kg/m3 assumed                                                  0.50
+  subtotal                                                                                      14.88
+  with 20 percent growth                                                                        17.86
+  limit                                                                                         20.00
+  margin under the limit with growth                                                             2.14
+Within the limit, so no weight cut is needed.

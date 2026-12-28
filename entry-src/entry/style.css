@@ -1,0 +1,20 @@
+/* Letter, 0.8 in margins. Body Georgia 11 pt with 0.38 pt tracking keeps every line under 15 characters per inch; 12.5 pt leading = 5.76 lines per inch. */
+@page{size:8.5in 11in;margin:.75in .8in .7in}
+html{font:11pt/12.5pt Georgia,serif;color:#111;letter-spacing:.38pt}
+body{margin:0}
+h1{font:bold 15pt/18pt Georgia,serif;margin:0 0 5pt;text-wrap:balance}
+h2{font:bold 11.5pt/13.5pt Georgia,serif;margin:8pt 0 2pt;text-wrap:balance;break-after:avoid}
+p{margin:0 0 5pt;text-wrap:pretty}
+p.sub{margin:0 0 6pt}
+table{border-collapse:collapse;width:100%;margin:3pt 0 7pt;break-inside:avoid}
+th,td{border-bottom:.5pt solid #888;padding:1.5pt 5pt 1.5pt 0;text-align:left;vertical-align:top;font:11pt/12.5pt Georgia,serif}
+thead th{border-bottom:1pt solid #111;font-weight:bold;vertical-align:bottom}
+tbody th{font-weight:normal}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums lining-nums}
+caption{caption-side:top;text-align:left;font-weight:bold;padding:0 0 2pt}
+figure{margin:4pt 0 7pt;break-inside:avoid}
+figure svg,figure img{display:block;width:100%;height:auto}
+figcaption{margin-top:2pt;text-wrap:pretty}
+ol,ul{margin:0 0 5pt;padding-left:16pt}
+li{margin:0 0 1.5pt;text-wrap:pretty}
+.pb{break-before:page}

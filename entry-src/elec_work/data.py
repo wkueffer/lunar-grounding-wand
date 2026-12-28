@@ -1,0 +1,107 @@
+import os as _os; ROOT_=_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))   # the repository folder
+import numpy as np, re, openpyxl
+from scipy.linalg import expm
+from openpyxl.styles import Font, Alignment
+A_=ROOT_+'/analysis'
+OUT=ROOT_+'/entry-src/entry/electrical-data.xlsx'
+import sys; sys.path.insert(0,A_); sys.path.insert(0,ROOT_+'/entry-src'); import inspect, drain_split as ds
+src=inspect.getsource(ds.sim).replace("x[2]=out; fl.append(t)","rows.append((t-1e-7,*x[:3])); x[2]=out; fl.append(t); rows.append((t,*x[:3]))").replace("k%10==0","(k%100==0 or (t<.1 and k%10==0))"); assert src.count("rows.append")==3
+ns={'np':np,'expm':expm}; exec(src,ns); r=ns['sim'](keep=True,T=30.); t100=r['t100']
+rows=[(0,110e3,0.,0.)]+[q for q in r['rows']]; assert r['flashes']==149 and round(t100,1)==4.0
+print('drain',r['flashes'],r['last'],t100,len(rows))
+wb=openpyxl.Workbook()
+def sheet(name,head,data,widths=None,note=None):
+    ws=wb.create_sheet(name); 
+    if note: ws.append([note])
+    ws.append(head); h=ws.max_row
+    for c in ws[h]: c.font=Font(bold=True); c.alignment=Alignment(wrap_text=True,vertical='top')
+    for d in data: ws.append(list(d))
+    for i,w in enumerate(widths or [16]*len(head)): ws.column_dimensions[openpyxl.utils.get_column_letter(i+1)].width=w
+    ws.freeze_panes=ws.cell(h+1,1); return ws
+wb.remove(wb.active)
+sheet('read me',['Sheet','What it holds'],[
+ ('drain curve','Suit voltage, suit current and lamp node voltage against time after contact. 110 kV, 200 pF, 2.4 gigaohm, lamp strikes 90 V and goes out at 60 V, no plasma current. Exact step between lamp flashes; a row just before and just after each flash. The record runs to 30 s.'),
+ ('cases','Every slow drain case: time to under 100 V, or voltage kept.'),
+ ('first jolt','Every run of two separate field models for the first nanoseconds after the spark, with one or a few assumptions changed.'),
+ ('waveforms','Current against time for two spark speeds in the declared case and for an instant step, model B, hand and arm included, 1 ns average.'),
+ ('electric field','Peak fields with the wand going in (static field model).'),
+ ('green light','When the green light comes on, and the suit voltage at that moment, for each case.'),
+ ('faults','Single and double faults.'),
+ ('wand and post voltage','Voltage along the resistors, ratings and surface flashover margins.'),
+ ('heaters','Hand calculation behind the 33 W average heater power.'),
+ ('Status','Nothing has been built or tested. Every number is calculated, simulated, assumed or read from a published source.'),
+ ('Circuit model','Three nodes: suit 200 pF; pad node behind 2.4 gigaohm, with 0.94 nF, a 2 gigaohm bleed and a 1000 V gas tube on the base board; lamp node behind 10 megohm, with 4.7 nF, a second 2 gigaohm bleed, a 300 V gas tube and the lamp. All return current passes a 100 kilohm sense resistor, too small to change the drain.'),
+ ('Field models','Two programs written separately, A and B, solve the same geometry. The declared peak is 0.75 mA over the suit, the highest of 10 runs of one case (0.37 to 0.75): 0.3 ns spark, 0.5 mm channel, resistors at permittivity 20, about 0.67 pF per part (the catalog lists 0.6 pF for this size). Every run is followed for 70 ns after the spark; four were repeated to 150 ns and gave the same peaks. Neither program has converged with its grid. Program A lists the net current in the gap, B the current in the spark channel. Neither has been checked against a measurement.'),
+ ('Sign','Voltages are magnitudes relative to the lander. The suit is negative.')],[24,120])
+for r in wb['read me'].iter_rows(min_row=2):
+    r[1].alignment=Alignment(wrap_text=True,vertical='top'); r[0].alignment=Alignment(vertical='top')
+sheet('drain curve',['time after contact (s)','suit voltage (V)','suit current (mA)','pad node voltage (V)','lamp node voltage (V)'],
+ [(round(float(t),7),round(float(v),2),float(f'{(v-p)/2.4e9*1e3:.5g}'),round(float(p),1),round(float(l),1)) for t,v,p,l in rows],[22,18,18,20,20])
+C=[('Design case, 110 kV, 200 pF, 2.4 gigaohm, lamp 90/60 V','under 100 V in 4.0 s; 149 flashes, last at 2.4 s with about 820 V left'),('100 kV','under 100 V in 4.0 s'),('150 kV','under 100 V in 4.3 s'),
+('Suit capacitance 100 pF','under 100 V in 2.0 s'),('Suit capacitance 400 pF','under 100 V in 8.0 s'),('Lamp spread (strike 65 to 150 V)','under 100 V in 3.8 to 5.3 s'),
+('Path drifts to 5.5 gigaohm','under 100 V in 8.8 s'),('Lamp never lights','under 100 V in 8.7 s'),('5.5 gigaohm and lamp never lights','under 100 V in 12.6 s'),('5.5 gigaohm, lamp never lights, one bleed open','under 100 V in 18.6 s'),
+('10 megohm resistor or lamp box wire open','under 100 V in 8.5 s; the 1000 V tube holds the pad node at 1 kV or less'),('10 megohm open and path at 5.5 gigaohm','under 100 V in 12.3 s'),
+('Rod resistors bridged (path 1.2 gigaohm)','under 100 V in 2.0 s'),('Clip or post resistors bridged (1.8 gigaohm)','under 100 V in 3.1 s'),('Two strings bridged, rod and post (0.6 gigaohm)','under 100 V in 1.1 s'),
+('Contact lost at 1 s','13.9 kV kept'),('Contact lost at 2 s','1.8 kV kept'),('Contact lost at 3 s','290 V kept'),('Contact bounce, wand opens for 1 to 300 ms at any time','suit current never above 0.046 mA, the peak of an unbroken contact. No field model run of the new spark at each re-closing; by linear scaling its jolt is at most the share of 110 kV that the suit still holds'),
+('Plasma current 28 nA (solar wind wake, mean), wand seated','180 V at 4 s, under 100 V at about 19 s, settles near 95 V'),('Plasma current 70 nA (magnetotail lobes, mean)','280 V at 4 s, settles near 240 V'),('Plasma current 137 nA (plasma sheet, mean)','430 V at 4 s, settles near 410 V'),('Plasma current 155 nA (plasma sheet, maximum)','480 V at 4 s, settles near 450 V, does not reach 100 V; the lamp keeps blinking about every 2 s'),('Plasma current 320 nA','settles near 850 V; green light never comes'),('Smallest suit voltage that makes the lamp blink once','3.3 kV (2.4 to 5.5 kV for lamps that strike at 65 to 150 V)')]
+sheet('cases',['case','result'],C,[62,70])
+import collect
+TAU={'step':'true instant step','snap':'jump to 100 kilohm, then about 11 ns','.03':'0.085 ns','.06':'0.17 ns','.1':'0.3 ns','.2':'0.6 ns'}
+D={'base':'middle case (resistor permittivity 10), not the declared case','h18':'middle case, finer grid','h125':'middle case, finest grid','h35':'middle case, coarser grid','h50':'middle case, coarsest grid','noarm':'no hand and arm','nofoam':'cup without foam','er3':'resistor capacitance low (permittivity 3)','er20':'DECLARED CASE: resistors near catalog capacitance (permittivity 20)','er20h50':'declared case, 0.5 mm grid','er20h35':'declared case, 0.35 mm grid','er20h25':'declared case, grid setting 0.25','er20h18':'declared case, 0.18 mm grid','er20h125':'declared case, grid setting 0.125 (mm in B)','er20t150':'declared case, 0.25 mm grid, followed to 150 ns','er20h50t150':'declared case, 0.5 mm grid, followed to 150 ns','er20wall':'declared case, 0.5 mm grid, outer wall 1.5 m farther out','er20wall25':'declared case, 0.25 mm grid, outer wall 1.5 m farther out','nofoam20':'cup without foam, resistors near catalog capacitance','tip80':'declared case, tip 80 mm long','foam30':'declared case, foam starts 30 mm behind the rim','thin':'spark channel 0.15 mm radius','wide':'spark channel 2 mm radius',
+'worst':'spark 2 mm radius, resistors near catalog capacitance','lead1k':'lead core 1 kilohm per meter','copper':'plain copper lead','nose3':'tip and pad permittivity 3','side.2':'stand-in for a side spark: cup 200 mm deep, bare metal straight ahead, no post','side.3':'stand-in for a side spark: cup 300 mm deep, bare metal straight ahead, no post','flash':'FAULT: flashover along the whole wand'}
+FL={'.1':'0.34 ns','.2':'0.66 ns','.5':'1.6 ns'}; J=[]
+K=[tuple(l.split()) for l in open(ROOT_+'/entry-src/elec_work/jolt_order.txt')]
+assert set(collect.R)==set(K), set(collect.R)^set(K)
+for sv,tag,sp in K:
+    v=collect.R[(sv,tag,sp)]
+    J.append((D[tag],'A' if sv=='1' else 'B',FL[sp] if tag=='flash' else TAU[sp],float('%.3g'%v['pk']),*[float('%.3g'%x) for x in v['w03']+v['w1']]))
+print('jolt rows',len(J))
+sheet('first jolt',['case (changes from the middle case)','model','spark rise time, 10 to 90 percent','peak spark current at tip (A)','lead, 0.3 ns average (mA)','over the suit, 0.3 ns average (mA)','lead, 1 ns average (mA)','over the suit, 1 ns average (mA)'],J,[52,8,18,16,16,18,16,18],
+ note='110 kV. Hand and arm, foam lining, hollow tip and pad, carbon-core lead (16 kilohm per meter), spark channel 0.5 mm radius and resistor permittivity 10 unless the case says otherwise. Over the suit means the net rate of change of charge on the top, sides and arm of the body cylinder; it is not current in the fabric. Case names from grid runs give the grid of that run; the other declared-case rows use 0.25 mm in B and the 0.18 setting in A.')
+E_=[('suit','0.28 to 0.30'),('glove','0.74 to 0.89'),('outside of the flare','0.36 to 0.41'),('metal rim of the cup','2.8 to 2.9'),('foam lining','1.8 to 2.4'),('rod inside the cup','7.0 to 8.4'),('tip','19')]
+G=[tuple(x.strip() for x in l.rsplit(':',1)) for l in []]
+import re as _re
+for l in open(A_+'/out/green3.txt'):
+    m=_re.match(r'(.{24}) (?:(never)|([\d.]+) s, suit (-?\d+) V)',l)
+    if m: G.append((m[1].strip(),'never' if m[2] else float(m[3]),None if m[2] else int(m[4])))
+def nm(n):
+    for a,b in (('nominal','design case, no plasma current'),('strike 65/50','lamp strikes at 65 V, out at 50 V'),('strike 150/100','lamp strikes at 150 V, out at 100 V'),('300 V clamp short','300 V gas tube shorted'),('lamp wire open','lamp box wire open'),('rod bridged','rod resistors bridged'),('5.5 G','path at 5.5 gigaohm'),('400 pF','suit 400 pF'),('100 pF','suit 100 pF')): n=n.replace(a,b)
+    return _re.sub(r'(\d+) nA',r'with \1 nA plasma current',n)
+G=[(nm(a),b,c) for a,b,c in G]+[('with 70 nA plasma current',3.82,292),('with 137 nA plasma current',4.21,425),('lamp dead, path at 5.5 gigaohm, 155 nA (two failures)',7.70,1189),('lamp wire open, path at 5.5 gigaohm, 155 nA (two failures)',8.46,1522)]; print('green rows',len(G),G[1],G[12])
+sheet('green light',['case','green light comes on (s after contact)','suit voltage then (V)'],G,[62,38,24],
+ note='Rule: path current under 0.2 microamp for 1 s without a break, and a 40 V test pulse finds the suit connected. 110 kV and 200 pF unless the case says otherwise. Circuit model; the light circuit is not designed.')
+sheet('electric field',['place','peak field, tip 20 to 300 mm from the pad (MV/m)'],E_,[28,36])
+F=[('Rod resistor string bridged','single',0.092,'drains in 2.0 s. Clip part 9.2 kV (rating 15.8), post part 18.3 kV (rating 20); at 150 kV a post part sees 25 kV'),
+('Clip sleeve bridged','single',0.061,'drains in 3.1 s. Rod part 6.1 kV, post part 12.2 kV'),('Post bridged','single',0.061,'drains in 3.1 s. Clip and rod parts 6.1 kV'),
+('One resistor shorted (100 or 200 megohm)','single','0.048 to 0.050','negligible change'),('Suit eyelet or its bond open','single',0,'no drain by either wand: no backup'),('Any resistor in the clip, rod or post, or the lead, open','single',0,'no drain, suit stays charged. No lamp. Use the second wand at the other cup'),
+('10 megohm or lamp box wire open','single',0.046,'drains in 8.5 s through the base board. No lamp'),('Base board capacitor, bleed or tube shorted','single',0.046,'drains; no lamp'),('Lamp never lights','single',0.046,'drains in 8.7 s'),
+('One bleed resistor open','single',0.046,'drains in 4.0 s'),('Sense resistor shorted or open','single',0.046,'drains; the test pulse reads no suit, so the light stays amber (by design rule, circuit not built). A diode pair carries the current if it is open'),('Lead cracked and touching lander metal, or arc at a dusty mouth','single','0.18 at most','held by the clip sleeve (0.6 gigaohm) alone; first jolt not modelled'),('Lamp box gas tube shorted','single',0.046,'drains; no lamp'),('Wand lifted early','single',0.046,'keeps 13.9 kV, 1.8 kV or 290 V if lifted at 1, 2 or 3 s'),
+('Foam lining missing','single',0.046,'first jolt as for the unlined cup: 2.6 to 5.8 mA at 0.3 ns and 5.9 to 23 mA at 0.17 ns over the suit'),
+('Whole wand surface flashover','single','0.092 steady; 1,400 to 3,500 first jolt','over the 1.0 mA limit'),('Spark to side of cup, tip 200 to 300 mm deep','single','0.061 steady','first jolt over the suit 1.2 to 1.9 mA at 0.3 ns, 3.7 to 6.0 mA at 0.17 ns (model A, spark straight to metal)'),
+('Rod and post strings both bridged','double',0.183,'drains in 1.1 s. Clip part 18.3 kV against 15.8'),('Rod string and clip sleeve both bridged','double',0.183,'post part 36.7 kV against 20'),('Clip sleeve and post both bridged','double',0.092,'rod part 9.2 kV against 15.8')]
+sheet('faults',['fault','kind','steady current at 110 kV (mA)','result'],F,[46,8,34,100])
+W=[('clip sleeve (six 100 megohm)','steady (settled)',27.5,4.6,15.8,''),('wand rod (twelve 100 megohm)','steady (settled)',55,4.6,15.8,''),('post (three 200 megohm)','steady (settled)',27.5,9.2,20,''),
+('rod, worst 27 mm','transient peak',30,'','',''),('rod, worst 31 mm (margin case)','transient peak',33,'','','3.9 (3.3 to 5.2)'),('rod, one 53 mm part','transient peak, over rating for up to about 0.4 ms','31 to 43','31 to 43',15.8,''),('rod, worst 100 mm','transient peak',46,'','',''),
+('post, whole 188 mm','transient peak',66,'','',''),('post, worst 32 mm (margin case)','transient peak',43,'','','3.0 (2.4 to 4.3)'),('post, one 53 mm length','transient peak, over rating for up to about 2 ms','38 to 59','38 to 59',20,''),
+('mouth, 147 mm over petals and flare, clean','steady 110 kV',110,'','','2.5 to 1.0'),('mouth, dust derating 0.5 to 0.33 (assumed)','steady 110 kV',110,'','','1.3 to 0.3')]
+sheet('wand and post voltage',['place','kind','voltage (kV)','voltage on one part (kV)','part rating (kV)','flashover margin'],W,[46,24,14,22,18,18],
+ note='Margins scale the 125 kV at which 30 mm of PEEK flashed over in vacuum (LLNL, 2005) as the square root of length, our assumption. Ranges for rod and post cover resistor capacitance; ranges for the mouth cover other published starting points (60 kV first discharge on the same sample, 47.6 kV on 10 mm of acrylic) and a weaker length law. The rod and post are glass-epoxy, for which no data were used.')
+X=[]
+for key,lab in (('er20_.06','0.17 ns spark'),('er20_.1','0.3 ns spark'),('er20_step','true instant step (energy off 4 percent)')):
+    z=np.load(f'{ROOT_}/analysis/out/run3B/{key}.npz'); t=z['t']; dt=t[1]-t[0]; n=int(round(1e-9/dt)); av=lambda k:(lambda c:np.abs(c[n:]-c[:-n])/(n*dt)*1e3)(np.concatenate([[0],np.cumsum(z[k])*dt]))
+    out,lead=av('out'),av('lead'); g=np.abs(z['gap']); t0=t[np.argmax(g>.02*g.max())]; tt=t[n-1:][:len(out)]; m=len(tt); step=int(np.ceil(m/500)); g=g[n-1:]
+    for j in range(0,m,step): X.append((lab,round(float((tt[j]-t0)*1e9),3),float('%.4g'%g[j:j+step].max()),float('%.4g'%lead[j:j+step].max()),float('%.4g'%out[j:j+step].max())))
+    print(lab,'peak lead',lead.max(),'out',out.max(),m)
+sheet('waveforms',['case','time after spark starts (ns), end of 1 ns window','net current in the gap (A)','lead current, 1 ns average (mA)','outside of suit current, 1 ns average (mA)'],X,[18,30,22,28,34],
+ note='Model B, declared case on the 0.25 mm grid (one of the 10 runs, peak 0.46 mA), hand and arm included, 110 kV. The spark itself is over before the first 1 ns window ends in the fast cases, so read its peak from the first jolt sheet. Each row is the largest value in its short time bin, so peaks are kept.')
+import contextlib, io, math
+sys.path.insert(0,ROOT_+'/package-src/code/thermal')
+with contextlib.redirect_stdout(io.StringIO()): import heater as H_
+H_.A_shell=math.pi*0.127*(0.6096-0.060)+math.pi*0.127**2/4; H_.A_collar=math.pi*0.195*0.120
+sh,co,ap,cd,cup,box=H_.budget(233,55,'mli','petals'); tot=2*(cup+box); assert 32.5<tot<33
+sheet('heaters',['heat lost, holding 233 K in 55 K surroundings','per unit (W)','both (W)','basis'],[
+ ('cup shell and end plate, under a blanket',sh,2*sh,'radiation, 0.232 m2, effective emissivity 0.03 (assumed blanket)'),('flare and collar, no blanket',co,2*co,'radiation, 0.074 m2, emissivity 0.9, at cup temperature (worst case)'),
+ ('cup mouth, half closed by the petals',ap,2*ap,'radiation, 176 mm opening, 0.5 of a black opening (assumed)'),('standoffs, bond foil and wire',cd,2*cd,'conduction, four G-10 standoffs 1 cm2 x 30 mm at 0.45 W/m K, plus metal'),
+ ('lamp box',box,2*box,'blanket radiation and four small standoffs'),('all heaters, average',None,tot,'about 33 W. 37 W if the petals are torn away'),('lights and contact check, idle / active',None,'0.5 / 3','estimate'),('everything, idle / active',None,'33 / 36','capped at 40 W by one controller. Warm-up from 55 K under the cap: about 11 h')],[46,14,14,80],
+ note='Hand calculation of the lander heater power. Not a thermal model, and not tested.')
+wb.save(OUT)

@@ -1,0 +1,6 @@
+part 0.3 pF, stray 8 pF per meter: first instant rod part 38 kV, post part 39 kV, clip part 0 kV | over rating for: rod 0.13 ms, post 0.52 ms, clip 0.00 ms
+part 0.3 pF, stray 16 pF per meter: first instant rod part 44 kV, post part 44 kV, clip part 0 kV | over rating for: rod 0.24 ms, post 1.04 ms, clip 0.00 ms
+part 0.3 pF, stray 25 pF per meter: first instant rod part 47 kV, post part 47 kV, clip part 0 kV | over rating for: rod 0.37 ms, post 1.74 ms, clip 0.00 ms
+part 0.6 pF, stray 8 pF per meter: first instant rod part 32 kV, post part 32 kV, clip part 0 kV | over rating for: rod 0.14 ms, post 0.56 ms, clip 0.00 ms
+part 0.6 pF, stray 16 pF per meter: first instant rod part 38 kV, post part 39 kV, clip part 0 kV | over rating for: rod 0.26 ms, post 1.04 ms, clip 0.00 ms
+part 0.6 pF, stray 25 pF per meter: first instant rod part 42 kV, post part 42 kV, clip part 0 kV | over rating for: rod 0.38 ms, post 1.57 ms, clip 0.00 ms

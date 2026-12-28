@@ -1,0 +1,57 @@
+"""Recompute the headline numbers of the entry and compare them with what the entry says.
+  python3 reproduce.py          circuit, green light, failure table, heaters, margins, sums (under a minute)
+  python3 reproduce.py --slow   also reruns two of the ten declared first-jolt runs, one in each field program (a few minutes, needs clang)
+Needs Python 3 with numpy and scipy. Nothing here is a measurement."""
+import contextlib, io, os, re, subprocess, sys
+H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H); bad = 0
+for d in ('circuit', 'thermal', 'fields'): sys.path.insert(0, os.path.join(H, d))
+def check(name, got, said, tol):
+    global bad
+    ok = abs(got-said) <= tol; bad += not ok
+    print(f"{'ok  ' if ok else 'DIFF'} {name:66s} computed {got:<10.4g} entry says {said:g}")
+from drain_split import sim
+import numpy as np
+print('Slow drain (circuit model)')
+check('steady current at 110 kV, mA', 110e3/2.4e9*1e3, .046, .0005)
+check('energy, J', .5*200e-12*110e3**2, 1.21, .005)
+n = sim(T=8.); check('time to 100 V, s', n['t100'], 4.0, .05); check('last lamp blink, s', n['last'], 2.4, .05)
+check('suit at last blink, V', sim(T=n['last'])['end'], 820, 15)
+for t, v in ((1, 13900), (2, 1800), (3, 290)): check(f'suit if contact is lost at {t} s, V', sim(T=float(t))['end'], v, .03*v)
+for nm, k, v in (('path at 5.5 gigaohm', dict(RW=5.5e9), 8.8), ('lamp never lights', dict(lamp=False), 8.7), ('10 megohm part or lamp wire open', dict(RP=None), 8.5),
+                 ('dead lamp, 5.5 gigaohm and one bleed open', dict(lamp=False, RW=5.5e9, RBb=None), 18.6), ('28 nA of plasma current', dict(Ip=28e-9), 19)):
+    check(f'time to 100 V, {nm}, s', sim(T=30., **k)['t100'], v, .5 if v == 19 else .06)
+check('settled voltage, 28 nA, V', sim(T=40., Ip=28e-9)['end'], 95, 3); check('settled voltage, 155 nA, V', sim(T=40., Ip=155e-9)['end'], 450, 10)
+for i, v in ((70, 240), (137, 410)): check(f'settled voltage, {i} nA, V (lamp blinks ripple it by a few volts)', sim(T=40., Ip=i*1e-9)['end'], v, 10)
+print('Green light rule')
+def green(**k):
+    R = np.array(sim(T=12., keep=True, **k)['rows']); I = (R[:, 1]-R[:, 2])/k.get('RW', 2.4e9); run = 0
+    for i, x in enumerate(I):
+        run = run+1 if x < 200e-9 else 0
+        if run >= 1000: return R[i, 0], R[i, 1]
+for nm, k, t, v in (('design case', {}, 3.62, 135), ('155 nA', dict(Ip=155e-9), 4.32, 464), ('5.5 gigaohm with 155 nA', dict(RW=5.5e9, Ip=155e-9), 7.74, 1031)):
+    a, b = green(**k); check(f'green light on, {nm}, s', a, t, .03); check(f'suit voltage then, {nm}, V', b, v, .02*v)
+print('Faults'); check('rod bridged, mA', 110e3/1.2e9*1e3, .092, .0005); check('clip or post bridged, mA', 110e3/1.8e9*1e3, .061, .0005); check('clip sleeve alone in the path, mA', 110e3/.6e9*1e3, .18, .005)
+def out(*a, cwd=None, env=None): return subprocess.run([sys.executable, *a], cwd=cwd, env={**os.environ, **(env or {})}, capture_output=True, text=True).stdout
+o = out('procedure_check.py', cwd='circuit'); m = re.search(r'1 faults: (\d+) cases, (\d+) climb', o); m2 = re.search(r'2 faults: (\d+) cases, (\d+) climb', o)
+check('single faults walked through the crew failure table, from 110 kV', int(m[1]), 22, 0); check('  of these, climbs while charged', int(m[2]), 0, 0); check('fault pairs walked', int(m2[1]), 216, 0); check('  of these, climbs while charged', int(m2[2]), 10, 0)
+o = out('overvoltage_time.py', cwd='fields'); check('longest time a rod part is over its rating, ms', max(map(float, re.findall(r'rod ([\d.]+) ms', o))), .4, .05); check('longest time a post part is over its rating, ms', max(map(float, re.findall(r'post ([\d.]+) ms', o))), 2, .3)
+print('Glove and spark speed')
+from glove_current import run, BOUND; from spark_rise import rise
+check('slow current, glove, clip and suit surface together, at most, mA', BOUND, .065, .0005)
+g = [run(h, l) for h in (5e-12, 30e-12) for l in (0, 1e-10)]; check('smallest glove peak over the cases tried, mA', min(a[0] for a in g), .005, .0005); check('largest glove peak over the cases tried, mA', max(a[0] for a in g), .047, .0005)
+check('fastest rise by the published law, 2 mm gap, ns', rise(2, 3e6, 0, .04e-12)[0], .26, .01); check('slowest rise by the published law, 10 mm gap, ns', rise(10, 1e6, 0, .055e-12)[0], 1.2, .05)
+print('Hardware')
+o = out('heater_cap.py', cwd='thermal'); check('heaters, average, W', float(re.search(r'233 K: petals ([\d.]+)', o)[1]), 33, .5); check('warm-up from 55 K, h', float(re.search(r'233 K:.*?warm up.*?: ([\d.]+) h', o, re.S)[1]), 11, .5)
+for L, f, v in ((147, 1, 2.5), (147, .5, 1.3), (147, 1/3, .84)): check(f'mouth flashover margin, best published sample, dust factor {f:.2g}', 125*(L/30)**.5*f/110, v, .06)
+check('mass, kg', 2*2.961+2*.216+4*.982+1+.5+2+.6+.5, 14.88, .02)
+T = ((2,4,10),(1,3,6),(2,4,12),(1,2,4),(4,5,11),(1,1,3),(1,2,4),(2,4,20),(1,2,5))
+for i, v in enumerate((15, 27, 75)): check(f"crew time, {('low','likely','high')[i]}, s", sum(r[i] for r in T), v, 0)
+if '--slow' in sys.argv:
+    print('First jolt, declared case: 0.3 ns spark, resistors near catalog capacitance, 1 ns average.\nThe entry declares 0.75 mA, the highest of 10 runs of this case. The program B run here is that one.')
+    e = {**os.environ, 'OMP_NUM_THREADS': '1'}; J = os.path.join(H, 'first-jolt')
+    b = subprocess.Popen([sys.executable, 'jolt_solver2.py', '0.5', '1', '1', '.1', 'fixed', '0.5', '70'], cwd=J, stdout=subprocess.PIPE, text=True, env={**e, 'LEADR': '16e3', 'TIPER': '1.7', 'TIPLEN': '40', 'POSTN': '24', 'POSTNER': '1.7', 'RODER': '20', 'POSTER': '20', 'WX': '1.5'})
+    a = subprocess.Popen([sys.executable, 'jolt_solver1.py', '.25', '0', '1.2e9', '.6e9', '.42', '188', '.1'], cwd=J, stdout=subprocess.PIPE, text=True, env={**e, 'WAND': '0.7', 'AFTER': '7e-8', 'LEAD': '1.1', 'TIPR': '1e6', 'ARCI': '1', 'GRADE': '20,630,20', 'TIP': '.04', 'TIPER': '1.7', 'POSTN': '24', 'LEADRES': '16e3', 'POST': '.6e9', 'LOSSY': '.2,19.1,90,-188,1.55', 'ARM': '1.0'})
+    import json
+    check('program B, 0.5 mm grid, wider space (the declared run), mA', json.loads(b.communicate()[0].strip().split('\n')[-1])['out1'], .754, .01)
+    check('program A at its 0.25 setting, over the suit, mA', float(a.communicate()[0].strip().split('\n')[-1].split('|')[2].split('/')[1]), .583, .01)
+print('\nAll match.' if not bad else f'\n{bad} DIFFERENT'); sys.exit(bool(bad))

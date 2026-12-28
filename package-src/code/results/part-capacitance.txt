@@ -1,0 +1,5 @@
+er 1: inside 0.016 pF | total, 8 mm metal between parts (as modeled) 0.121 | total, end caps and 1 mm wire leads (as on a bench) 0.058 | finer grid, both: 0.121, 0.051
+er 4: inside 0.065 pF | total, 8 mm metal between parts (as modeled) 0.166 | total, end caps and 1 mm wire leads (as on a bench) 0.099 | finer grid, both: 0.166, 0.091
+er 10: inside 0.162 pF | total, 8 mm metal between parts (as modeled) 0.257 | total, end caps and 1 mm wire leads (as on a bench) 0.186 | finer grid, both: 0.257, 0.178
+er 31: inside 0.504 pF | total, 8 mm metal between parts (as modeled) 0.591 | total, end caps and 1 mm wire leads (as on a bench) 0.516 | finer grid, both: 0.591, 0.507
+er 42: inside 0.682 pF | total, 8 mm metal between parts (as modeled) 0.768 | total, end caps and 1 mm wire leads (as on a bench) 0.692 | finer grid, both: 0.768, 0.683

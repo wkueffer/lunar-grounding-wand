@@ -1,0 +1,10 @@
+point cathode, eq. 4.4
+  gap  2 mm: rise 0.26 to 0.53 ns, peak 2.8 to 5.8 A, gap crossed at the peak 0.36 to 0.73 percent
+  gap  4 mm: rise 0.37 to 0.74 ns, peak 2.0 to 4.1 A, gap crossed at the peak 0.26 to 0.52 percent
+  gap  5 mm: rise 0.41 to 0.83 ns, peak 1.8 to 3.6 A, gap crossed at the peak 0.23 to 0.46 percent
+  gap 10 mm: rise 0.58 to 1.17 ns, peak 1.3 to 2.6 A, gap crossed at the peak 0.16 to 0.33 percent
+flat cathode, eq. 4.5
+  gap  2 mm: rise 1.59 to 3.69 ns, peak 0.6 to 1.6 A, gap crossed at the peak 2.86 to 4.59 percent
+  gap  4 mm: rise 2.53 to 5.85 ns, peak 0.4 to 1.0 A, gap crossed at the peak 2.27 to 3.65 percent
+  gap  5 mm: rise 2.94 to 6.79 ns, peak 0.3 to 0.9 A, gap crossed at the peak 2.11 to 3.38 percent
+  gap 10 mm: rise 4.66 to 10.78 ns, peak 0.2 to 0.5 A, gap crossed at the peak 1.67 to 2.69 percent

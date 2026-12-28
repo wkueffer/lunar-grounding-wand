@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Description of the Concept: Resistive Wand and Shielded Cup</title>
+<link rel="stylesheet" href="style.css">
+<style>
+table{break-inside:auto}
+tr{break-inside:avoid}
+table.req{table-layout:fixed}table.req td,table.req th{padding-top:1pt;padding-bottom:1pt}
+table.req th,table.req td{overflow-wrap:break-word}
+.c1{width:20%}.c2{width:28%}.c3{width:32%}.c4{width:20%}
+figcaption{margin-top:3pt}
+figure img{width:84%;margin:0 auto}
+h3{font:bold 11pt/12.5pt Georgia,serif;margin:5pt 0 1pt;break-after:avoid}
+ol.refs li{margin-bottom:2pt;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>Description of the Concept<br>Resistive Wand and Shielded Cup: Draining a Charged Spacesuit Before the Ladder</h1>
+
+<p><strong>The problem.</strong> The challenge sets a suit charged to 100 kV below the lander. We design for 110 kV on a suit that stores charge like a 200 picofarad capacitor, which is 1.21 J. That charge must be drained, gently and away from the body, before the astronaut touches the lander.</p>
+
+<p><strong>The idea.</strong> The astronaut pushes a 0.7 m resistive wand, joined to the suit by an insulated lead, into a metal cup on the lander until it clicks. The spark is meant to happen 42 cm deep inside the foam-lined cup, about 0.8 m from the glove, which stays about 0.35 m outside the cup's rim. A total of 2.4 gigaohms (billion ohms) holds the steady current to 0.046 mA while the suit drains to 100 V in about 4 s. A neon lamp powered only by the discharge shows that charge is flowing. A green light and tone say it is done.</p>
+
+<figure>
+<img src="fig/hero.png" alt="Side view of an astronaut at the foot of the lander ladder holding a long thin wand that reaches into a tilted metal cup. An insulated lead runs from the wand to a clip at the hip, a second wand is stowed on the backpack, and a resistive rail is beside the ladder.">
+<figcaption>Figure 1. Draining the suit at the foot of the ladder. One cup stands on each side.</figcaption>
+</figure>
+
+<p><strong>The result and its limit.</strong> Nothing has been built or tested yet, and all figures here are calculated, estimated, assumed or published. The steady current is 0.046 mA, 4 times under the 0.2 mA target. When the spark fires, a brief pulse also runs over the suit's outer surface, separate from the current in the lead. <strong>That pulse is our declared peak: 0.75 mA, under the 1.0 mA limit but over the 0.2 mA target.</strong> It is the highest of 10 model runs (0.37 to 0.75) for a spark that builds in 0.3 billionths of a second (0.3 ns), averaged over 1 ns, our choice (over 0.3 ns it reads 1.8 to 3.0 mA). <strong>A 0.17 ns spark gives 0.8 to 2.1 mA</strong>, and one four times wider 1.6 mA at 0.3 ns and 5.4 mA at 0.17 ns. In [2] a spark lit up within 0.2 ns, so fast ones are possible. We cannot show that the limit holds until we measure one in vacuum.</p>
+
+<h2>How it works, from contact to climb</h2>
+<p>Times are untried estimates. Indoors, beforehand, the crew member clips both leads to a bare metal eyelet at the hip and meters each wand.</p>
+<ol>
+<li><strong>Draw</strong> (7 s). Start 0.3 m back from the mark. Open the flap, take the grip, peel the wand out sideways and level it.</li>
+<li><strong>Aim and push</strong> (6 s). Check that the box light is amber. Aim at the white flare, step to the mark as the wand goes in, and push until it clicks, free hand down. The black band on the wand disappears.</li>
+<li><strong>Hold</strong> (5 s). Wait for the green light and tone, due at about 4 s. If both cups show dark or green, push anyway and count 15 from the lamp’s first blink.</li>
+<li><strong>Take the rail</strong> (1 s) with the free hand, then <strong>step back and pull straight out</strong> (2 s), hand still on the rail.</li>
+<li><strong>Stow</strong> (4 s). Lay the wand and lead in their clips and close the flap.</li>
+<li><strong>Climb</strong>, one hand on the rail.</li>
+</ol>
+<p>With a 2 s margin the job is likely 27 s (range 15 to 75 s), not counting the climb.</p>
+<p><strong>What happens electrically.</strong> As the resistive tip nears the soft contact pad, a small spark jumps the last gap inside the cup. Charge then flows from the suit through the clip sleeve (0.6 gigaohm), the rod (1.2) and the post under the pad (0.6) into the cup and lander. The current starts at 0.046 mA and halves about every third of a second. The lead’s carbon core damps the first pulse.</p>
+<p><strong>If something fails.</strong> No click, or no lamp and no green in 5 s: push once more, then use the second wand at the other cup. Until a lamp blinks or green comes, treat the suit as not connected and do not count. Amber 15 s after the first blink: the second wand at the other cup, and count 15. No new blink there: likely drained. If both tries fail, treat the suit as charged, touch no metal and call the lander. Pulling out early is not safe: contact lost after 1, 2 or 3 s leaves 13.9 kV, 1.8 kV or 290 V on the suit.</p>
+
+<h2>What each part does, and why it beat the alternative</h2>
+<figure>
+<img src="fig/section.png" alt="Labelled cutaway of the wand seated in the cup, showing the grip and guard disc, the rod with twelve resistors, the flare with petals, the centering guide with its spring fingers, the black band on the rod, the foam lining, the resistive tip on a soft pad, the resistive post, the lamp box and the bond to the lander.">
+<figcaption>Figure 2. Wand seated in the cup. The pad is 420 mm inside the metal rim.</figcaption>
+</figure>
+
+<h3>A one-piece wand, not a folding or sliding one</h3>
+<p>The wand is a glass-epoxy tube holding twelve 100 megohm resistors in series, 700 mm ahead of an insulating grip with a guard disc. It has no joint, slide or lock. A folding or sliding wand stows shorter, but adds a step, a gap for dust and a break in the insulation. The price is length: stowed, it stands about 120 mm above the backpack in our drawing.</p>
+
+<h3>A foam-lined cup, not a bare one</h3>
+<p>The cup is a 127 mm aluminum tube, 610 mm long, bonded to the lander. Its metal wall surrounds the spark. A 19.1 mm lining of carbon-loaded foam, a radio-wave absorber, starts 90 mm behind the rim and soaks up the first pulse. In our field models the lining cuts the current over the suit 11 to 18 times.</p>
+
+<h3>Flare, petals, guide and latch</h3>
+<p>A wide flare and a cone guide lead the tip from a 176 mm clear mouth to a 24 mm throat, allowing about 5 degrees of aim error either way. The rear of the guide is split into six spring fingers around the rod. A ridge on the rod snaps past them with a click, wherever the rod sits in the throat. A straight pull of about 26 N releases it (calculated, at room temperature). A 30 mm black band on the white wand is hidden when seated. It hides about 2 mm before the click, so only the click means seated.</p>
+
+<h3>A hollow resistive tip and pad, not metal or solid ones</h3>
+<p>Metal beside the spark would feed it stored charge at once. So does solid plastic: in the model it more than doubles the jolt. So the tip and the soft pad are thin hollow caps with a carbon-loaded skin (100 kilohm to 10 megohm end to end) and no metal. The post under the pad is resistive and takes a quarter of the voltage.</p>
+
+<h3>Why gigaohms, and not less</h3>
+<p>By Ohm's law 0.55 gigaohm would hold 110 kV to 0.2 mA. We use 2.4 because the suit still drains in 4 s, with 4 times less than the target current. It stays at 0.092 mA or less if any one section is bridged (shorted out), and with no fault each resistor runs well inside its limit once settled (4.6 kV against 15.8 kV on the wand, 9.2 against 20 kV on the post [9]).</p>
+
+<h3>A passive lamp, not only electronics</h3>
+<p>The discharge itself charges small capacitors that flash a neon lamp in a hooded box on the cup, about 150 times. It glows for about 1 s, then blinks until 2.4 s, with about 820 V left. It needs no power. It proves that charge flowed, not that the suit is safe. Neon can start late in the dark, so ours must be tested cold and dark. The green light and tone run on lander power. They come on when the current in the path has nearly stopped, which means the suit is under about 500 V (1,000 V with a fault or drift, 1,500 V with both), and a 40 V test pulse finds the suit still connected. This circuit is not designed yet. It stays amber if plasma feeds the suit over 200 nanoamps.</p>
+
+<h3>Rail and rung covers</h3>
+<p>Resistive covers (0.55 to 0.65 gigaohm to the lander) run beside each cup and up to the hatch, so the suit can stay equalized during the climb. This needs one thing from the suit: 100 kilohm to 40 megohm from glove palm to inner conductor. With an insulating glove the rail does nothing. The rail is never a backup for a charged suit.</p>
+
+<h2>Requirements: how each is met and how we know</h2>
+<table class="req">
+<caption>Table 1. The six numbered challenge requirements</caption>
+<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+<thead><tr><th scope="col">Requirement</th><th scope="col">How met</th><th scope="col">Value</th><th scope="col">How we know</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Discharge -100 kV suit to about +100 V lander</th><td>Wand into cup, through 2.4 gigaohms</td><td>110 kV to 100 V in 4.0 s with no plasma current. Plasma sets a floor: 95 V in the wake, 410 to 450 V in the plasma sheet</td><td>Circuit model with lamp box</td></tr>
+<tr><th scope="row">2. At most 1.0 mA, target 0.2 mA</th><td>Resistance at clip, lead, rod and post. Foam-lined cup, hollow tip and pad</td><td>Steady 0.046 mA. Declared peak 0.75 mA (0.3 ns spark), but up to 2.1 mA for a 0.17 ns spark, 5.4 if also wide</td><td>Calculation and two field models. Not shown until spark speed is measured</td></tr>
+<tr><th scope="row">3. Any arc stays off suit and astronaut</th><td>Intended spark is 42 cm inside a metal cup, about 0.8 m from the glove</td><td>Not shown. Needs parts and surfaces to hold the voltage. A flashover along the whole wand is the worst fault</td><td>Field model. Untested, especially with dust</td></tr>
+<tr><th scope="row">4. Under 20 kg</th><td>2 cups, 2 lamp boxes, 4 wands, rail covers, mounts</td><td>About 15 kg, about 18 kg with 20% growth</td><td>Solid models plus stated allowances</td></tr>
+<tr><th scope="row">5. Four moonwalks in 10 days</th><td>No consumables. Cups stay on the lander</td><td>8 drains for two crew. 16 insertions with outbound checks, 32 with margin</td><td>Count. Life and wear not tested</td></tr>
+<tr><th scope="row">6. Gravity, 55 to 238 K, dust, 30 s</th><td>Nothing relies on weight. Lander parts heated. Dust barriers</td><td>Drain 4 s. Whole job likely 27 s (15 to 75), untried</td><td>Published cold data in part, estimates. See below</td></tr>
+</tbody>
+</table>
+
+<table class="req pb">
+<caption>Table 2. Other scored items</caption>
+<colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+<thead><tr><th scope="col">Item</th><th scope="col">How met</th><th scope="col">Value</th><th scope="col">How we know</th></tr></thead>
+<tbody>
+<tr><th scope="row">Charge removal rate</th><td>Steady decay, slowed at the end by the lamp circuit</td><td>Time constant 0.48 s, 4.0 s to 100 V. Peak power 5.0 W</td><td>Calculation and circuit model</td></tr>
+<tr><th scope="row">Remaining voltage</th><td>Green light under about 500 V: 25 microjoules, 1/48,000 of the start. Then the rail</td><td>Seated: 95 V (28 nA, solar wind wake), 240 V (lobes), 410 to 450 V (plasma sheet), 930 V if the path has drifted too</td><td>Calculation and circuit model</td></tr>
+<tr><th scope="row">Path control</th><td>One wired path from eyelet to lander</td><td>The first pulse also runs over the suit (see assumptions)</td><td>Design and field model</td></tr>
+<tr><th scope="row">Electric field</th><td>Strongest at the tip, inside the cup. Suit and glove stay low</td><td>In MV/m (million volts per meter): suit 0.3, glove 0.7 to 0.9, tip 19</td><td>Static field model, clean parts</td></tr>
+<tr><th scope="row">Power, 40 W limit</th><td>Discharge needs none. Lander heaters keep cups at 233 K</td><td>All included: 33 W idle, 36 W active, capped at 40 W. Without heaters 0.5 and 3 W</td><td>Hand calculation, estimate</td></tr>
+<tr><th scope="row">Bonding</th><td>Jaw on bare eyelet. Wide foil from cup to lander</td><td>Suit side of the eyelet belongs to the suit</td><td>Jaw still to be designed</td></tr>
+<tr><th scope="row">Buildable parts</th><td>Stock tube and resistors, machined or printed parts</td><td>55 parts list lines: 84% have a material, 67% a tolerance, 60% both and a source (24% a named stock part)</td><td>Solid models, count</td></tr>
+<tr><th scope="row">Gloved use, low light</th><td>One hand, straight push. White flare, click, tone, light</td><td>About 5 degrees aim allowance</td><td>Geometry. Needs a suited trial</td></tr>
+<tr><th scope="row">Size carried and fitted</th><td>Wand at hip and backpack. Cup at ladder foot</td><td>Wand 900 mm. Cup about 675 mm long, 195 mm across</td><td>Solid models</td></tr>
+<tr><th scope="row">Wear</th><td>Tip, pad, fingers and petals rub</td><td>Needed life: 32 insertions. Pass: click force and contact unchanged</td><td>Test planned, not analyzed</td></tr>
+</tbody>
+</table>
+
+<h2>Assumptions we rely on</h2>
+<ul>
+<li><strong>Where the charge is.</strong> The suit has one conductive layer joined to the hip eyelet. Charge held on the insulating outer fabric, including in dust, is not drained by any bond wire, ours included.</li>
+<li><strong>Lander.</strong> It is sunlit at about +100 V, and holds its potential. The 46 microamp drain peak takes about 2 to 11 m² of sunlit bare metal, not checked against a real lander.</li>
+<li><strong>Interface.</strong> The suit offers a bare hip eyelet joined to its inner conductor. The suit ends at the eyelet and our device begins at the clip jaw. Current is given through the lead and over the outside of the suit. Current through the glove also counts: 0.065 mA at most after the first microsecond, by a circuit bound. The first nanoseconds are not computed.</li>
+<li><strong>Glove.</strong> The rail needs the glove resistance range given above.</li>
+<li><strong>Arc location.</strong> The cups are at the ladder foot, at least 2 m from the hatch and its oxygen, and are used with the hatch closed.</li>
+<li><strong>The 30 seconds.</strong> Written organizer answers count the discharge only: we take about 4 s, or 19 s to reach 100 V in solar wind wake plasma. A webinar expert twice said it covers the whole job: we estimate a likely 27 s and a slow 75 s, untried. The second wand drains 18 s after it is drawn, but over 45 s from the start of a failed first try, which misses 30 s.</li>
+</ul>
+
+<h2>Design for the lunar environment</h2>
+<p><strong>Cold.</strong> Heaters, blankets and glass-epoxy standoffs hold lander parts at 233 K, inside the foam rating. The lamp has no cold rating. Turn them on 12 h before first use. Worn parts see 55 to 238 K unheated. PEEK has tensile data at 20 K [5] and G-10CR glass-epoxy shrinkage data at 75 K [10]. The wand resistors are rated only to 218 K (-55 C). A smaller part of that family changed by 6.9% at 87 K in a published test [3], other chips by 38 to 54% at 12 K [4], and the drain still takes only 8.8 s if the whole path rises by 130%. Joints are crimped because tin-rich solder turns brittle [6], but the resistors’ own terminals carry 96% tin solder [9], so they need a cold test. No cold evidence: the lead (a similar copper-core lead is rated to 208 K [11]), the skin of tip and pad, the bonds and fill, the board parts.</p>
+<p><strong>Dust.</strong> Petals, a mouth tipped 10 to 20 degrees down, the wand flap and a contact check reduce and reveal contamination. The wand is out from under its flap about 2 minutes of an assumed 6 hour moonwalk, under 1% of the time. That is exposure, not adhesion, which we would test in LHS-1D simulant. Dust raised arcing on suit fabric in a plasma test [7]. The mouth surface averages 0.75 MV/m over 147 mm. Scaled from published short samples, its clean margin is 2.5 to 1.0, depending on the starting point and length law [1, 2]. With an assumed dust penalty it is 1.3 to 0.3, so the surface could flash over.</p>
+<p><strong>Vacuum and gravity.</strong> Nothing relies on weight. The foam [8] sheds carbon and has no vacuum data we could find, so it sits behind the guide and must pass an outgassing test or be replaced.</p>
+
+<h2>What is new, stated modestly</h2>
+<p>Not the parts. Published concepts already have a resistive staff, a docking cup and a lamp run by the discharge [12], and resistance on both sides of a contact inside a recessed cup [13]. <strong>What we add is an absorber lining around the first spark, so the first pulse over the suit is treated and not only the slow drain.</strong> We found no earlier example, but our search of earlier work was not complete.</p>
+
+<h2>What is not yet proven, and what we do first</h2>
+<p>In order of how much each could change the design:</p>
+<ol>
+<li><strong>Spark speed and width in vacuum.</strong> Two 0.085 ns runs gave 3.4 and 4.1 mA, instant sparks 9 to 10 mA. A spark jumping early to bare metal is over the limit even at 0.3 ns (1.2 to 1.9 mA, stand-in model). The foam conducts too, so the pad may not spark first.</li>
+<li><strong>Momentary overvoltage on resistors.</strong> At contact, one 53 mm resistor can see 31 to 43 kV on the wand (15.8 allowed) and 38 to 59 kV on the post (rated 20), for up to about 0.4 and 2 ms. That is 2 to 3 times rating. In a published test in liquid argon the weakest of 100 smaller parts broke down at 3.2 times [3].</li>
+<li><strong>Dusty surfaces.</strong> We found no flashover data for silicate dust on insulators in vacuum. A flashover along the whole wand would put 1.4 to 3.5 amperes over the suit for about a nanosecond, then 0.092 mA.</li>
+<li><strong>People.</strong> Carry position, aim, forces and times, in a suited mock-up.</li>
+<li><strong>Cold and materials.</strong> Lead bending, tip resistance, foam outgassing, latch and wear.</li>
+</ol>
+<p>The first-jolt models are simplified: the body is a cylinder on a metal floor, with the wand straight up and the lead in a metal arm, no second wand, dust, flare, guide, petals, rail or ladder, and foam that does not change with frequency. Over the suit, two programs differ by up to 3 times at matched settings, and neither settles as its grid is refined.</p>
+<p><strong>Plan.</strong> Technology readiness level (TRL, the NASA 1 to 9 maturity scale) is 2 today. Nothing is ordered or arranged. TRL 3 needs a 5 kV bench set, proposed first. TRL 4, proposed for Phase 2, adds cold and dusty parts and a 100 kV vacuum shot at an outside laboratory. TRL 5 to 6 needs a full-size unit in thermal vacuum with dust and suited operators.</p>
+
+<h1 class="pb">References</h1>
+<ol class="refs">
+<li>Watson, Caporaso, Sampayan, Sanders and Krogh, DC characterization of high gradient multilayer insulators, LLNL UCRL-CONF-212635, 2005. PDF pages 3 and 4. https://www.osti.gov/servlets/purl/877897</li>
+<li>Isa, Lee, Jalufka and von Baeyer, An experimental investigation of electric flashover across solid insulators in vacuum, NASA contractor report, 1984. PDF pages 9 and 28. https://ntrs.nasa.gov/citations/19840009410</li>
+<li>Bagby and others, Breakdown voltage of metal-oxide resistors in liquid argon, J. Instrum. 9 T11004, 2014. Table 1, pages 7 to 9. https://arxiv.org/abs/1408.4013</li>
+<li>Carpenter and others, Correcting impedance measurements for background parasitics to characterize circuit components in cryogenic environments, 2025. Table IV. https://arxiv.org/abs/2506.12268</li>
+<li>Wang, Bailey, Song, Huang and Yang, Evaluating the potential of thermoplastic polymers for cryogenic sealing applications, 2024. Tables 2 and 3. https://arxiv.org/abs/2406.01165</li>
+<li>Kirschman, Sokolowski and Kolawa, Die attachment for -120 C to +20 C thermal cycling of microelectronics for future Mars rovers, NASA/JPL, 1999. PDF page 2. https://ntrs.nasa.gov/citations/20000056903</li>
+<li>Chou, Wang, Yu and Wang, Laboratory experiments on dusty spacesuit charging and arcing in plasma, IEEE Trans. Plasma Sci. 47(8), 3898, 2019. We read the abstract only. https://doi.org/10.1109/tps.2019.2922243</li>
+<li>Emerson and Cuming, Eccosorb LS datasheet, 2002. Low limit of -70 C on PDF page 1; the maker’s newer sheets give none. https://www.rf-microwave.com/resources/products_attachments/5a4387325f6e1.pdf</li>
+<li>Ohmite, Slim-Mox resistor datasheet. The 15.8 kV figure is the 2.5 W limit at 100 megohm; the voltage rating is 20 kV. https://docs.rs-online.com/930e/A700000015232123.pdf</li>
+<li>Tobler, Materials for cryogenic wind tunnel testing, NBSIR 79-1624, 1980. Table 9.3. https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir79-1624.pdf</li>
+<li>Daburn, 2637 high voltage silicone rubber lead wire. http://www.daburn.com/specs/2637_Spec_Sheet_Rev_B.pdf</li>
+<li>Unpatentable.org, Diffusive charge-cloaking emitter staff for arc-starved grounding of lunar spacesuits, defensive publication, December 10, 2026. https://unpatentable.org/innovation/diffusive-charge-cloaking-emitter-staff-for-arc-starved-grounding-of-lunar-spacesuits/</li>
+<li>The Charge Staircase: lunar suit discharge in 12 seconds, a concept published for this challenge, Zenodo 25576804, December 2026. https://zenodo.org/records/25576804</li>
+</ol>
+<p>Plasma currents use NASA SLS-SPEC-159 Rev I (DSNE), Table 3.4.3-1, page 263, https://ntrs.nasa.gov/citations/20210024522, with 2 m² of collecting area assumed. Limits, target and the design voltage come from the challenge page.</p>
+</body>
+</html>

@@ -1,0 +1,5 @@
+LS-18 tip 400 mm from pad | lining_edge 0.16 lining 0.043 tip 16 wand_in_cup 0 wand_at_mouth 12 g10_wall 1.4 cup_wall 0.73 metal_rim 1.9 outside_flare 0.37 grip 0 glove 0.72 liner_bulk 0 suit 0.28 pad 7.1e-09
+LS-18 tip 330 mm from pad | lining_edge 1.9 lining 1.1 tip 18 wand_in_cup 6.5 wand_at_mouth 6.2 g10_wall 1.8 cup_wall 1.1 metal_rim 2.8 outside_flare 0.36 grip 0 glove 0.73 liner_bulk 0 suit 0.28 pad 1.3e-07
+LS-18 tip 300 mm from pad | lining_edge 2.4 lining 1.8 tip 19 wand_in_cup 7 wand_at_mouth 6.2 g10_wall 1.9 cup_wall 1.1 metal_rim 2.8 outside_flare 0.36 grip 0 glove 0.74 liner_bulk 0 suit 0.28 pad 6.5e-07
+LS-18 tip 100 mm from pad | lining_edge 2 lining 2.1 tip 19 wand_in_cup 8.4 wand_at_mouth 6.2 g10_wall 2.3 cup_wall 1.1 metal_rim 2.9 outside_flare 0.39 grip 0 glove 0.82 liner_bulk 0 suit 0.29 pad 0.049
+LS-18 tip 20 mm from pad | lining_edge 2 lining 2.1 tip 19 wand_in_cup 8.2 wand_at_mouth 6.2 g10_wall 2.2 cup_wall 1.1 metal_rim 2.9 outside_flare 0.41 grip 0 glove 0.89 liner_bulk 0 suit 0.3 pad 5.8

@@ -1,0 +1,53 @@
+# Built or downloaded, not source
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+package-src/pkg/
+package-src/tmp/
+*-rerun/
+entry-src/canvas/.chrome-*/
+entry-src/canvas/*.png
+entry-src/canvas/v1/
+entry-src/canvas/__pycache__/
+entry-src/elec_work/*.png
+cad/out/orders/
+cad/out/sheet*.png
+cad/out/section-check.png
+
+# Kept on the owner's computer only
+CLAUDE.local.md
+attic/
+drawing/
+research/
+# the contest's own text, which holds private meeting links: read it on the contest site
+entry-src/entry/requirements.txt
+entry-src/entry/criteria.txt
+# working notes of the owner's own review
+package-src/findings.py
+package-src/pkgsrc/README.md
+package-src/pkgsrc/review/
+package-src/reg/disp-*
+package-src/reg/new-*
+package-src/reg/probs-*
+package-src/reg/find.json
+
+# Earlier studies of older designs stay out, so nobody quotes an outdated number.
+analysis/*
+!analysis/drain_split.py
+!analysis/bench_checks.py
+!analysis/collect_jolt.py
+!analysis/entry_figs5.py
+!analysis/spark_law/
+!analysis/out/
+analysis/out/*
+!analysis/out/run3A/
+!analysis/out/run3B/
+!analysis/out/law/
+!analysis/out/green3.txt
+analysis/out/law/*.npz
+analysis/out/run3B/*.npz
+!analysis/out/run3B/er20_.06.npz
+!analysis/out/run3B/er20_.1.npz
+!analysis/out/run3B/er20_step.npz
+analysis/spark_law/runs/*.npz

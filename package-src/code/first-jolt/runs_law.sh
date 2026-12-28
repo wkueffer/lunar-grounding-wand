@@ -1,0 +1,18 @@
+#!/bin/zsh
+# The published spark law inside both programs, plus a gloved hand on the grip. An hour or more with six at once (JOBS=6); pick lines to rerun one case.
+# Output: OUT folder, B<name>.txt/.npz and A<name>.txt plus jolt1_*/hand1_*.npz. Then run law_sweep.py on that folder.
+# Names: h = grid (B: step in thousandths of a mm, A: grid setting), t80 = 80 mm tip nose, nh = no hand, g = modeled gap matched to the law's gap, r = channel radius.
+# Sparks: .03 = reference run, 0.085 ns rise; .1 = the 0.3 ns rise used in the entry; law:shape:cm/s:mm.
+cd ${0:a:h}; O=${OUT:-../results/spark-law-rerun}; mkdir -p $O; O=${O:a}; export OMP_NUM_THREADS=1; J=$(mktemp)
+P1=law:point:3e6:1; P2=law:point:3e6:2; P5=law:point:3e6:5; F1=law:flat:3e6:1; F2=law:flat:3e6:2
+b(){ echo "env LEADR=16e3 TIPER=1.7 POSTN=24 POSTNER=1.7 RODER=20 POSTER=20 TIPLEN=${5:-40} $4 SAVE=$O/B$3.npz python3 jolt_solver2.py $1 1 1 $2 fixed ${6:-0.5} 70 > $O/B$3.txt 2>&1" >> $J }
+a(){ echo "env WAND=0.7 LEAD=1.1 TIPR=1e6 GRADE=20,630,20 ARCI=${6:-1} AFTER=7e-8 ARM=1.0 TIP=${5:-.04} TIPER=1.7 POSTN=24 LEADRES=16e3 POST=.6e9 LOSSY=.2,19.1,90,-188,1.55 $4 OUTD=$O SAVE=1 TAG=$3 python3 jolt_solver1.py $1 0 1.2e9 .6e9 .42 188 $2 > $O/A$3.txt 2>&1" >> $J }
+H="HAND=1"
+a .125 .03 h125_ref $H .04 2; b 0.125 .03 h125_ref $H; b 0.125 $P1 h125_P1 $H; b 0.125 $P2 h125_P2 $H; a .125 $P1 h125_P1 $H .04 2; a .125 $P2 h125_P2 $H .04 2
+b 0.18 .03 h180_ref $H; b 0.18 .1 h180_s3 $H; b 0.18 $P1 h180_P1 $H; b 0.18 $P2 h180_P2 $H; b 0.18 .03 h180t80_ref $H 80; b 0.18 .03 h180nh_ref ""
+a .18 .03 h180_ref $H; a .18 .1 h180_s3 $H; a .18 $P1 h180_P1 $H; a .18 $P2 h180_P2 $H; a .18 .03 h180t80_ref $H .08; a .18 .03 h180nh_ref ""; a .18 $F1 h180_F1 $H; a .18 $P1 h180t80_P1 $H .08
+b 0.25 .03 h250_ref $H; b 0.25 .06 h250_ref6 $H; b 0.25 .1 h250_s3 $H; b 0.25 .03 h250nh_ref ""; b 0.25 .03 h250t80_ref $H 80; b 0.25 $P1 h250t80_P1 $H 80
+for s in P1 P2 P5 F1 F2; do b 0.25 ${(P)s} h250_$s $H; done; b 0.25 $P1 h250g_P1 "$H GAP=1"; b 0.25 $P2 h250g_P2 "$H GAP=2"; b 0.25 $P1 h250r2_P1 $H 40 2.0; b 0.25 $P1 h250r015_P1 $H 40 0.15; b 0.25 .03 h250r2_ref $H 40 2.0
+a .25 .03 h250_ref $H; a .25 .1 h250_s3 $H; a .25 $P1 h250_P1 $H; a .25 $P2 h250_P2 $H; a .25 $P5 h250_P5 $H; a .25 $F1 h250_F1 $H; a .25 .03 h250t80_ref $H .08; a .25 $P1 h250g_P1 "$H GAP=1"; a .25 $P2 h250g_P2 "$H GAP=2"
+b 0.35 .03 h350_ref $H; b 0.35 .03 h350t80_ref $H 80; b 0.35 $P1 h350_P1 $H; b 0.35 $P2 h350_P2 $H; b 0.5 .03 h500_ref $H; b 0.5 $P1 h500_P1 $H
+grep -E "${ONLY:-.}" $J > $J.run; seq $(wc -l < $J.run) | xargs -P ${JOBS:-3} -I{} sh -c "sed -n {}p $J.run | sh"   # one line per job; xargs on a Mac cannot pass lines this long

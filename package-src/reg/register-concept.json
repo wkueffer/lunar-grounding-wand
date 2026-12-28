@@ -1,0 +1,677 @@
+[
+ {
+  "where": "01 result; 01 Table 1 req 2; form short description; 08 s1",
+  "claim": "Declared first-pulse peak 0.75 mA over the suit surface, under the 1.0 mA limit, for a 0.3 ns spark",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 39-40, 62-75; supplement/code/results/first-jolt-B/er20wall_.1.txt",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "Highest run is coarsest grid with outer wall moved. Grids do not converge. Spark speed is assumed."
+ },
+ {
+  "where": "01 result",
+  "claim": "0.75 mA is the highest of 12 model runs of one case, which read 0.35 to 0.75",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 72-75",
+  "reference": "",
+  "status": "supported",
+  "attack": "Twelve related runs of two programs sharing one geometry are not twelve independent checks."
+ },
+ {
+  "where": "01 result; 01 Table 1 req 2; form",
+  "claim": "A 0.17 ns spark gives 0.7 to 1.3 mA, so the limit is not shown to hold",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 37, 38, 61, 63, 66, 70, 71; supplement/code/results/first-jolt-B/er20long_.06.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "No 0.17 ns run used the moved outer wall that raised the 0.3 ns peak, so the top may be low."
+ },
+ {
+  "where": "01 result; 08 s4",
+  "claim": "A spark four times wider gives 1.6 mA at 0.3 ns and 4.7 mA at 0.17 ns",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/worst_.1.txt; supplement/code/results/first-jolt-B/worst_.06.txt",
+  "reference": "",
+  "status": "supported",
+  "attack": "Real spark width in vacuum is unknown, so the 4.7 mA case cannot be excluded."
+ },
+ {
+  "where": "01 result; 08 s1",
+  "claim": "The 1 ns averaging window used for the peak is our own choice",
+  "basis": "design choice",
+  "evidence": "supplement/code/results/averaging-window.txt; 08 s4",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "Over 0.3 ns the declared case reads 1.8 to 3.0 mA. Document 01 does not say this."
+ },
+ {
+  "where": "01 result",
+  "claim": "Published work suggests sparks as fast as 0.17 to 0.3 ns are possible",
+  "basis": "published",
+  "evidence": "supplement/references.md",
+  "reference": "R02",
+  "status": "supported with a caveat",
+  "attack": "Source times when light appears, not current rise, on another gap. 01 drops the caveat that 08 gives."
+ },
+ {
+  "where": "01 Not yet proven 1",
+  "claim": "A 0.085 ns spark gives 3.4 mA; an instant one 7 to 8 mA",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/base_.03.txt; supplement/code/results/first-jolt-B/base_step.txt; supplement/code/results/first-jolt-B/er20_step.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "The 3.4 mA run uses middle resistor capacitance, not the declared case. One program only."
+ },
+ {
+  "where": "01 Not yet proven 1; 08 s4; 10",
+  "claim": "Early spark to bare metal gives 1.2 to 1.9 mA even at 0.3 ns, over the limit",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-A/side.2_.1.txt; supplement/code/results/first-jolt-A/side.3_.1.txt; 09 sheet faults row 18",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Stand-in with metal straight ahead, one program, middle capacitance. A real sideways spark is not modeled."
+ },
+ {
+  "where": "01 Not yet proven 1",
+  "claim": "We have not shown that the pad always sparks before the foam or cup wall",
+  "basis": "assumed",
+  "evidence": "08 s4",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "If the pad does not spark first, the normal sequence is over the limit."
+ },
+ {
+  "where": "01 lining; Table 1 req 2",
+  "claim": "The foam lining cuts the current over the suit 11 to 15 times",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 5-11, 29-34, 40, 76; supplement/code/results/first-jolt-B/nofoam20_.1.txt",
+  "reference": "R09",
+  "status": "supported with a caveat",
+  "attack": "In the declared case the ratio is 10.6. Jump case in program A gives 7.6. Foam data start at 2 GHz."
+ },
+ {
+  "where": "01 hollow tip",
+  "claim": "Solid plastic at the tip and pad more than doubles the jolt",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/nose3_.1.txt; supplement/code/results/first-jolt-B/base_.1.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "One program, one speed. Modeled as a permittivity change from 1.7 to 3, not as solid parts."
+ },
+ {
+  "where": "01 hollow tip",
+  "claim": "Metal beside the spark would feed it stored charge at once, so tip and pad have no metal",
+  "basis": "design choice",
+  "evidence": "05 rows 13 and 48",
+  "reference": "",
+  "status": "not shown",
+  "attack": "No model run isolates a metal tip. Physics argument only."
+ },
+ {
+  "where": "01 What happens",
+  "claim": "The lead's carbon core damps the first pulse",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/first-jolt-B/copper_.1.txt; supplement/code/results/first-jolt-B/base_.1.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Over the suit the change is only 0.41 to 0.31 mA. No supplier found for the carbon core lead."
+ },
+ {
+  "where": "01 Not yet proven, model limits",
+  "claim": "First-jolt models are simplified; two programs differ by up to 3 times at matched settings and neither converges",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 4-28; 08 s8",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Over the suit only. Lead current differs 6 to 9 times between programs in the no-arm rows."
+ },
+ {
+  "where": "01 Assumptions, Interface",
+  "claim": "Current through the glove counts toward the limit and has not been computed",
+  "basis": "assumed",
+  "evidence": "08 s4",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "The hand holds the wand. The unknown part could be the largest one at the body."
+ },
+ {
+  "where": "01 Assumptions, Interface",
+  "claim": "The boundary: suit ends at the eyelet; current is counted through the lead and over the suit",
+  "basis": "design choice",
+  "evidence": "08 s4; 09 sheet first jolt row 2",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Over the suit is a charge rate on a cylinder, not fabric current. 01 gives no first-pulse lead value."
+ },
+ {
+  "where": "01 idea; result; Table 1; form",
+  "claim": "Steady current 0.046 mA at 110 kV through 2.4 gigaohms, 4 times under the 0.2 mA target",
+  "basis": "calculated",
+  "evidence": "110 kV / 2.4 gigaohm = 0.0458 mA; supplement/code/reproduce.py",
+  "reference": "R01",
+  "status": "supported",
+  "attack": "It is the slow drain only. The scored peak is the first pulse."
+ },
+ {
+  "where": "01 idea; Table 1 req 1; Table 2; form",
+  "claim": "Suit drains 110 kV to 100 V in 4.0 s without plasma; time constant 0.48 s, peak 5.0 W",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/drain.txt; supplement/code/circuit/drain_split.py; 09 sheet cases row 2",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Lumped circuit with one conducting suit layer. Plasma raises or prevents this."
+ },
+ {
+  "where": "01 problem",
+  "claim": "Suit modeled as 200 pF at 110 kV holds 1.21 J; challenge sets 100 kV",
+  "basis": "contest rule",
+  "evidence": "0.5 x 200 pF x (110 kV)^2 = 1.21 J",
+  "reference": "R01; R12",
+  "status": "supported",
+  "attack": "A published suit model uses 100 pF. Real suit capacitance varies with posture and surroundings."
+ },
+ {
+  "where": "01 Assumptions, charge",
+  "claim": "The suit has one conducting layer joined to the hip eyelet; charge on outer fabric is not drained",
+  "basis": "assumed",
+  "evidence": "08 s2; 11 sheet Risk matrix R18",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Charge left on fabric can enter an oxygen-rich cabin. No backup."
+ },
+ {
+  "where": "01 Assumptions, Interface",
+  "claim": "The suit offers a bare hip eyelet joined to its inner conductor",
+  "basis": "assumed",
+  "evidence": "06 Deployment; 07 Interfaces",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "No suit data shows such an eyelet. It is also a single point of failure for both wands."
+ },
+ {
+  "where": "01 Table 1 req 1; Table 2; 30 seconds; 08 s5; form",
+  "claim": "Plasma floors 95, 240, 410 to 450 V (930 V drifted); 19 s to 100 V in wake plasma",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/plasma-and-lamp.txt; supplement/code/results/drain.txt; 09 sheet cases rows 21-25",
+  "reference": "R11; R12",
+  "status": "supported with a caveat",
+  "attack": "Assumes 2 square meters collecting area. A published model uses 12, which raises floors."
+ },
+ {
+  "where": "01 Lander",
+  "claim": "Lander holds about +100 V; 46 microamps needs about 2 to 11 square meters of sunlit bare metal",
+  "basis": "estimate",
+  "evidence": "46 / 20 = 2.3; 46 / 4 = 11.5 square meters; 08 s2",
+  "reference": "R04",
+  "status": "assumption stated as such",
+  "attack": "No lander charge balance. 01 cites no source for the photoemission rates."
+ },
+ {
+  "where": "01 Why gigaohms",
+  "claim": "0.55 gigaohm would hold 110 kV to 0.2 mA; 2.4 is used with 4 times margin",
+  "basis": "design choice",
+  "evidence": "110 kV / 0.2 mA = 0.55 gigaohm",
+  "reference": "",
+  "status": "supported",
+  "attack": "More resistance slows drain under drift and plasma."
+ },
+ {
+  "where": "01 Why gigaohms",
+  "claim": "Steady current stays at 0.092 mA or less if any one section is bridged",
+  "basis": "calculated",
+  "evidence": "110 kV / 1.2 gigaohm = 0.092 mA; 09 sheet faults rows 2-5",
+  "reference": "",
+  "status": "supported",
+  "attack": "Two bridged sections reach 0.18 mA."
+ },
+ {
+  "where": "01 Why gigaohms",
+  "claim": "Each resistor runs well inside its rating once settled: 4.6 of 15.8 kV, 9.2 of 20 kV",
+  "basis": "calculated",
+  "evidence": "09 sheet wand and post voltage rows 3-5; 09 sheet faults row 2",
+  "reference": "R08",
+  "status": "supported with a caveat",
+  "attack": "True only with no fault. Rod bridged puts post parts at 18.3 of 20 kV. 15.8 is a power limit."
+ },
+ {
+  "where": "01 Not yet proven 2",
+  "claim": "At contact one part sees 31 to 43 kV on wand and 38 to 59 kV on post, 2 to 3 times rating",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/rod-and-post-voltage.txt; supplement/code/fields/lined_field19.py",
+  "reference": "R08",
+  "status": "supported",
+  "attack": "Likely part damage over repeated drains. At 150 kV the post reaches about 4 times rating."
+ },
+ {
+  "where": "01 Not yet proven 2",
+  "claim": "Overvoltage lasts up to about 0.4 ms on the wand and 2 ms on the post",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/overvoltage-time.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Simple ladder model with assumed stray capacitance, not the same model as the peak voltages."
+ },
+ {
+  "where": "01 Not yet proven 2",
+  "claim": "Weakest of 100 smaller parts of the family broke down at 3.2 times rating in liquid argon",
+  "basis": "published",
+  "evidence": "supplement/references.md",
+  "reference": "R06",
+  "status": "supported",
+  "attack": "Different part, liquid argon, 3 s pulses. It does not show our parts survive."
+ },
+ {
+  "where": "01 idea; Table 1 req 3; form",
+  "claim": "The spark is meant to happen 42 cm deep in the cup, about 0.8 m from the glove",
+  "basis": "design choice",
+  "evidence": "04 sheets 1 and 10; supplement/code/mechanical/params.py",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Intent only. An early wall spark or mouth flashover happens elsewhere."
+ },
+ {
+  "where": "01 idea; Figure 1",
+  "claim": "The glove stays about 0.35 m outside the cup rim",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/check.txt; 04 sheet 10",
+  "reference": "",
+  "status": "supported",
+  "attack": "Hand position on the 200 mm grip changes it by several centimeters."
+ },
+ {
+  "where": "01 Table 1 req 3",
+  "claim": "Arcs stay off suit and astronaut if the parts withstand the voltage",
+  "basis": "assumed",
+  "evidence": "08 s6; 11 sheet Risk matrix R02, R03, R05",
+  "reference": "",
+  "status": "not shown",
+  "attack": "Dusty mouth margin is 1.3 to 0.3 and resistors are over rating at contact. Untested."
+ },
+ {
+  "where": "01 Dust",
+  "claim": "Mouth surface averages 0.75 MV/m over 147 mm",
+  "basis": "calculated",
+  "evidence": "110 kV / 147 mm = 0.75 MV/m; supplement/code/results/check.txt",
+  "reference": "",
+  "status": "supported",
+  "attack": "Average field hides higher local field at edges and the metal rim."
+ },
+ {
+  "where": "01 Dust",
+  "claim": "Clean mouth flashover margin 2.5 to 1.0 depending on the published sample",
+  "basis": "estimate",
+  "evidence": "supplement/code/results/surface-margins.txt; supplement/code/fields/margins.py",
+  "reference": "R03; R02",
+  "status": "supported with a caveat",
+  "attack": "Five-fold length scaling with an assumed square root law. Low end also uses a weaker law."
+ },
+ {
+  "where": "01 Dust",
+  "claim": "With an assumed dust penalty the margin is 1.3 to 0.3, so the mouth could flash over",
+  "basis": "assumed",
+  "evidence": "supplement/code/results/surface-margins.txt; 09 sheet wand and post voltage row 14",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "The dust factor 0.5 to 0.33 has no data. Margin under 1 defeats requirement 3."
+ },
+ {
+  "where": "01 Not yet proven 3",
+  "claim": "A whole-wand flashover puts 1.4 to 3.5 A over the suit for about a nanosecond, then 0.092 mA",
+  "basis": "simulated",
+  "evidence": "09 sheet first jolt rows 58-60; 09 sheet faults row 17",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "One program. Over the limit by more than a thousand times, with no backup."
+ },
+ {
+  "where": "01 Assumptions, Arc location",
+  "claim": "Cups at the ladder foot, at least 2 m from the hatch, used with the hatch closed",
+  "basis": "design choice",
+  "evidence": "04 sheet 10; 06 Lunar surface transport",
+  "reference": "R15",
+  "status": "supported",
+  "attack": "Distance does not remove charge carried on fabric into the cabin."
+ },
+ {
+  "where": "01 Table 2 Electric field",
+  "claim": "Peak field: suit 0.3, glove 0.7 to 0.9, tip 16 to 19 MV/m",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/static-field.txt; 09 sheet electric field rows 2-8",
+  "reference": "R04",
+  "status": "supported",
+  "attack": "Glove is only 1.1 to 1.4 times under 1 MV/m, with clean parts."
+ },
+ {
+  "where": "01 How it works; Table 1 req 6; 30 seconds",
+  "claim": "Whole job likely 27 s, range 15 to 75 s, not counting the climb",
+  "basis": "estimate",
+  "evidence": "06 table Crew seconds; supplement/code/reproduce.py",
+  "reference": "R16; R17",
+  "status": "assumption stated as such",
+  "attack": "Untried. Apollo tasks ran 40 to 70 percent longer, giving 38 to 46 s."
+ },
+ {
+  "where": "01 30 seconds; Table 1 req 6",
+  "claim": "Written organizer answers count the discharge only; a webinar expert twice said the whole job",
+  "basis": "contest rule",
+  "evidence": "none in package",
+  "reference": "",
+  "status": "not shown",
+  "attack": "Saved rule text is not in the package. On the wide reading the slow case fails."
+ },
+ {
+  "where": "01 30 seconds",
+  "claim": "Second wand drains 18 s after it is drawn, but over 45 s from a failed first try, missing 30 s",
+  "basis": "estimate",
+  "evidence": "06 When something fails; 11 sheet Risk matrix R04",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "A backup that misses 30 s fails the rule for backups."
+ },
+ {
+  "where": "01 Table 1 req 6; 30 seconds",
+  "claim": "The discharge alone takes about 4 s, inside 30 s",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/drain.txt; 09 sheet cases rows 2-13",
+  "reference": "R01",
+  "status": "supported",
+  "attack": "Slowest modeled fault is 18.6 s. Plasma above about 30 nA never reaches 100 V."
+ },
+ {
+  "where": "01 If something fails",
+  "claim": "No lamp blink means treat the suit as not connected and do not count",
+  "basis": "design choice",
+  "evidence": "06 When something fails",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Document 06 lets the crew go on green with no lamp. The two rules differ."
+ },
+ {
+  "where": "01 If something fails",
+  "claim": "If both tries fail, treat the suit as charged, touch no metal and call the lander",
+  "basis": "design choice",
+  "evidence": "supplement/code/results/failure-table.txt; supplement/code/circuit/procedure_check.py",
+  "reference": "",
+  "status": "supported",
+  "attack": "Leaves a charged astronaut outside with no further means."
+ },
+ {
+  "where": "01 If something fails; Table 1",
+  "claim": "Contact lost after 1, 2 or 3 s leaves 13.9 kV, 1.8 kV or 290 V",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/drain.txt; 09 sheet cases rows 17-19",
+  "reference": "",
+  "status": "supported",
+  "attack": "Crew may pull early. Only the latch and light guard against it."
+ },
+ {
+  "where": "01 passive lamp; idea; form",
+  "claim": "Neon lamp on discharge power glows about 1 s, blinks to 2.4 s, about 150 flashes, 820 V left",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/drain.txt; supplement/code/results/plasma-and-lamp.txt; 09 sheet cases row 2",
+  "reference": "R25",
+  "status": "supported with a caveat",
+  "attack": "Strike and go-out voltages assumed. Cold and dark start untested."
+ },
+ {
+  "where": "01 passive lamp; Table 2",
+  "claim": "Green light means suit under about 500 V, or 1,000 V if a part failed or drifted",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/green-light.txt; 09 sheet green light rows 3-22",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Two faults give up to about 1,500 V. 01 omits this."
+ },
+ {
+  "where": "01 passive lamp; idea; form",
+  "claim": "A 40 V test pulse and current rule give a trustworthy green light and tone",
+  "basis": "design choice",
+  "evidence": "05 row 44; 08 s5",
+  "reference": "",
+  "status": "not shown",
+  "attack": "Circuit not designed. Pulse current of 17 nA is smaller than plasma currents."
+ },
+ {
+  "where": "01 passive lamp",
+  "claim": "Green stays amber if plasma feeds the suit over 200 nanoamps",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/plasma-and-lamp.txt",
+  "reference": "",
+  "status": "supported",
+  "attack": "Strong plasma past the terminator could hold a drained crew."
+ },
+ {
+  "where": "01 Table 2 Remaining voltage",
+  "claim": "At 500 V, 25 microjoules remain, 1/48,000 of the start",
+  "basis": "calculated",
+  "evidence": "0.5 x 200 pF x 500^2 = 25 microjoules; 1.21 J / 25 microjoules = 48,400",
+  "reference": "",
+  "status": "supported",
+  "attack": ""
+ },
+ {
+  "where": "01 Rail and rung covers",
+  "claim": "Rail covers of 0.55 to 0.65 gigaohm keep the suit equalized if glove palm is 100 kilohm to 40 megohm",
+  "basis": "assumed",
+  "evidence": "05 row 61; 08 s5",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Covers not designed and no suit glove is shown to meet the range."
+ },
+ {
+  "where": "01 Table 1 req 4; form",
+  "claim": "System mass about 15 kg, about 18 kg with 20 percent growth, under 20 kg",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/mass.txt; 07 mass table; supplement/code/mechanical/mass.py",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "5.6 kg of the 14.9 is allowances, including undesigned rail covers and electronics."
+ },
+ {
+  "where": "01 Table 1 req 5; Wear; form",
+  "claim": "8 drains and 16 insertions for two crew in four walks, 32 with margin; no consumables",
+  "basis": "calculated",
+  "evidence": "4 walks x 2 crew = 8 drains; with check push 16; 06 Environmental performance",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Wear of tip, pad, fingers and petals is not analyzed or tested."
+ },
+ {
+  "where": "01 Table 2 Power",
+  "claim": "33 W idle, 36 W active with heaters, capped at 40 W; 0.5 and 3 W without; drain needs none",
+  "basis": "estimate",
+  "evidence": "supplement/code/results/heaters.txt; supplement/code/thermal/heater_cap.py; 09 sheet heaters",
+  "reference": "R01",
+  "status": "supported with a caveat",
+  "attack": "Hand calculation with assumed emissivities. Light and check power are guesses."
+ },
+ {
+  "where": "01 Cold",
+  "claim": "Heaters, blankets and standoffs hold lander parts at 233 K; turn on 12 h before",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/heaters.txt",
+  "reference": "R09",
+  "status": "supported with a caveat",
+  "attack": "No thermal model or test. Warm-up 11.3 h leaves little margin under the 40 W cap."
+ },
+ {
+  "where": "01 Cold",
+  "claim": "PEEK has tensile data at 20 K and G-10CR shrinkage data at 75 K",
+  "basis": "published",
+  "evidence": "supplement/references.md",
+  "reference": "R19; R20",
+  "status": "supported",
+  "attack": "Neither reaches electrical behavior, and worn parts go to 55 K."
+ },
+ {
+  "where": "01 Cold",
+  "claim": "Resistors rated to 218 K; published cold drift 6.9 percent at 87 K and 38 to 54 percent at 12 K",
+  "basis": "published",
+  "evidence": "supplement/references.md",
+  "reference": "R08; R06; R07",
+  "status": "supported",
+  "attack": "Worn resistors may see 55 K, far below rating, with no data on our part."
+ },
+ {
+  "where": "01 Cold",
+  "claim": "Drain still takes only 8.8 s if the whole path rises 130 percent",
+  "basis": "simulated",
+  "evidence": "supplement/code/results/drain.txt; 09 sheet cases row 8",
+  "reference": "",
+  "status": "supported",
+  "attack": "Green light then comes at up to about 1,000 V in plasma."
+ },
+ {
+  "where": "01 Cold",
+  "claim": "Joints are crimped because tin-rich solder turns brittle; resistor terminals carry 96 percent tin solder",
+  "basis": "published",
+  "evidence": "05 rows 12 and 47; supplement/references.md",
+  "reference": "R22; R08",
+  "status": "supported",
+  "attack": "Board parts are still soldered and terminals need a cold test."
+ },
+ {
+  "where": "01 Cold",
+  "claim": "No cold evidence for the lead, tip and pad skin, or bonds; a copper-core lead is rated to 208 K",
+  "basis": "published",
+  "evidence": "05 rows 32, 52, 55",
+  "reference": "R23",
+  "status": "supported with a caveat",
+  "attack": "List omits epoxy fill, lamp, gas tubes and capacitors. Lead bend at 55 K is a real stopper."
+ },
+ {
+  "where": "01 Dust",
+  "claim": "Petals, down-tilt, flap and contact check reduce and reveal contamination",
+  "basis": "design choice",
+  "evidence": "04 sheet 4; 05 row 20",
+  "reference": "",
+  "status": "not shown",
+  "attack": "No dust test or analysis. Charged wand attracts dust."
+ },
+ {
+  "where": "01 Dust",
+  "claim": "Dust raised arcing on suit fabric in a plasma test",
+  "basis": "published",
+  "evidence": "supplement/references.md entry R13",
+  "reference": "R13",
+  "status": "supported with a caveat",
+  "attack": "Abstract only. It concerns suit fabric, not this cup or wand."
+ },
+ {
+  "where": "01 Dust",
+  "claim": "Wand is exposed about 2 minutes of an assumed 6 hour walk, under 1 percent",
+  "basis": "estimate",
+  "evidence": "2 / 360 min = 0.6 percent; 06 Dust",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Exposure time says nothing about adhesion, as 01 admits."
+ },
+ {
+  "where": "01 Vacuum",
+  "claim": "Nothing relies on weight; foam must pass outgassing test or be replaced by polyimide",
+  "basis": "design choice",
+  "evidence": "05 row 17; 11 sheet Risk matrix R09",
+  "reference": "R09; R10",
+  "status": "supported with a caveat",
+  "attack": "Polyimide version is not selected or modeled. Losing foam puts the pulse over the limit."
+ },
+ {
+  "where": "01 one-piece wand",
+  "claim": "One-piece wand, 700 mm ahead of grip, 12 x 100 megohm, stands 120 mm above backpack",
+  "basis": "design choice",
+  "evidence": "04 sheet 6; 05 rows 46-47; supplement/code/results/check.txt",
+  "reference": "",
+  "status": "supported",
+  "attack": "Hatch clearance and carrying it through a walk are unchecked."
+ },
+ {
+  "where": "01 cup; Table 2 size",
+  "claim": "127 mm aluminum tube 610 mm long; 19.1 mm foam from 90 mm; cup 675 long, 195 across",
+  "basis": "design choice",
+  "evidence": "05 rows 7 and 17; 07 Size; 04 sheet 1",
+  "reference": "",
+  "status": "supported",
+  "attack": "Mounting to a real lander is not defined."
+ },
+ {
+  "where": "01 latch; Table 2 gloved use",
+  "claim": "176 mm mouth to 24 mm throat allows about 5 degrees of aim error",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/check.txt",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Geometry only. No suited trial, and aiming relies on assumed helmet light."
+ },
+ {
+  "where": "01 latch",
+  "claim": "Six fingers click on the ridge; a pull of about 26 N releases, at room temperature",
+  "basis": "calculated",
+  "evidence": "supplement/code/results/check.txt; 05 row 22",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Friction assumed, range 19 to 37 N. PEEK fingers not checked cold. Not tested."
+ },
+ {
+  "where": "01 latch; step 2",
+  "claim": "Black band is hidden when seated but hides 2 mm early, so only the click means seated",
+  "basis": "design choice",
+  "evidence": "supplement/code/results/check.txt; 05 row 23",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "A click is hard to feel through a pressurized glove."
+ },
+ {
+  "where": "01 Table 2 Bonding",
+  "claim": "Jaw on bare eyelet; wide foil bonds cup to lander",
+  "basis": "design choice",
+  "evidence": "05 rows 25 and 59",
+  "reference": "",
+  "status": "not shown",
+  "attack": "Jaw not designed and foil size not set."
+ },
+ {
+  "where": "01 Table 2 Buildable parts",
+  "claim": "55 parts list lines: 84% material, 67% tolerance, 60% both and source, 24% named stock",
+  "basis": "calculated",
+  "evidence": "05 sheet Maturity; recount of 05 rows 7-61 gives 46, 37, 33 and 13 of 55",
+  "reference": "",
+  "status": "supported",
+  "attack": "Only about a quarter are orderable as listed."
+ },
+ {
+  "where": "01 What is new",
+  "claim": "Added: absorber lining around the first spark; other parts were published earlier",
+  "basis": "published",
+  "evidence": "supplement/references.md",
+  "reference": "R29; R30",
+  "status": "supported with a caveat",
+  "attack": "Our search of earlier work was not complete."
+ },
+ {
+  "where": "01 Plan",
+  "claim": "TRL 2 today; nothing ordered; 5 kV bench for TRL 3, 100 kV vacuum shot in Phase 2",
+  "basis": "design choice",
+  "evidence": "10 plan table; supplement/bench-test-log.xlsx",
+  "reference": "",
+  "status": "supported",
+  "attack": "Deciding spark test is last to arrive. 01 also says it comes first."
+ },
+ {
+  "where": "01 status; form",
+  "claim": "Nothing has been built or tested; figures are calculated, assumed or published",
+  "basis": "design choice",
+  "evidence": "09 sheet read me row 11",
+  "reference": "",
+  "status": "supported",
+  "attack": "Some figures are also estimates or simulations."
+ },
+ {
+  "where": "form short description",
+  "claim": "A lunar astronaut leaving shadow may carry 100,000 volts",
+  "basis": "contest rule",
+  "evidence": "supplement/references.md entry R01",
+  "reference": "R01; R11",
+  "status": "supported with a caveat",
+  "attack": "NASA ground figures cited give far lower values. It is the challenge premise."
+ }
+]
