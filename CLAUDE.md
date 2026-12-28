@@ -71,6 +71,8 @@ The entry reads the final runs from `analysis/out/run3A/` and `run3B/`, one `<ta
 
 Those runs come from `package-src/code/first-jolt/runs_A.sh` and `runs_B.sh` (`OUT=<folder> JOBS=<n>`; copy the results into the two folders by hand). Use the solver copies beside them: the ones in `analysis/` lack options the final runs used (`AFTER` in A; `WX`, `CLIPER` and `SNAPR0` in B). Follow every run for at least 70 ns: the pulse peaks near 30 ns, and runs stopped at 25 ns read low.
 
+**Hand and spark law runs.** `package-src/code/first-jolt/runs_law.sh` puts a gloved hand on the grip and swaps the assumed spark for a published law. The results the entry uses are the `.txt` files in `package-src/code/results/spark-law/`; `law_table.py` reads them, and `elec_work/data.py` and `reproduce.py` import it. Program A's spark is three grid cells wide, so its two coarsest `s3` runs model a wider spark and are reported apart.
+
 **Review package (`package-src/`).** `zsh package-src/build.sh` rebuilds the entry and writes the package (submission, supplement, review) to `package-src/pkg/`. The README, review files, evidence register and shipped code have their sources in that folder. It also copies the entry to `submission/`, the public current version. Add an entry to `CHANGELOG.md` for every new version: its newest heading dates the package and the website.
 
 **Slow drain (`analysis/drain_split.py`).** The circuit model behind drain time, lamp flashes, plasma and fault cases. `green2.py`, `green3.py`, `entry_figs5.py` and `elec_work/data.py` import it. `data.py` patches the source text of `sim()` before running it, so edits to those lines can break the entry build. `cad/testlog.py` uses the separate `bench_checks.py` model.

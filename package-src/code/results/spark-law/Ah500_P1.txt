@@ -1,0 +1,2 @@
+hand run, mA over 0.3 ns / 1 ns: net 1.17/0.266 palm 1.38/0.29 hand 4.6/1.1
+arm 1 grade 20x630/20 tip 40/1e6 postR 6e+08 bore 120.65 lossy .2,19.1,90,-188,1.55 sheets none grid 0.5 liner 0 wand 1.2G clip 0.6G depth 420 post 188 spark law:point:3e6:1: rise 0.23 ns peak 2.8 A | 0.00224/4.64 | 0.000685/1.12 | 0.000202/0.245 | 5.17e-05/0.0788

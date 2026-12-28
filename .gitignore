@@ -38,16 +38,12 @@ analysis/*
 !analysis/bench_checks.py
 !analysis/collect_jolt.py
 !analysis/entry_figs5.py
-!analysis/spark_law/
 !analysis/out/
 analysis/out/*
 !analysis/out/run3A/
 !analysis/out/run3B/
-!analysis/out/law/
 !analysis/out/green3.txt
-analysis/out/law/*.npz
 analysis/out/run3B/*.npz
 !analysis/out/run3B/er20_.06.npz
 !analysis/out/run3B/er20_.1.npz
 !analysis/out/run3B/er20_step.npz
-analysis/spark_law/runs/*.npz

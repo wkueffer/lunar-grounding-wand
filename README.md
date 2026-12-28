@@ -4,7 +4,7 @@ Near the Moon's poles a spacesuit may build up a large static charge. This is an
 
 ![The wand and the cup beside a lander ladder](entry-src/entry/fig/hero.png)
 
-**Status: nothing has been built or measured.** Every number is calculated, simulated, assumed or taken from a published source, and the files say which. The biggest open question is the first few billionths of a second of the spark.
+**Status: nothing has been built or measured.** Every number is calculated, simulated, assumed or taken from a published source, and the files say which. The biggest open question is the first few billionths of a second of the spark: with the spark we assumed, the current into the palm of the glove goes over the contest's limit.
 
 - Read about it: [centradiant.space/lunar/grounding](https://centradiant.space/lunar/grounding)
 - The current contest entry: [`submission/`](submission) (what changed: [`CHANGELOG.md`](CHANGELOG.md))
@@ -33,7 +33,7 @@ It recalculates the drain, lamp, plasma, fault and heater figures and prints eac
 | [`package-src/code/`](package-src/code) | Every calculation behind the entry, with saved results. **Start here to run your own cases** |
 | [`cad/`](cad) | The solid model in Python (CadQuery), drawings, parts list, test log. STEP and STL files are in `cad/out/` |
 | [`entry-src/`](entry-src) | Sources of the entry's documents and figures |
-| [`analysis/`](analysis) | The circuit model the documents use, the saved field runs, and the published spark law study |
+| [`analysis/`](analysis) | The circuit model the documents use, and the saved field runs |
 | [`package-src/`](package-src) | Builds the package: claims register, references, supplement |
 | [`rev3-spec.md`](rev3-spec.md) | The design in one file: sizes, values, crew steps, sources, and the claims we never make |
 | [`USES.md`](USES.md) | Other jobs the wand might do |
@@ -54,7 +54,7 @@ cd package-src/code/first-jolt
 LEADR=16e3 TIPER=1.7 POSTN=24 POSTNER=1.7 RODER=20 POSTER=20 TIPLEN=40 python3 jolt_solver2.py 0.5 1 1 .1 fixed 0.5 70
 ```
 
-`runs_A.sh` and `runs_B.sh` repeat every run in the entry, and `runs_law.sh` repeats the published spark law runs. Follow every run for at least 70 ns, because the pulse peaks near 30 ns. Better still, build the case in a field program of your own and tell us what you get.
+`runs_A.sh` and `runs_B.sh` repeat every run in the entry, and `runs_law.sh` repeats the runs with a gloved hand and with the published spark law (`law_table.py` prints the saved ones). Follow every run for at least 70 ns, because the pulse peaks near 30 ns. Better still, build the case in a field program of your own and tell us what you get.
 
 **Tests on real parts.** The [experiments page](https://centradiant.space/lunar/grounding/experiments) has steps, pass lines and safety limits, and `cad/out/test-log.xlsx` has blank tables. Read the safety part of [`CONTRIBUTING.md`](CONTRIBUTING.md) first: high voltage kills.
 

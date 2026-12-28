@@ -32,9 +32,14 @@ What each source says, where to find it, and what it does not show. No copies ar
 - Does not show: How fast ours would be.
 
 **R31. Litvinov, Mesyats and Proskurovskii, Field emission and explosive electron emission processes in vacuum discharges, Sov. Phys. Usp. 26(2), 1983.** https://ufn.ru/ufn83/ufn83_2/ufn832c.pdf
-- Used for: Spark speed estimate, 0.26 to 1.2 ns. Where: Pages 148 and 149, equations 4.4 and 4.5 (PDF page 12). Read: pages 145 to 150.
+- Used for: The published spark law in both field programs. Where: Pages 148 and 149, equations 4.4 and 4.5 (PDF page 12). Read: pages 145 to 150.
 - Says: Gives the current in an open vacuum gap from the voltage, the gap and the speed of the plasma that crosses it, 1 to 3 million cm/s.
 - Does not show: Our case. Its electrodes are bare metal, and its timed tests, 40 to 164 kV, rose over tens of nanoseconds because their circuits fed large currents. Our pulse is over far earlier in the growth of the spark.
+
+**R34. Dunham, DC/RF injectors, chapter 4 of An Engineering Guide to Photoinjectors, Rao and Dowell, editors, 2014.** https://arxiv.org/abs/1403.7539
+- Used for: Smallest gap considered. Where: Page 127, Figure 4.14. Read: pages used.
+- Says: Compiled data from several authors: breakdown near 60 kV at a 1 mm gap, 110 kV at 3 mm and 230 kV at 10 mm.
+- Does not show: A resistive or carbon-loaded tip, or a gap that closes while charged. The points are read from a chart.
 
 ## Resistors
 

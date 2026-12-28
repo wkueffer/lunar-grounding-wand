@@ -529,5 +529,59 @@
   "reference": "",
   "status": "supported",
   "attack": "Holds for the slow part only, with rod and post intact."
+ },
+ {
+  "where": "08 s1, s4; 01 result; 10; 11 R01, V02; form text",
+  "claim": "With a gloved hand added on the grip, a 0.3 ns spark gives 0.50 to 0.84 mA over the suit and 0.86 to 1.5 mA into the palm",
+  "basis": "simulated",
+  "evidence": "09 sheet hand and spark law; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "The palm figure is over the 1.0 mA limit. The hand is a metal ring, not fabric. On two coarser grids, where the spark in program A is wider, it reads up to 1.9 and 2.1 mA."
+ },
+ {
+  "where": "08 s1, s4; 01 result; 10; 11 R01, V02; form text",
+  "claim": "With a published spark law and a 1 mm gap, both programs give at most 0.27 mA over the suit and 0.46 mA into the palm",
+  "basis": "simulated",
+  "evidence": "09 sheet hand and spark law; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
+  "reference": "R31",
+  "status": "supported with a caveat",
+  "attack": "The law is for bare metal, not a resistive tip. A 1 ns average: over 0.3 ns it reads up to 1.2 and 2.5 mA."
+ },
+ {
+  "where": "08 s4",
+  "claim": "Current along the arm, 2.5 to 3.8 mA for a 0.3 ns spark and 0.99 to 1.2 mA with the published law, moves inside the suit and is not counted at the interface",
+  "basis": "simulated",
+  "evidence": "09 sheet hand and spark law; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Leaving it out is our reading of the rule. If the limit applies inside the arm, both cases are at or over it."
+ },
+ {
+  "where": "08 s8",
+  "claim": "A 1 mm gap is a worst case: compiled data put vacuum breakdown near 60 kV at 1 mm and 110 kV at 3 mm",
+  "basis": "published",
+  "evidence": "supplement/references.md",
+  "reference": "R34",
+  "status": "supported with a caveat",
+  "attack": "The data are for metal electrodes. We found none for a carbon-loaded plastic tip."
+ },
+ {
+  "where": "08 s8; 01 last section",
+  "claim": "With the published law the two programs agree within about 20 percent over the suit on every grid, and within 1.7 times at the palm",
+  "basis": "simulated",
+  "evidence": "09 sheet hand and spark law; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
+  "reference": "R31",
+  "status": "supported",
+  "attack": "They share geometry, spark model and body shape, so this checks code, not physics."
+ },
+ {
+  "where": "08 s9",
+  "claim": "With the published law a tip twice as long cuts the current over the suit by 58 to 62 percent",
+  "basis": "simulated",
+  "evidence": "09 sheet hand and spark law; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
+  "reference": "R31",
+  "status": "supported with a caveat",
+  "attack": "One run in each program. The palm current fell 47 percent in one and 4 percent in the other."
  }
 ]

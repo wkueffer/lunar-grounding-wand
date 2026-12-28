@@ -6,6 +6,8 @@
 > |---|---|---|
 > | Declared first pulse | 0.43 mA | 0.75 mA, the highest of 10 runs, followed for 70 ns |
 > | Same, 0.17 ns spark | 1.1 mA | 0.8 to 2.1 mA |
+> | Same, 0.3 ns, hand on the grip | not computed | 0.50 to 0.84 mA over the suit, 0.86 to 1.5 mA into the palm |
+> | Published spark law, 1 mm gap | not run | at most 0.27 mA over the suit, 0.46 mA into the palm |
 > | First pulse table in section 3 | runs stopped at 25 ns | read low, because the pulse peaks near 30 ns. Use `submission/09-electrical-data.xlsx` |
 > | Foam lowers the pulse | about 14 times | 11 to 18 times |
 > | Crew counts 15 | from the last blink | from the first blink |

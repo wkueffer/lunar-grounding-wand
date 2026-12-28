@@ -39,7 +39,12 @@ print('Glove and spark speed')
 from glove_current import run, BOUND; from spark_rise import rise
 check('slow current, glove, clip and suit surface together, at most, mA', BOUND, .065, .0005)
 g = [run(h, l) for h in (5e-12, 30e-12) for l in (0, 1e-10)]; check('smallest glove peak over the cases tried, mA', min(a[0] for a in g), .005, .0005); check('largest glove peak over the cases tried, mA', max(a[0] for a in g), .047, .0005)
-check('fastest rise by the published law, 2 mm gap, ns', rise(2, 3e6, 0, .04e-12)[0], .26, .01); check('slowest rise by the published law, 10 mm gap, ns', rise(10, 1e6, 0, .055e-12)[0], 1.2, .05)
+check('fastest rise by the published law, 2 mm gap, hand estimate (not in the entry), ns', rise(2, 3e6, 0, .04e-12)[0], .26, .01); check('slowest rise by the published law, 10 mm gap, hand estimate (not in the entry), ns', rise(10, 1e6, 0, .055e-12)[0], 1.2, .05)
+print('Published spark law and gloved hand: the saved field model runs against the entry (this does not rerun them)')
+sys.path.insert(0, os.path.join(H, 'first-jolt')); import law_table as lt; LD = os.path.join(H, 'results/spark-law'); q = {f[:-4]: lt.read(os.path.join(LD, f)) for f in os.listdir(LD) if f.endswith('.txt')}
+P1 = [v for k, v in q.items() if re.fullmatch(r'[AB]h\d+_P1', k)]; S3 = [v for k, v in q.items() if re.fullmatch(r'(A|B)h\d+_s3', k) and k not in ('Ah350_s3', 'Ah500_s3')]   # those two model a wider spark
+for nm, R, k, v in (('law, 1 mm gap, over the suit', P1, 'net', .27), ('law, 1 mm gap, into the palm', P1, 'palm', .46), ('0.3 ns spark with a hand, over the suit', S3, 'net', .84), ('0.3 ns spark with a hand, into the palm', S3, 'palm', 1.53)):
+    check(f'{nm}, highest of {len(R)} runs, mA', max(x[k][1] for x in R), v, .006)
 print('Hardware')
 o = out('heater_cap.py', cwd='thermal'); check('heaters, average, W', float(re.search(r'233 K: petals ([\d.]+)', o)[1]), 33, .5); check('warm-up from 55 K, h', float(re.search(r'233 K:.*?warm up.*?: ([\d.]+) h', o, re.S)[1]), 11, .5)
 for L, f, v in ((147, 1, 2.5), (147, .5, 1.3), (147, 1/3, .84)): check(f'mouth flashover margin, best published sample, dust factor {f:.2g}', 125*(L/30)**.5*f/110, v, .06)

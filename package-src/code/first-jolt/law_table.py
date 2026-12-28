@@ -1,8 +1,8 @@
 """Table of the published spark law runs (package-src/code/first-jolt/runs_law.sh), both programs, in mA over 0.3 ns and 1 ns.
-Usage: python3 law_table.py [folder]     default: ../out/law
+Usage: python3 law_table.py [folder]     default: ../results/spark-law, the saved runs
 Net = everything that reaches the suit. Palm = into the gloved hand at the grip. Wrist = through the arm just behind the hand."""
 import json, os, re, sys
-H = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, '../out/law')
+H = os.path.dirname(os.path.abspath(__file__)); D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, '../results/spark-law')
 N = r'([\d.e+-]+)/([\d.e+-]+)'
 
 

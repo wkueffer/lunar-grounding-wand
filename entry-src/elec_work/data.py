@@ -23,6 +23,7 @@ sheet('read me',['Sheet','What it holds'],[
  ('drain curve','Suit voltage, suit current and lamp node voltage against time after contact. 110 kV, 200 pF, 2.4 gigaohm, lamp strikes 90 V and goes out at 60 V, no plasma current. Exact step between lamp flashes; a row just before and just after each flash. The record runs to 30 s.'),
  ('cases','Every slow drain case: time to under 100 V, or voltage kept.'),
  ('first jolt','Every run of two separate field models for the first nanoseconds after the spark, with one or a few assumptions changed.'),
+ ('hand and spark law','Runs with a gloved hand on the grip, for our assumed spark and for a published spark law, in both field models.'),
  ('waveforms','Current against time for two spark speeds in the declared case and for an instant step, model B, hand and arm included, 1 ns average.'),
  ('electric field','Peak fields with the wand going in (static field model).'),
  ('green light','When the green light comes on, and the suit voltage at that moment, for each case.'),
@@ -58,6 +59,16 @@ for sv,tag,sp in K:
 print('jolt rows',len(J))
 sheet('first jolt',['case (changes from the middle case)','model','spark rise time, 10 to 90 percent','peak spark current at tip (A)','lead, 0.3 ns average (mA)','over the suit, 0.3 ns average (mA)','lead, 1 ns average (mA)','over the suit, 1 ns average (mA)'],J,[52,8,18,16,16,18,16,18],
  note='110 kV. Hand and arm, foam lining, hollow tip and pad, carbon-core lead (16 kilohm per meter), spark channel 0.5 mm radius and resistor permittivity 10 unless the case says otherwise. Over the suit means the net rate of change of charge on the top, sides and arm of the body cylinder; it is not current in the fabric. Case names from grid runs give the grid of that run; the other declared-case rows use 0.25 mm in B and the 0.18 setting in A.')
+sys.path.insert(0,ROOT_+'/package-src/code/first-jolt'); import law_table as lt; LD=ROOT_+'/package-src/code/results/spark-law'; LAW=[]
+SPK={'P1':('published law, pointed cathode',1),'P2':('published law, pointed cathode',2),'P3':('published law, pointed cathode',3),'P5':('published law, pointed cathode',5),'F1':('published law, flat cathode',1),'F2':('published law, flat cathode',2),'ref':('assumed, 0.085 ns',None),'ref6':('assumed, 0.17 ns',None),'s3':('assumed, 0.3 ns',None)}
+for q in sorted(_os.listdir(LD)):
+    if not q.endswith('.txt'): continue
+    m=re.fullmatch(r'([AB])h(\d+)(g|nh|t80|r2|r015)?_(\w+)\.txt',q); v=lt.read(LD+'/'+q); assert m and v,q
+    law,gap=SPK[m[4]]; g=int(m[2])/1000; g3=lambda x: None if x is None else float('%.3g'%x)
+    LAW.append((law,gap,m[1],g,gap if m[3]=='g' else 4,{'r2':2.0,'r015':.15}.get(m[3],.5) if m[1]=='B' else round((5 if g<.15 else 3)*g,2),80 if m[3]=='t80' else 40,'no' if m[3]=='nh' else 'yes',g3(v['A']),*[g3(v[k][i]) for i in (1,0) for k in ('net','palm','wrist')]))
+LAW.sort(key=lambda r:(r[0],r[1] or 0,r[4],r[6],r[7],r[2],r[3])); print('law rows',len(LAW))
+sheet('hand and spark law',['spark','gap used by the law (mm)','model','grid setting (mm)','modeled gap (mm)','spark radius (mm)','tip length (mm)','hand on the grip','peak spark current (A)','over the suit, 1 ns average (mA)','into the palm, 1 ns average (mA)','along the arm, 1 ns average (mA)','over the suit, 0.3 ns average (mA)','into the palm, 0.3 ns average (mA)','along the arm, 0.3 ns average (mA)'],LAW,[32,12,8,12,12,12,12,12,14,16,16,16,16,16,16],
+ note='110 kV, declared resistor capacitance, foam lining, metal arm, carbon-core lead. The hand is a metal ring 110 mm long on the grip. Along the arm is charge moving inside the suit, just behind the hand. The law is from Litvinov, Mesyats and Proskurovskii, 1983, equations 4.4 and 4.5, plasma speed 3 million cm/s, for bare metal. The spark radius in model A follows its grid, so its two coarsest grids model a wider spark. Peak spark current in A is the net current in the gap, in B the current in the channel.')
 E_=[('suit','0.28 to 0.30'),('glove','0.74 to 0.89'),('outside of the flare','0.36 to 0.41'),('metal rim of the cup','2.8 to 2.9'),('foam lining','1.8 to 2.4'),('rod inside the cup','7.0 to 8.4'),('tip','19')]
 G=[tuple(x.strip() for x in l.rsplit(':',1)) for l in []]
 import re as _re

@@ -2,6 +2,16 @@
 
 The newest version is what `submission/` holds and what [centradiant.space/lunar/grounding](https://centradiant.space/lunar/grounding) shows. The entry closes January 15, 2027, and may change until then.
 
+## 2026-12-28, second version
+
+The first pulse with a gloved hand on the grip, and with a published spark law in place of our assumed spark. Both field programs, 69 runs, all figures averaged over 1 ns.
+
+- **The current into the palm goes over the 1.0 mA limit with our assumed 0.3 ns spark:** 0.86 to 1.5 mA, in 7 of 8 runs. Over the suit the same runs read 0.50 to 0.84 mA.
+- **With the published law it stays under:** at most 0.27 mA over the suit and 0.46 mA into the palm, for a 1 mm gap at the top plasma speed. The two programs agree within about 20 percent over the suit. The law is for bare metal, and over 0.3 ns it still reads up to 1.2 and 2.5 mA.
+- The declared peak stays at 0.75 mA. The law is supporting evidence, not a replacement.
+- A tip twice as long cuts the suit current by 58 to 62 percent with the published law. It is the first change to make if a real spark is too fast. The design has not changed.
+- Documents 01, 08, 09, 10 and 11 and the form text say all this. The dot chart in 08 made room for the new table. 348 claims, 34 sources.
+
 ## 2026-12-28
 
 First public version.
@@ -9,4 +19,4 @@ First public version.
 - Declared first pulse: 0.75 mA, the highest of 10 runs, for an assumed 0.3 ns spark. A 0.17 ns spark reads 0.8 to 2.1 mA, over the 1.0 mA limit in 8 of 10 runs.
 - 55 lines of parts, 10 drawing sheets, 342 claims with their evidence and weak points.
 
-Known problem, being worked on: the 0.75 mA is the pulse over the whole suit. First runs with the hand on the grip as its own part, on coarse grids and with the assumed 0.3 ns spark, show more current at the hand in the first few nanoseconds: 1.2 to 2.1 mA into the palm and 3 to 8 mA through the wrist, averaged over 1 ns. That is over the 1.0 mA limit if the limit applies there. Finer runs, and runs with a published spark law in place of the assumed spark, are under way.
+Known problem at that time: the 0.75 mA is the pulse over the whole suit, without a hand on the grip. The version above adds the hand.
