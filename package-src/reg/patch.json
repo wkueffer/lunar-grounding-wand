@@ -299,7 +299,9 @@
   "where": "10 backups text; 11 R19, FtB rows 18-19; 09 faults row 6"
  },
  "electrical:13": {
-  "attack": "These runs use permittivity 4 to 42, a different range from the 3 to 20 of the first-jolt runs. One grid."
+  "attack": "These runs use permittivity 4 to 42, a different range from the 3 to 20 of the first-jolt runs. One grid.",
+  "claim": "At contact a 53 mm length of post sees 51 to 82 kV and a rod part 19 to 21 kV",
+  "evidence": "supplement/code/results/rod-and-post-voltage.txt; supplement/code/first-jolt/nose_step.py"
  },
  "jolt:10": {
   "claim": "Through the lead the declared case carries 0.006 mA or less at 0.3 ns and 0.05 mA or less at 0.17 ns.",
@@ -391,5 +393,71 @@
  },
  "risk:28": {
   "evidence": "submission/11-risk-matrix.xlsx scores: R01 16; R05, R18 15; R03, R09, R11, R14 12; R02 10. R22 also scores 10 and is named in the text"
+ },
+ "concept:25": {
+  "claim": "Each resistor runs well inside its rating once settled: 4.6 of 15.8 kV for the 100 megohm parts, 9.2 of 20 kV for the 200 megohm parts",
+  "attack": "True only with no fault. With the clip and post both bridged, a 200 megohm rod part sees 18.3 of 20 kV. 15.8 is a power limit."
+ },
+ "concept:26": {
+  "claim": "At contact one 53 mm length of post sees 51 to 82 kV, 2.5 to 4 times its rating",
+  "evidence": "supplement/code/results/rod-and-post-voltage.txt; supplement/code/first-jolt/nose_step.py",
+  "attack": "The long tip made this worse: it was 38 to 59 kV. Likely part damage over repeated drains. At 150 kV it reaches more than 5 times rating."
+ },
+ "concept:27": {
+  "claim": "The overvoltage on the post lasts up to about 4 ms"
+ },
+ "concept:64": {
+  "claim": "One-piece wand, 700 mm ahead of the grip, ten resistors and a tip 160 mm long, stands 120 mm above the backpack",
+  "evidence": "04 sheets 6 and 7; 05 rows 46-49; supplement/code/results/check.txt"
+ },
+ "concept:70": {
+  "claim": "56 parts list lines: 84% material, 68% tolerance, 61% both and source, 25% named stock",
+  "evidence": "05 sheet Maturity; recount of 05 rows 7-62 gives 47, 38, 34 and 14 of 56"
+ },
+ "electrical:14": {
+  "claim": "That is 2.5 to 4 times the rating of a post part for up to about 4 ms; a rod part is over its rating for about 0.01 ms",
+  "evidence": "supplement/code/results/overvoltage-time.txt (up to 4.28 ms on the post)"
+ },
+ "electrical:28": {
+  "claim": "Rod flashover margin 7.8 (7.1 to 8.8) on the worst 31 mm",
+  "evidence": "supplement/code/results/rod-and-post-voltage.txt; 125 x sqrt(31/30) / 16 = 7.9"
+ },
+ "electrical:29": {
+  "claim": "Post flashover margin 2.2 (1.7 to 3.2) on the worst 32 mm",
+  "evidence": "supplement/code/results/rod-and-post-voltage.txt; 125 x sqrt(32/30) / 59 = 2.2",
+  "attack": "The least margin of any clean part inside the cup, and the long tip lowered it from 3.0. PEEK DC data applied to glass-epoxy under pulses."
+ },
+ "electrical:65": {
+  "claim": "Settled: 4.6 kV per 100 megohm part (rated 15.8) and 9.2 kV per 200 megohm part (rated 20)",
+  "evidence": "110 x 0.6/2.4 = 27.5; 27.5/6 = 4.6; 27.5/3 = 9.2; sqrt(2.5 W x 100e6) = 15.8 kV; 05 rows 47, 48 and 12"
+ },
+ "operations:1": {
+  "attack": "Steady current only. At contact a post part sees 2.5 to 4 times its rating."
+ },
+ "operations:6": {
+  "claim": "System mass 14.82 kg, 17.79 kg with 20 percent growth, under 20 kg."
+ },
+ "operations:18": {
+  "claim": "56 lines: 84% material, 68% tolerance, 61% all three, 25% named stock.",
+  "evidence": "05 sheet Maturity: 47, 38, 34 and 14 of 56",
+  "attack": "Latch fingers repeat the guide part number; without that line all three is 60%. Some materials have no grade."
+ },
+ "operations:42": {
+  "claim": "Each astronaut wears two wands, about 1.9 kg together.",
+  "evidence": "2 x 0.967 kg; supplement/code/results/mass.txt"
+ },
+ "operations:59": {
+  "claim": "Tip sags 0.2 mm on the Moon; 10 N sideways bends it 36 mm, at about one eighth of breaking stress in the rod and one ninth of yield in the tip."
+ },
+ "operations:60": {
+  "claim": "Wand buckles at 151 N tip free, 615 N tip held; first bending 19 Hz.",
+  "evidence": "supplement/code/mechanical/check.py; supplement/code/results/check.txt section 10"
+ },
+ "risk:13": {
+  "claim": "Rod surface margin 7.8 (7.1 to 8.8), 16 kV on 31 mm at contact"
+ },
+ "risk:25": {
+  "claim": "At contact resistors in the post see 2.5 to 4 times their rating for up to about 4 ms",
+  "attack": "The design exceeds ratings in normal use, and the top of the range is past the 3.2 times at which the weakest published part failed. That was a smaller part in liquid argon."
  }
 }

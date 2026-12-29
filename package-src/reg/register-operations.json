@@ -9,10 +9,10 @@
   "attack": "Holds with no plasma only. One 200 pF conductor. Charge on insulating fabric is not drained."
  },
  {
-  "where": "04 s6; 05 rows 12, 47, 54",
+  "where": "04 s6; 05 rows 12, 47, 55",
   "claim": "Path is 0.6 + 1.2 + 0.6 = 2.4 gigaohm; 0.046 mA; each 100 megohm part good to 15.8 kV.",
   "basis": "calculated",
-  "evidence": "110 kV / 2.4 gigaohm = 0.046 mA; sqrt(2.5 W x 100 megohm) = 15.8 kV; 05 rows 12, 47, 54",
+  "evidence": "110 kV / 2.4 gigaohm = 0.046 mA; sqrt(2.5 W x 100 megohm) = 15.8 kV; 05 rows 12, 47, 55",
   "reference": "R01; R08",
   "status": "supported with a caveat",
   "attack": "Steady current only. At contact single parts see 2 to 3 times rating."
@@ -171,10 +171,10 @@
   "attack": "Latch fingers repeat the guide part number; without that line all three is 59%. Some materials have no grade."
  },
  {
-  "where": "04 s8; 05 row 52; 07",
+  "where": "04 s8; 05 row 53; 07",
   "claim": "Lead insulated for 110 kV with a 10 to 20 kilohm per meter carbon core.",
   "basis": "design choice",
-  "evidence": "05 row 52",
+  "evidence": "05 row 53",
   "reference": "R23",
   "status": "not shown",
   "attack": "No supplier found. Cold bend and voltage rating unproven."
@@ -288,10 +288,10 @@
   "attack": "Geometry only. Printed fingers and dust not tested."
  },
  {
-  "where": "06 Staying connected; 04 s10; 05 row 61",
+  "where": "06 Staying connected; 04 s10; 05 row 62",
   "claim": "Rail and rung covers of about 0.6 gigaohm run from cup to hatch.",
   "basis": "design choice",
-  "evidence": "05 row 61; 04 sheet 10",
+  "evidence": "05 row 62; 04 sheet 10",
   "reference": "",
   "status": "assumption stated as such",
   "attack": "No design, material or length. Carried as a 2 kg allowance."
@@ -390,7 +390,7 @@
   "where": "06 transport; 04 s6",
   "claim": "Wands ride in open snap clips at the backpack side, grips at the hip, under flaps.",
   "basis": "design choice",
-  "evidence": "04 sheet 6; 05 row 60",
+  "evidence": "04 sheet 6; 05 row 61",
   "reference": "",
   "status": "assumption stated as such",
   "attack": "Clips not designed. 04 says one flap, 06 says flaps. Draw and stow untried."
@@ -450,7 +450,7 @@
   "attack": "Needs the lander builder. Mouth height 1.1 m is assumed."
  },
  {
-  "where": "04 s6; 05 row 57",
+  "where": "04 s6; 05 row 58",
   "claim": "Path joints are crimped, but resistor terminals carry 96 percent tin solder.",
   "basis": "published",
   "evidence": "supplement/references.md R08 and R22; supplement/bench-test-log.xlsx sheet 3a Cold",
@@ -552,7 +552,7 @@
   "where": "07 interfaces",
   "claim": "Suit offers a bare hip eyelet joined to its inner conductor for both jaw clips.",
   "basis": "assumed",
-  "evidence": "07 interfaces; 05 row 59",
+  "evidence": "07 interfaces; 05 row 60",
   "reference": "",
   "status": "assumption stated as such",
   "attack": "This suit feature does not exist yet. Clip jaw is not designed."
@@ -615,7 +615,7 @@
   "where": "04 s7",
   "claim": "Tip is hollow with a resistive skin, 1e5 to 1e7 ohm end to end.",
   "basis": "design choice",
-  "evidence": "05 row 48; supplement/bench-test-log.xlsx sheet Tip resistance",
+  "evidence": "05 row 49; supplement/bench-test-log.xlsx sheet Tip resistance",
   "reference": "",
   "status": "supported with a caveat",
   "attack": "Coating not selected. No cold data."

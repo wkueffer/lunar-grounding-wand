@@ -35,7 +35,8 @@ It recalculates the drain, lamp, plasma, fault and heater figures and prints eac
 | [`entry-src/`](entry-src) | Sources of the entry's documents and figures |
 | [`analysis/`](analysis) | The circuit model the documents use, and the saved field runs |
 | [`package-src/`](package-src) | Builds the package: claims register, references, supplement |
-| [`rev3-spec.md`](rev3-spec.md) | The design in one file: sizes, values, crew steps, sources, and the claims we never make |
+| [`rev4-spec.md`](rev4-spec.md) | What the longer tip changes, and what it costs |
+| [`rev3-spec.md`](rev3-spec.md) | The rest of the design in one file: sizes, values, crew steps, sources, and the claims we never make |
 | [`USES.md`](USES.md) | Other jobs the wand might do |
 
 ## Run more analysis
@@ -51,7 +52,7 @@ python3 -c "from drain_split import sim; r=sim(CS=400e-12, Ip=28e-9); print(r['t
 
 ```sh
 cd package-src/code/first-jolt
-LEADR=16e3 TIPER=1.7 POSTN=24 POSTNER=1.7 RODER=20 POSTER=20 TIPLEN=40 python3 jolt_solver2.py 0.5 1 1 .1 fixed 0.5 70
+LEADR=16e3 TIPER=1.7 POSTN=24 POSTNER=1.7 RODER=20 POSTER=20 TIPLEN=160 python3 jolt_solver2.py 0.5 1 1 .1 fixed 0.5 70
 ```
 
 `runs_A.sh` and `runs_B.sh` repeat every run in the entry, and `runs_law.sh` repeats the runs with a gloved hand and with the published spark law (`law_table.py` prints the saved ones). Follow every run for at least 70 ns, because the pulse peaks near 30 ns. Better still, build the case in a field program of your own and tell us what you get.
@@ -73,7 +74,7 @@ LEADR=16e3 TIPER=1.7 POSTN=24 POSTNER=1.7 RODER=20 POSTER=20 TIPLEN=40 python3 j
 
    Run these one at a time: each one rewrites the part files.
 2. **Resistances and circuit values** are the arguments of `sim()` in `analysis/drain_split.py` and its copy in `package-src/code/circuit/`.
-3. **Nothing reads `rev3-spec.md` by itself.** A change there has to be made in the CAD, the circuit model, the figures (`entry-src/canvas/r3.py`, `stepsdata.py`) and the text too. `CLAUDE.md` lists which file makes what.
+3. **Nothing reads the two spec files by themselves.** A change there has to be made in the CAD, the circuit model, the figures (`entry-src/canvas/r3.py`, `stepsdata.py`) and the text too. `CLAUDE.md` lists which file makes what.
 4. **Rebuild the whole entry** with `zsh package-src/build.sh`. It writes `submission/`. This part has only been run on a Mac: it needs Google Chrome (set `CHROME` if it is elsewhere), poppler, `rsvg-convert`, the Python packages in `requirements.txt`, and the environment above.
 
 ## Take part

@@ -72,7 +72,7 @@
 2 er20wall25 .1
 2 er20wall .1
 2 nofoam20 .1
-2 tip80 .06
+2 tip40 .06
 2 foam30 .06
 2 er20 .03
 1 er20h25 .06
@@ -81,5 +81,5 @@
 2 er20wall25 .06
 2 er20wall .06
 2 nofoam20 .06
-2 tip80 .1
+2 tip40 .1
 2 foam30 .1

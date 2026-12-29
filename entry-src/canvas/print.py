@@ -50,17 +50,17 @@ def section():
     b+=lines(4,11,['Black band on the rod,','hidden once seated'],boldfirst=True)+ln((100,8),(X(-44),Y(-7)))+lines(262,56,['Spring fingers','click at the ridge'],boldfirst=True,anchor='middle')+ln((272,68),(X(200),Y(-12)))
     b+=lines(4,38,['Lead, 1.1 m'],boldfirst=True)+ln((24,41),(X(-500),Y(-9)))
     b+=lines(64,56,['Grip and','guard disc'],boldfirst=True)+ln((88,68),(X(-330),Y(-17)))
-    b+=lines(X(-175),Y(-46),['Rod 1.2 G,','12 resistors'],anchor='middle',boldfirst=True)
+    b+=lines(X(-175),Y(-46),['Rod 1.2 G,','10 resistors'],anchor='middle',boldfirst=True)
     b+=lines(398,11,['Lamp box: hood,','neon lamp, green light'],boldfirst=True)+ln((470,23),(X(585),Y(-90)))
     def low(x,y,ts,to,frm=None): return lines(x,y,ts,boldfirst=True)+ln(frm or (x+14,y-9),to)
     b+=low(4,126,['Flare and two','layers of petals'],(X(-61),Y(50)),(68,123))
     b+=low(150,146,['Centering','guide'],(X(70),Y(34)),(178,137))
     b+=low(214,146,['Foam lining 19 mm,','from 90 mm in'],(X(190),Y(53)),(250,137))
-    b+=low(316,146,['Hollow tip','on hollow pad'],(X(415),Y(4)),(340,137))
+    b+=low(316,146,['Hollow tip,','160 mm, on pad'],(X(415),Y(4)),(340,137))
     b+=low(390,143,['Post, 0.6 gigaohm,','three resistors'],(X(520),Y(5)),(420,134))
     b+=lines(472,66,['127','mm','tube'],boldfirst=False)+ln((470,70),(X(606),Y(-61)))
     b+=dim((X(-480),171),(X(-280),171))+tx(X(-380),182,'200 mm grip',anchor='middle')+dim((X(-280),171),(X(SEAT),171))+tx(X(70),182,'700 mm of wand ahead of the grip',anchor='middle')
-    save('section',496.8,187.2,'Cutaway of the cup with the wand seated, to true proportions. A metal tube 127 millimetres across with carbon foam lining, flare, dust petals, centering guide with spring fingers, black seat band, contact pad 420 millimetres deep, resistive post with three resistors, and the lamp box. The rod holds twelve resistors.',b)
+    save('section',496.8,187.2,'Cutaway of the cup with the wand seated, to true proportions. A metal tube 127 millimetres across with carbon foam lining, flare, dust petals, centering guide with spring fingers, black seat band, contact pad 420 millimetres deep, resistive post with three resistors, and the lamp box. The rod holds ten resistors behind a tip 160 millimetres long.',b)
 # ---- steps
 def steps():
     w=496.8/7; b=''

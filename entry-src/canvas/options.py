@@ -28,7 +28,7 @@ b+=panel(0,p1,'Folding wand: a straight wand in five parts, and the same wand pa
 b+=panel(1,p2,'Roll-out wand: a thicker tube unrolled, and the same tube rolled up, beside rigid resistor bodies that cannot roll.')
 b+=panel(2,p3,'Sliding grip wand: 900 millimetres long when out and an outline of its 790 millimetre stowed length. The mechanism is not drawn.')
 b+=panel(3,p4,'Fixed wand: one rigid piece 900 millimetres long, the same in use and stowed.')
-cards=[('Folding','Not chosen','Shorter to carry.','The twelve rod resistors are rigid and fill most of the rod. Every joint would have to carry the resistive path, survive cold and stay clean.'),
+cards=[('Folding','Not chosen','Shorter to carry.','The ten rod resistors are rigid and fill most of the rod. Every joint would have to carry the resistive path, survive cold and stay clean.'),
  ('Roll-out','Not chosen','Smallest to carry.','Rigid resistor bodies, 52.8 mm long, do not roll. It would need a different resistive path that is not designed.'),
  ('Sliding grip','Fallback','790 mm stowed.','It adds a moving part that could bind with dust or cold. Kept as the fallback if carrying 900 mm fails in the mock-up.'),
  ('Fixed','Chosen','Draw it and use it. Nothing to set up or lock.','The longest to carry. Two ride in open clips on the backpack side, grip at the hip, under one flap each. The carry position still has to pass a mock-up.')]

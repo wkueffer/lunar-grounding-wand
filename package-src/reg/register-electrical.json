@@ -336,7 +336,7 @@
   "where": "08 s2; 01; 04; 06",
   "claim": "Three resistors in series, 2.4 gigaohm: clip 0.6, rod 1.2, post 0.6",
   "basis": "design choice",
-  "evidence": "05 rows 12, 47, 54; 04 drawings sheet 6 path note",
+  "evidence": "05 rows 12, 47, 55; 04 drawings sheet 6 path note",
   "reference": "R08",
   "status": "supported",
   "attack": "Terminal solder and crimps are not cold tested."
@@ -345,7 +345,7 @@
   "where": "08 s2 and s4; 04; 05",
   "claim": "Lead has a carbon core of 10 to 20 kilohm per meter",
   "basis": "design choice",
-  "evidence": "05 row 52",
+  "evidence": "05 row 53",
   "reference": "R23",
   "status": "supported with a caveat",
   "attack": "No supplier found. The cited cold wire has a copper core."

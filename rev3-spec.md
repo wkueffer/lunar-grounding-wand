@@ -1,5 +1,7 @@
 # The design in one file
 
+> **Revision 4 (2026-12-29) makes the tip 160 mm long. `rev4-spec.md` lists what that changes. The rest of this page still holds.**
+
 > **Corrected since this was frozen on 2026-12-27. Where the two differ, `submission/` is right.**
 >
 > | | Below | Now |

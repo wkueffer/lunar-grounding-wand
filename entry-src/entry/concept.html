@@ -46,12 +46,12 @@ ol.refs li{margin-bottom:2pt;overflow-wrap:anywhere}
 
 <h2>What each part does, and why it beat the alternative</h2>
 <figure>
-<img src="fig/section.png" alt="Labelled cutaway of the wand seated in the cup, showing the grip and guard disc, the rod with twelve resistors, the flare with petals, the centering guide with its spring fingers, the black band on the rod, the foam lining, the resistive tip on a soft pad, the resistive post, the lamp box and the bond to the lander.">
+<img src="fig/section.png" alt="Labelled cutaway of the wand seated in the cup, showing the grip and guard disc, the rod with ten resistors behind its long hollow tip, the flare with petals, the centering guide with its spring fingers, the black band on the rod, the foam lining, the resistive tip on a soft pad, the resistive post, the lamp box and the bond to the lander.">
 <figcaption>Figure 2. Wand seated in the cup. The pad is 420 mm inside the metal rim.</figcaption>
 </figure>
 
 <h3>A one-piece wand, not a folding or sliding one</h3>
-<p>The wand is a glass-epoxy tube holding twelve 100 megohm resistors in series, 700 mm ahead of an insulating grip with a guard disc. It has no joint, slide or lock. A folding or sliding wand stows shorter, but adds a step, a gap for dust and a break in the insulation. The price is length: stowed, it stands about 120 mm above the backpack in our drawing.</p>
+<p>The wand is a glass-epoxy tube with ten resistors in series, 1.2 gigaohms, and a hollow resistive tip 160 mm long. It reaches 700 mm ahead of an insulating grip with a guard disc. It has no joint, slide or lock. A folding or sliding wand stows shorter, but adds a step, a gap for dust and a break in the insulation. The price is length: stowed, it stands about 120 mm above the backpack in our drawing.</p>
 
 <h3>A foam-lined cup, not a bare one</h3>
 <p>The cup is a 127 mm aluminum tube, 610 mm long, bonded to the lander. Its metal wall surrounds the spark. A 19.1 mm lining of carbon-loaded foam, a radio-wave absorber, starts 90 mm behind the rim and soaks up the first pulse. In our field models the lining cuts the current over the suit 11 to 18 times.</p>
@@ -97,7 +97,7 @@ ol.refs li{margin-bottom:2pt;overflow-wrap:anywhere}
 <tr><th scope="row">Electric field</th><td>Strongest at the tip, inside the cup. Suit and glove stay low</td><td>In MV/m (million volts per meter): suit 0.3, glove 0.7 to 0.9, tip 19</td><td>Static field model, clean parts</td></tr>
 <tr><th scope="row">Power, 40 W limit</th><td>Discharge needs none. Lander heaters keep cups at 233 K</td><td>All included: 33 W idle, 36 W active, capped at 40 W. Without heaters 0.5 and 3 W</td><td>Hand calculation, estimate</td></tr>
 <tr><th scope="row">Bonding</th><td>Jaw on bare eyelet. Wide foil from cup to lander</td><td>Suit side of the eyelet belongs to the suit</td><td>Jaw still to be designed</td></tr>
-<tr><th scope="row">Buildable parts</th><td>Stock tube and resistors, machined or printed parts</td><td>55 parts list lines: 84% have a material, 67% a tolerance, 60% both and a source (24% a named stock part)</td><td>Solid models, count</td></tr>
+<tr><th scope="row">Buildable parts</th><td>Stock tube and resistors, machined or printed parts</td><td>56 parts list lines: 84% have a material, 68% a tolerance, 61% both and a source (25% a named stock part)</td><td>Solid models, count</td></tr>
 <tr><th scope="row">Gloved use, low light</th><td>One hand, straight push. White flare, click, tone, light</td><td>About 5 degrees aim allowance</td><td>Geometry. Needs a suited trial</td></tr>
 <tr><th scope="row">Size carried and fitted</th><td>Wand at hip and backpack. Cup at ladder foot</td><td>Wand 900 mm. Cup about 675 mm long, 195 mm across</td><td>Solid models</td></tr>
 <tr><th scope="row">Wear</th><td>Tip, pad, fingers and petals rub</td><td>Needed life: 32 insertions. Pass: click force and contact unchanged</td><td>Test planned, not analyzed</td></tr>
@@ -126,7 +126,7 @@ ol.refs li{margin-bottom:2pt;overflow-wrap:anywhere}
 <p>In order of how much each could change the design:</p>
 <ol>
 <li><strong>Spark speed and width in vacuum.</strong> If the declared peak is confirmed, we first try a tip twice as long: 0.66 to 1.03 mA into the palm in six runs. A spark jumping early to bare metal is over the limit even at 0.3 ns (1.2 to 1.9 mA, stand-in model). The foam conducts too, so the pad may not spark first.</li>
-<li><strong>Momentary overvoltage on resistors.</strong> At contact, one 53 mm resistor can see 31 to 43 kV on the wand (15.8 allowed) and 38 to 59 kV on the post (rated 20), for up to about 0.4 and 2 ms. That is 2 to 3 times rating. In a published test in liquid argon the weakest of 100 smaller parts broke down at 3.2 times [3].</li>
+<li><strong>Momentary overvoltage on resistors.</strong> At contact the charge on the long tip lands on the post: one 53 mm resistor there can see 51 to 82 kV (rated 20) for up to about 4 ms. That is 2.5 to 4 times rating, the price of the long tip. In a published test in liquid argon the weakest of 100 smaller parts broke down at 3.2 times [3].</li>
 <li><strong>Dusty surfaces.</strong> We found no flashover data for silicate dust on insulators in vacuum. A flashover along the whole wand would put 1.4 to 3.5 amperes over the suit for about a nanosecond, then 0.092 mA.</li>
 <li><strong>People.</strong> Carry position, aim, forces and times, in a suited mock-up.</li>
 <li><strong>Cold and materials.</strong> Lead bending, tip resistance, foam outgassing, latch and wear.</li>

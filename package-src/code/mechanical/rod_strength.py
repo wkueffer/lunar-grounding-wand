@@ -1,4 +1,4 @@
-"""First hand check of the wand as a beam (2026-12-27). FR4/G-10 5/8 x 1/2 in tube. E 18.6 GPa and 260 MPa bending strength are my conservative assumptions, to be replaced by the maker's sheet."""
+"""First hand check of the wand as a beam (2026-12-27), for longer rods with no long tip. Section 10 of check.py replaces it for the present wand. FR4/G-10 5/8 x 1/2 in tube. E 18.6 GPa and 260 MPa bending strength are my conservative assumptions, to be replaced by the maker's sheet."""
 import math
 D,d=.015875,.0127; I=math.pi/64*(D**4-d**4); A=math.pi/4*(D*D-d*d); E=18.6e9; S=260e6; w=A*1850+17*1.5e-3
 print(f"I {I*1e12:.0f} mm4, bare tube {A*1850*1e3:.0f} g/m")

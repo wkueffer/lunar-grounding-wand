@@ -33,7 +33,7 @@ g+=res(1160,1008,0,vert=True)+f'<circle cx="1160" cy="1058" r="22" fill="#FFE3D3
 g+=cap(1245,1032)+res(1330,1032,0,vert=True)+tube(1420)
 g+=f'<rect x="1500" y="926" width="236" height="186" rx="12" fill="none" stroke="{M}" stroke-width="2" stroke-dasharray="7 5"/>'
 desc=('Cutaway of the cup with the wand seated, drawn to true proportions. A metal tube 127 millimetres across and 609.6 millimetres long holds a carbon foam lining 19 millimetres thick that starts 90 millimetres behind the rim. '
- 'At the mouth are a flare, two layers of dust petals, and a centering guide whose throat ends in spring fingers. The guide leads the hollow resistive tip to a hollow resistive contact pad 420 millimetres deep on a 188 millimetre post holding three resistors. The wand holds twelve resistors in series. '
+ 'At the mouth are a flare, two layers of dust petals, and a centering guide whose throat ends in spring fingers. The guide leads the hollow resistive tip to a hollow resistive contact pad 420 millimetres deep on a 188 millimetre post holding three resistors. The wand holds ten resistors in series behind its 160 millimetre tip. '
  'Below, the circuit: hip clip, 0.6 gigaohm clip sleeve, 1.2 gigaohm rod, spark at the pad, 0.6 gigaohm post, then on the base board a 0.94 nanofarad capacitor, a 2 gigaohm bleed and a 1000 volt gas tube, each to the shell. A 10 megohm resistor leads to the lamp box, where a neon lamp, a 4.7 nanofarad capacitor, a second 2 gigaohm bleed and a 300 volt gas tube also go to the shell.')
 b=f'<svg role="img" aria-label="{desc}" width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="position: absolute; left: 0px; top: 0px; display: block">{g}</svg>'
 b+=f'<h1 style="position: absolute; left: 64px; top: 40px; width: 1400px; margin: 0; font-family: {HEAD}; font-size: 52px; line-height: 1.1; font-weight: 700; color: {K}">The wand in the cup, cut open</h1>'
@@ -45,13 +45,13 @@ b+=C(-280,SEAT,800,'700 mm of wand ahead of the grip')+C(-480,-280,800,'200 mm g
 b+=L(64,228,262,'Black seat band','Painted on the wand. Hidden inside the flare once seated.')+L(64,350,262,'Spring fingers','They ring the rod at the guide throat. A ridge clicks past them. A straight pull releases.')
 b+=L(64,640,262,'Flare and dust petals','180 mm mouth. Two slit layers close round the rod.')
 b+=L(590,674,230,'Centering guide','Cone to a 24 mm throat.')+L(880,708,260,'Foam lining, 19 mm','From 90 mm behind the rim.<br>Bore 82 mm.')
-b+=L(1140,706,236,'Hollow tip and pad','Thin resistive caps.<br>No metal near the spark.')+L(1420,702,320,'Post, 0.6 gigaohm','Three 200 megohm resistors. The pad on its front gives 3 mm.')
+b+=L(1140,706,236,'Hollow tip and pad','Thin resistive caps, 160 and 24 mm. No metal near the spark.')+L(1420,702,320,'Post, 0.6 gigaohm','Three 200 megohm resistors. The pad on its front gives 3 mm.')
 b+=L(1672,330,110,'Lamp box','Hood and<br>green light')+L(1690,504,90,'Tube','127 mm')
-b+=T(round(X(-170))-150,round(Y(22)),300,'Rod: 1.2 gigaohms<br>twelve 100 megohm resistors',18,K,600,align='center')
+b+=T(round(X(-170))-150,round(Y(22)),300,'Rod: 1.2 gigaohms<br>ten resistors in a row',18,K,600,align='center')
 b+=T(1614,AY+160,110,'Lander',19,'#1F5FA8',600)
 P=lambda x,y,w_,h,t='': T(x-w_//2,y,w_,f'<b style="font-weight: 600; color: {K}">{h}</b>'+(f'<br>{t}' if t else ''),18,M,align='center')
 b+=T(64,876,900,'The electrical path, 2.4 gigaohms in all',24,K,700,HEAD)+T(770,876,290,'Base board',24,K,700,HEAD)+T(1130,876,360,'Lamp box',24,K,700,HEAD)
-b+=P(88,1000,80,'Hip eyelet','and jaw')+P(225,1000,130,'Clip sleeve','0.6 G, six parts')+P(420,920,190,'Rod, 1.2 G')+P(420,1000,190,'twelve parts')+P(572,1000,120,'Tip to pad','spark')+P(690,1000,120,'Post, 0.6 G','three parts')
+b+=P(88,1000,80,'Hip eyelet','and jaw')+P(225,1000,130,'Clip sleeve','0.6 G, six parts')+P(420,920,190,'Rod, 1.2 G')+P(420,1000,190,'ten parts')+P(572,1000,120,'Tip to pad','spark')+P(690,1000,120,'Post, 0.6 G','three parts')
 b+=P(800,1100,84,'0.94 nF')+P(885,1100,84,'2 giga-','ohm')+P(970,1100,84,'Gas tube','1000 V')+P(1064,1000,96,'10 meg-','ohm')+P(1160,1100,90,'Neon lamp','4.7 kilohm')+P(1245,1100,76,'4.7 nF')+P(1330,1100,84,'2 giga-','ohm')+P(1420,1100,84,'Gas tube','300 V')+T(1478,1116,50,'Shell',18,M)
 b+=T(1518,940,206,'<b style="font-weight: 600; color: #14202E">Run from lander power</b><br>Amber and green light, suit-audio tone, 40 V contact check.<br>0.5 W idle, 3 W active (estimate).',18,M)
 b+=T(64,H-40,1672,'Lead: 1.1 m with the clip sleeve, shown broken off at the left. Concept drawing: nothing has been built or tested, and all figures are calculated.',17,M)

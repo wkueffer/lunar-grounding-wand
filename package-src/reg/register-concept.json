@@ -102,7 +102,7 @@
   "where": "01 hollow tip",
   "claim": "Metal beside the spark would feed it stored charge at once, so tip and pad have no metal",
   "basis": "design choice",
-  "evidence": "05 rows 13 and 48",
+  "evidence": "05 rows 13 and 49",
   "reference": "",
   "status": "not shown",
   "attack": "No model run isolates a metal tip. Physics argument only."
@@ -453,7 +453,7 @@
   "where": "01 Rail and rung covers",
   "claim": "Rail covers of 0.55 to 0.65 gigaohm keep the suit equalized if glove palm is 100 kilohm to 40 megohm",
   "basis": "assumed",
-  "evidence": "05 row 61; 08 s5",
+  "evidence": "05 row 62; 08 s5",
   "reference": "",
   "status": "assumption stated as such",
   "attack": "Covers not designed and no suit glove is shown to meet the range."
@@ -534,7 +534,7 @@
   "where": "01 Cold",
   "claim": "No cold evidence for the lead, tip and pad skin, or bonds; a copper-core lead is rated to 208 K",
   "basis": "published",
-  "evidence": "05 rows 32, 52, 55",
+  "evidence": "05 rows 32, 53, 56",
   "reference": "R23",
   "status": "supported with a caveat",
   "attack": "List omits epoxy fill, lamp, gas tubes and capacitors. Lead bend at 55 K is a real stopper."
@@ -624,7 +624,7 @@
   "where": "01 Table 2 Bonding",
   "claim": "Jaw on bare eyelet; wide foil bonds cup to lander",
   "basis": "design choice",
-  "evidence": "05 rows 25 and 59",
+  "evidence": "05 rows 25 and 60",
   "reference": "",
   "status": "not shown",
   "attack": "Jaw not designed and foil size not set."
@@ -633,7 +633,7 @@
   "where": "01 Table 2 Buildable parts",
   "claim": "55 parts list lines: 84% material, 67% tolerance, 60% both and source, 24% named stock",
   "basis": "calculated",
-  "evidence": "05 sheet Maturity; recount of 05 rows 7-61 gives 46, 37, 33 and 13 of 55",
+  "evidence": "05 sheet Maturity; recount of 05 rows 7-62 gives 46, 37, 33 and 13 of 55",
   "reference": "",
   "status": "supported",
   "attack": "Only about a quarter are orderable as listed."

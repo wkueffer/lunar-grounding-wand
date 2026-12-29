@@ -7,7 +7,7 @@ CUP_R, CUP_RI, CUP_L = 63.5, 60.325, 609.6
 PAD_Z, POST_L, BOARD_T = 420, 188, 1.6
 LINE_Z, BORE_R = 90, 41.225
 ROD_R, GRIP_R, GRIP_L, EXPOSED, ROD_IN, GUARD_R = 7.94, 19.05, 200, 700, 60, 50
-TIP, PADL = 40, 24                # hollow resistive tip cap, hollow resistive pad cap
+TIP, PADL = 160, 24               # hollow resistive tip cap, hollow resistive pad cap
 SEAT = 423                       # tip pressed 3 mm into the compliant pad
 ANG = 15                         # mouth points 15 deg down (spec: 10 to 20)
 assert PAD_Z+POST_L+BOARD_T == CUP_L and LINE_Z+518 == CUP_L-BOARD_T
@@ -52,7 +52,7 @@ def wand_mm(tip,px,cut=False,lead_to=None):
     if cut:
         o+=R(g0-ROD_IN,tip-TIP,-6.35,6.35,'#F7F4E6',s*.4)
         step=52.8
-        o+=''.join(R(tip-683.6+i*step,tip-683.6+i*step+50.8,-4.5,4.5,'#C2500A',s*.5,rx=1.5) for i in range(12))
+        o+=''.join(R(tip-TIP-27-528+i*step,tip-TIP-27-528+i*step+50.8,-4.5,4.5,'#C2500A',s*.5,rx=1.5) for i in range(10))
     o+=f'<path d="M{tip-TIP},{-ROD_R} H{tip-4} Q{tip},{-ROD_R} {tip},{-ROD_R+4} V{ROD_R-4} Q{tip},{ROD_R} {tip-4},{ROD_R} H{tip-TIP}Z" fill="#2B2B2B" stroke="{K}" stroke-width="{s*.6:.2f}"/>'
     if cut: o+=R(tip-TIP,tip-1.5,-6.9,6.9,'#F7F4E6',s*.3,rx=2)              # hollow resistive cap
     rz=tip-SEAT+199.5
