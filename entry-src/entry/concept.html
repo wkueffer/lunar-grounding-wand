@@ -42,7 +42,7 @@ ol.refs li{margin-bottom:2pt;overflow-wrap:anywhere}
 </ol>
 <p>The job averages 35 to 40 s (range 17 to 75 s), not counting the climb. The wand always leaves the cup, because the next astronaut needs it.</p>
 <p><strong>What happens electrically.</strong> As the resistive tip nears the soft contact pad, a small spark jumps the last gap inside the cup. Charge then flows from the suit through the clip sleeve (0.6 gigaohm), the rod (1.2) and the post under the pad (0.6) into the cup and lander. The current starts at 0.046 mA and halves about every third of a second. The lead’s carbon core damps the first pulse.</p>
-<p><strong>One rule covers every failure.</strong> Green, and the meter says LOW: climb. Not green by ten: other wand, other cup. Still not green: stay, touch no metal, and call. The operations page has a backup table, read out over the radio. No single fault we could name, and no pair, ends in a charged climb, if light and meter share no parts. Pulling out early is not safe: contact lost after 1, 2 or 3 s leaves 13.9 kV, 1.8 kV or 290 V on the suit.</p>
+<p><strong>If something fails, one rule.</strong> Green, and the meter says LOW: climb. Not green by ten: other wand, other cup. Still not green: stay, touch no metal, and call. The operations page has a backup table, read out over the radio. None of the 30 single faults we listed, and none of 408 pairs, ends in a charged climb if light and meter share no parts; 16 of 3,328 triples do. An open connection at the hip eyelet leaves the person outside, with no backup. Pulling out early is not safe: contact lost after 1, 2 or 3 s leaves 13.9 kV, 1.8 kV or 290 V on the suit.</p>
 
 <h2>What each part does, and why it beat the alternative</h2>
 <figure>
@@ -69,7 +69,7 @@ ol.refs li{margin-bottom:2pt;overflow-wrap:anywhere}
 <p>The discharge itself charges small capacitors that flash a neon lamp in a hooded box on the cup, about 150 times. It glows for about 1 s, then blinks until 2.4 s, with about 820 V left. It needs no power. It proves that charge flowed, not that the suit is safe. Neon can start late in the dark, so ours must be tested cold and dark. The green light and tone run on lander power. They come on when the current in the path has nearly stopped, which means the suit is under about 500 V (1,000 V with a fault or drift, 1,500 V with both), and a 40 V test pulse finds the suit still connected. This circuit is not designed yet. It stays amber if plasma feeds the suit over 200 nanoamps.</p>
 
 <h3>A voltmeter in the grip, to back up the light</h3>
-<p>It shows HIGH, LOW or NO PATH from its own battery. It must test its path like the light does: a plain meter reads zero on a broken path, and in our fault walk that made things worse. This circuit is not designed yet either.</p>
+<p>It shows HIGH, LOW or NO PATH from its own battery. It must test its path like the light does: a plain meter reads zero on a broken path, which looks safe. This circuit is not designed yet either.</p>
 
 <h3>Rail and rung covers</h3>
 <p>Resistive covers (0.55 to 0.65 gigaohm to the lander) run beside each cup and up to the hatch, so the suit can stay equalized during the climb. This needs one thing from the suit: 100 kilohm to 40 megohm from glove palm to inner conductor. With an insulating glove the rail does nothing. The rail is never a backup for a charged suit.</p>
