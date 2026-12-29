@@ -44,7 +44,7 @@ Not changed: cup tube, foam, collar, petals, end plate, board, post tube, pad, a
 | Into the palm, tip and pad of permittivity 3 | 0.65 | 0.61 |
 | Published spark law, 1 mm gap, into the palm | 0.05 to 0.10 | 0.05 to 0.10 |
 
-**The shorter wand is about as good as the longer one, not clearly better.** The two ranges overlap, and the spread between grids and programs is bigger than the gap between the wands. The same two spark cases still go over 1.0 mA. Runs: `runs_850.sh`, 31 runs, saved in `package-src/code/results/wand-850/`.
+**The shorter wand is about as good as the longer one, not clearly better.** The highest palm figure is a little lower in every assumed spark case, by 5 to 17 percent, but the spread between grids and programs is bigger than that. Over the suit at 0.17 ns it is a little higher. The same two spark cases still go over 1.0 mA. Runs: `runs_850.sh`, 31 runs, saved in `package-src/code/results/wand-850/`.
 
 ### What it costs
 
