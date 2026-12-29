@@ -47,7 +47,7 @@ def section():
     b+=f'<path d="M{X(560)},{Y(63.5)} V{Y(63.5)+11} h14 v-6 v12 m3,-10 v8 m3,-6 v4" fill="none" stroke="{BK}" stroke-width=".8"/>'+tx(X(560)+23,Y(63.5)+14,'lander')
     b+=dim((X(0),26),(X(PAD_Z),26))+tx(X(185),22,'370 mm, metal rim to contact pad',anchor='middle')
     b+=f'<path d="M{X(0)},29 V{Y(-66):.1f} M{X(PAD_Z)},29 V{Y(-10):.1f}" stroke="{BK}" stroke-width=".4" stroke-dasharray="2 2"/>'
-    b+=lines(4,11,['Black band on the rod,','hidden once seated'],boldfirst=True)+ln((100,8),(X(-44),Y(-7)))+lines(262,56,['Spring fingers','click at the ridge'],boldfirst=True,anchor='middle')+ln((272,68),(X(160),Y(-12)))
+    b+=lines(4,11,['Black band on the rod,','hidden once seated'],boldfirst=True)+ln((100,8),(X(-44),Y(-7)))+lines(262,51,['Spring fingers','click at the ridge'],boldfirst=True,anchor='middle')+ln((272,68),(X(160),Y(-12)))
     b+=lines(4,38,['Lead, 1.1 m'],boldfirst=True)+ln((24,41),(X(-500),Y(-9)))
     b+=lines(64,56,['Grip and','guard disc'],boldfirst=True)+ln((88,68),(X(-330),Y(-17)))
     b+=lines(X(-175),Y(-46),['Rod 1.2 G,','9 resistors'],anchor='middle',boldfirst=True)

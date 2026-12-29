@@ -9,14 +9,15 @@ One cup assembly (foam and standoffs are listed further down; the latch fingers 
   CAD  post-tube x 1                                  0.022
   CAD  post-socket x 1                                0.012
   CAD  contact-pad x 1                                0.002
+  CAD  pad-sleeve x 1                                 0.005
   CAD  aiming-cone x 1                                0.010
   CAD  collar x 1                                     0.439
-  CAD  centering-guide x 1                            0.170
+  CAD  centering-guide x 1                            0.136
   CAD  dust-petals x 2                                0.038
   CAD  petal-keeper x 1                               0.015
   est  three post resistors (4 g each)                0.012
   est  screws, copper, bond silicone, band clamp      0.060
-  total                                               2.961
+  total                                               2.932
 
 One lamp box
   CAD  lamp-box x 1                                   0.087
@@ -25,30 +26,30 @@ One lamp box
   total                                               0.216
 
 One wand set
-  CAD  rod-tube x 1                                   0.079
-  CAD  resistive-tip x 1                              0.012
+  CAD  rod-tube x 1                                   0.067
+  CAD  resistive-tip x 1                              0.015
   CAD  latch-ridge x 1                                0.000
   CAD  guard-disc x 1                                 0.118
   CAD  grip x 1                                       0.129
   CAD  lead x 1                                       0.289
   CAD  clip-sleeve x 1                                0.056
-  est  10 rod + 6 clip resistors (4 g each)           0.064
+  est  9 rod + 6 clip resistors (4 g each)            0.060
   est  epoxy filling the clip sleeve                  0.059
   est  crimps, end fittings, suit clip                0.060
   est  carry clips and flap                           0.100
-  total                                               0.967
+  total                                               0.954
 
 Whole system: 2 cups, 2 lamp boxes, 4 wand sets
-  2 cup assemblies                                                                               5.92
+  2 cup assemblies                                                                               5.86
   2 lamp boxes                                                                                   0.43
-  4 wand sets                                                                                    3.87
+  4 wand sets                                                                                    3.82
   electronics (stated allowance)                                                                 1.00
   mounts (stated allowance)                                                                      0.50
   rail and rung covers (stated allowance)                                                        2.00
   blankets, standoffs, heaters (allowance 0.6; CAD standoffs are 0.045 of it)                    0.60
   foam lining x 2, from CAD at 80 kg/m3 assumed                                                  0.50
-  subtotal                                                                                      14.82
-  with 20 percent growth                                                                        17.79
+  subtotal                                                                                      14.71
+  with 20 percent growth                                                                        17.65
   limit                                                                                         20.00
-  margin under the limit with growth                                                             2.21
+  margin under the limit with growth                                                             2.35
 Within the limit, so no weight cut is needed.

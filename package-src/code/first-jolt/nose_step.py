@@ -2,8 +2,8 @@
 Usage: nose_step.py grid rod_m Rrod Rclip post_mm Rpost [er_nose nose_mm er_post [Rnose]]
 er_nose raises the lengthwise capacitance of the first nose_mm of the wand (foil bands or small parallel capacitors); er_post the same for the whole post.
 Stress = worst ratio, over every pair of points, of voltage between them to 125 kV x sqrt(distance / 30 mm), the PEEK vacuum flashover figure used in the electrical analysis. Margin = 1 / stress.
-The entry (160 mm tip): CR=.0412 TL=.16 PT=.024 nose_step.py 1 .7 1.556e9 .6e9 188 .6e9 ER 500 ER, with ER 4, 10 and 42. Rrod is spread over the whole 700 mm, tip included, so 1.556e9 leaves 1.2 gigaohm behind the tip.
-The 850 mm wand (200 mm tip, pad and sleeve 74 mm long, 370 mm deep): DEP=.37 CR=.0412 TL=.2 PT=.074 nose_step.py 1 .65 1.733e9 .6e9 238 .6e9 ER 440 ER. Keep the nose shorter than the rod behind the tip."""
+The earlier 900 mm wand (160 mm tip): CR=.0412 TL=.16 PT=.024 nose_step.py 1 .7 1.556e9 .6e9 188 .6e9 ER 500 ER, with ER 4, 10 and 42. Rrod is spread over the whole 700 mm, tip included, so 1.556e9 leaves 1.2 gigaohm behind the tip.
+The entry (850 mm wand, 200 mm tip, pad and sleeve 74 mm long, 370 mm deep): DEP=.37 CR=.0412 TL=.2 PT=.074 nose_step.py 1 .65 1.733e9 .6e9 238 .6e9 ER 440 ER. Keep the nose shorter than the rod behind the tip."""
 import sys, numpy as np, blind_rebuild as b, shielded_cup as s
 from blind_rebuild import EPS
 f,wand,Rw,Rc,pl,pr=map(float,sys.argv[1:7]); x=list(map(float,sys.argv[7:])); en,nl,ep=(x+[4,0,4])[:3] if len(x)>=3 else (4,0,4); pl*=1e-3; nl*=1e-3

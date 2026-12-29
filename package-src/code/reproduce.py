@@ -32,13 +32,15 @@ for nm, k, t, v in (('design case', {}, 3.62, 135), ('155 nA', dict(Ip=155e-9), 
     a, b = green(**k); check(f'green light on, {nm}, s', a, t, .03); check(f'suit voltage then, {nm}, V', b, v, .02*v)
 print('Faults'); check('rod bridged, mA', 110e3/1.2e9*1e3, .092, .0005); check('clip or post bridged, mA', 110e3/1.8e9*1e3, .061, .0005); check('clip sleeve alone in the path, mA', 110e3/.6e9*1e3, .18, .005)
 def out(*a, cwd=None, env=None): return subprocess.run([sys.executable, *a], cwd=cwd, env={**os.environ, **(env or {})}, capture_output=True, text=True).stdout
-o = out('procedure_check.py', cwd='circuit'); m = re.search(r'1 faults: (\d+) cases, (\d+) climb', o); m2 = re.search(r'2 faults: (\d+) cases, (\d+) climb', o)
-check('single faults walked through the crew failure table, from 110 kV', int(m[1]), 22, 0); check('  of these, climbs while charged', int(m[2]), 0, 0); check('fault pairs walked', int(m2[1]), 216, 0); check('  of these, climbs while charged', int(m2[2]), 10, 0)
-o = out('overvoltage_time.py', cwd='fields'); check('longest time a rod part is over its rating, ms', max(map(float, re.findall(r'rod ([\d.]+) ms', o))), 0, .01); check('longest time a post part is over its rating, ms', max(map(float, re.findall(r'post ([\d.]+) ms', o))), 4, .3)
+o = out('meter_backup.py', cwd='circuit')   # the crew rule and its backup table; the first block of output is a suit at 110 kV
+for nm, row, said in (('with the voltmeter in the grip', r'wand current \+ check', (0, 30, 0, 408, 16, 3328)), ('without a voltmeter', 'none', (0, 24, 6, 255, 123, 1582))):
+    m = re.search(row + r' +no battery climb (\d+)/(\d+) (\d+)/(\d+) (\d+)/(\d+)', o)
+    for i, k in enumerate(('one fault', 'two faults', 'three faults')): check(f'crew rule {nm}, {k}: cases', int(m[2*i+2]), said[2*i+1], 0); check('  of these, climbs while charged', int(m[2*i+1]), said[2*i], 0)
+o = out('overvoltage_time.py', cwd='fields'); check('longest time a rod part is over its rating, ms', max(map(float, re.findall(r'rod ([\d.]+) ms', o))), .18, .01); check('longest time a post part is over its rating, ms', max(map(float, re.findall(r'post ([\d.]+) ms', o))), 4, .3)
 print('Glove and spark speed')
 from glove_current import run, BOUND; from spark_rise import rise
 check('slow current, glove, clip and suit surface together, at most, mA', BOUND, .065, .0005)
-g = [run(h, l) for h in (5e-12, 30e-12) for l in (0, 1e-10)]; check('smallest glove peak over the cases tried, mA', min(a[0] for a in g), .005, .0005); check('largest glove peak over the cases tried, mA', max(a[0] for a in g), .048, .0005)
+g = [run(h, l) for h in (5e-12, 30e-12) for l in (0, 1e-10)]; check('smallest glove peak over the cases tried, mA', min(a[0] for a in g), .005, .0005); check('largest glove peak over the cases tried, mA', max(a[0] for a in g), .049, .0005)
 check('fastest rise by the published law, 2 mm gap, hand estimate (not in the entry), ns', rise(2, 3e6, 0, .04e-12)[0], .26, .01); check('slowest rise by the published law, 10 mm gap, hand estimate (not in the entry), ns', rise(10, 1e6, 0, .055e-12)[0], 1.2, .05)
 print('Published spark law and gloved hand: the saved field model runs against the entry (this does not rerun them)')
 sys.path.insert(0, os.path.join(H, 'first-jolt')); import law_table as lt; LD = os.path.join(H, 'results/spark-law'); q = {f[:-4]: lt.read(os.path.join(LD, f)) for f in os.listdir(LD) if f.endswith('.txt')}
@@ -49,17 +51,17 @@ for nm, R, k, v in (('law, 1 mm gap, over the suit', P1, 'net', .052), ('law, 1 
 print('Hardware')
 o = out('heater_cap.py', cwd='thermal'); check('heaters, average, W', float(re.search(r'233 K: petals ([\d.]+)', o)[1]), 33, .5); check('warm-up from 55 K, h', float(re.search(r'233 K:.*?warm up.*?: ([\d.]+) h', o, re.S)[1]), 11, .5)
 for L, f, v in ((147, 1, 2.5), (147, .5, 1.3), (147, 1/3, .84)): check(f'mouth flashover margin, best published sample, dust factor {f:.2g}', 125*(L/30)**.5*f/110, v, .06)
-check('mass, kg', 2*2.961+2*.216+4*.967+1+.5+2+.6+.5, 14.82, .02)
-T = ((2,4,10),(1,3,6),(2,4,12),(1,2,4),(4,5,11),(1,1,3),(1,2,4),(2,4,20),(1,2,5))
-for i, v in enumerate((15, 27, 75)): check(f"crew time, {('low','likely','high')[i]}, s", sum(r[i] for r in T), v, 0)
+check('mass, kg', 2*2.932+2*.216+4*.954+1+.5+2+.6+.5, 14.71, .02)
+T = ((2,4,10),(1,3,6),(2,4,12),(1,2,4),(6,7,11),(1,1,3),(1,2,4),(2,4,20),(1,2,5))
+for i, v in enumerate((17, 29, 75)): check(f"crew time, {('low','likely','high')[i]}, s", sum(r[i] for r in T), v, 0)
 for nm, m in (('beta (PERT) curves', lambda a,b,c: (a+4*b+c)/6), ('triangular curves', lambda a,b,c: (a+b+c)/3)):
-    w = [m(*r) for r in T]; hold = m(4,5,11); v = {'b': (33, 48), 't': (39, 57)}[nm[0]]
+    w = [m(*r) for r in T]; hold = m(6,7,11); v = {'b': (35, 50), 't': (40, 58)}[nm[0]]
     check(f'crew time, average, {nm}, s', sum(w), v[0], .5); check('  same, all but the hold 1.55 times longer (middle of the Apollo range), s', hold + 1.55*(sum(w)-hold), v[1], .5)
 if '--slow' in sys.argv:
     print('First jolt, declared case: 0.3 ns spark, resistors near catalog capacitance, 1 ns average.\nThese two runs have no hand on the grip and give the current over the suit, 0.06 to 0.16 mA in 10 runs. The program B run here is the highest. The declared peak, 0.29 mA into the palm, is checked above from the saved runs with a hand.')
     e = {**os.environ, 'OMP_NUM_THREADS': '1'}; J = os.path.join(H, 'first-jolt')
-    b = subprocess.Popen([sys.executable, 'jolt_solver2.py', '0.5', '1', '1', '.1', 'fixed', '0.5', '70'], cwd=J, stdout=subprocess.PIPE, text=True, env={**e, 'LEADR': '16e3', 'TIPER': '1.7', 'TIPLEN': '160', 'POSTN': '24', 'POSTNER': '1.7', 'RODER': '20', 'POSTER': '20', 'WX': '1.5'})
-    a = subprocess.Popen([sys.executable, 'jolt_solver1.py', '.25', '0', '1.2e9', '.6e9', '.42', '188', '.1'], cwd=J, stdout=subprocess.PIPE, text=True, env={**e, 'WAND': '0.7', 'AFTER': '7e-8', 'LEAD': '1.1', 'TIPR': '1e6', 'ARCI': '1', 'GRADE': '20,510,20', 'TIP': '.16', 'TIPER': '1.7', 'POSTN': '24', 'LEADRES': '16e3', 'POST': '.6e9', 'LOSSY': '.2,19.1,90,-188,1.55', 'ARM': '1.0'})
+    b = subprocess.Popen([sys.executable, 'jolt_solver2.py', '0.5', '1', '1', '.1', 'fixed', '0.5', '70'], cwd=J, stdout=subprocess.PIPE, text=True, env={**e, 'LEADR': '16e3', 'TIPER': '1.7', 'WAND': '.65', 'DEPTH': '.37', 'POSTL': '238', 'TIPLEN': '200', 'POSTN': '74', 'POSTNER': '1.7', 'RODER': '20', 'POSTER': '20', 'WX': '1.5'})
+    a = subprocess.Popen([sys.executable, 'jolt_solver1.py', '.25', '0', '1.2e9', '.6e9', '.37', '238', '.1'], cwd=J, stdout=subprocess.PIPE, text=True, env={**e, 'WAND': '0.65', 'AFTER': '7e-8', 'LEAD': '1.1', 'TIPR': '1e6', 'ARCI': '1', 'GRADE': '20,420,20', 'TIP': '.2', 'TIPER': '1.7', 'POSTN': '74', 'LEADRES': '16e3', 'POST': '.6e9', 'LOSSY': '.2,19.1,90,-238,1.55', 'ARM': '1.0'})
     import json
     check('program B, 0.5 mm grid, wider space, over the suit, mA', json.loads(b.communicate()[0].strip().split('\n')[-1])['out1'], .161, .002)
     check('program A at its 0.25 setting, over the suit, mA', float(a.communicate()[0].strip().split('\n')[-1].split('|')[2].split('/')[1]), .0764, .001)

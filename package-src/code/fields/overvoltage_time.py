@@ -1,11 +1,11 @@
 """How long a resistor sees more than its rating after contact. A ladder: 6 clip, 10 rod and 3 post resistors, each with its own
-capacitance, and stray capacitance from every joint, and from the 160 mm tip, to the cup and lander. Rod parts from the grip: 100, 200, 200, then seven of 100 megohm. At time 0 the tip end of the rod is joined to the pad.
+capacitance, and stray capacitance from every joint, and from the 200 mm tip, to the cup and lander. Rod parts from the grip: 100, three 200, then five of 100 megohm. A 50 mm resistive sleeve stands behind the pad. At time 0 the tip end of the rod is joined to the pad.
 Before that the clip, lead and rod sit at 110 kV and the post at zero. Linear parts, no flashover. Nothing here is measured.
-python3 overvoltage_time.py 850 runs the 850 mm wand: nine rod parts (100, three 200, then five of 100 megohm), 200 mm tip, and a 50 mm resistive sleeve behind the pad."""
+python3 overvoltage_time.py 900 runs the earlier 900 mm wand: ten rod parts (100, 200, 200, then seven of 100 megohm), 160 mm tip, no sleeve."""
 import sys
 import numpy as np
 from scipy.linalg import expm
-ROD,TIP,SLEEVE=([1,2,2,2,1,1,1,1,1],.2,.05) if '850' in sys.argv else ([1,2,2]+[1]*7,.16,0)
+ROD,TIP,SLEEVE=([1,2,2,2,1,1,1,1,1],.2,.05) if '900' not in sys.argv else ([1,2,2]+[1]*7,.16,0)
 def run(cpart,cstray):
     j=5+len(ROD); R=[1e8*x for x in [1]*6+ROD+[2]*3]; L=[.058]*(j+1)+[.0627]*3; n=len(R)-1   # inner joints; suit held at 110 kV, lander end at 0
     C=np.zeros((n,n)); G=np.zeros((n,n)); cs=np.array([cstray*(L[i]+L[i+1])/2 for i in range(n)])
