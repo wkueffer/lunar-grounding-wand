@@ -52,6 +52,9 @@ for L, f, v in ((147, 1, 2.5), (147, .5, 1.3), (147, 1/3, .84)): check(f'mouth f
 check('mass, kg', 2*2.961+2*.216+4*.967+1+.5+2+.6+.5, 14.82, .02)
 T = ((2,4,10),(1,3,6),(2,4,12),(1,2,4),(4,5,11),(1,1,3),(1,2,4),(2,4,20),(1,2,5))
 for i, v in enumerate((15, 27, 75)): check(f"crew time, {('low','likely','high')[i]}, s", sum(r[i] for r in T), v, 0)
+for nm, m in (('beta (PERT) curves', lambda a,b,c: (a+4*b+c)/6), ('triangular curves', lambda a,b,c: (a+b+c)/3)):
+    w = [m(*r) for r in T]; hold = m(4,5,11); v = {'b': (33, 48), 't': (39, 57)}[nm[0]]
+    check(f'crew time, average, {nm}, s', sum(w), v[0], .5); check('  same, all but the hold 1.55 times longer (middle of the Apollo range), s', hold + 1.55*(sum(w)-hold), v[1], .5)
 if '--slow' in sys.argv:
     print('First jolt, declared case: 0.3 ns spark, resistors near catalog capacitance, 1 ns average.\nThese two runs have no hand on the grip and give the current over the suit, 0.06 to 0.16 mA in 10 runs. The program B run here is the highest. The declared peak, 0.29 mA into the palm, is checked above from the saved runs with a hand.')
     e = {**os.environ, 'OMP_NUM_THREADS': '1'}; J = os.path.join(H, 'first-jolt')

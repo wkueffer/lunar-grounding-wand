@@ -11,6 +11,7 @@ The first design change since the entry went public: a longer tip on the same 90
 - **It is still not shown for every spark.** A 0.085 ns spark gives up to 2.9 mA into the palm, and a 0.17 ns spark 2 mm in radius 2.2. The spark is assumed, so only a vacuum test can settle it.
 - **The price is the post.** The charge on the long tip lands on it at contact. One 53 mm resistor there sees 51 to 82 kV, 2.5 to 4 times its rating, for up to about 4 ms (it was 38 to 59 kV), and its surface margin falls from 3.0 to 2.2.
 - The first pulse drops from a risk score of 16 to 12. The overload of the post's resistors rises to 12.
+- **The whole job now reads 33 to 39 s on average, not "likely 27 s".** 27 s was the sum of the most likely time for each step, but slow steps lose more than fast ones save. The discharge itself still takes about 4 s. If the 30 s limit covers the whole job, this version misses it.
 - Every first-pulse case was run again with the new tip. The field program B now checks its energy balance every fourth step, not every step. That does not touch the currents: test runs gave identical ones.
 - 56 lines of parts, 351 claims, 34 sources, 87 saved runs with the hand or the spark law.
 

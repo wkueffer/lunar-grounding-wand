@@ -107,7 +107,9 @@
   "attack": "Program A ran only the middle capacitance: 2.6 and 5.9 mA, against 4.5 and 14 for program B at the same setting."
  },
  "operations:21": {
-  "attack": "Read this way, the whole job likely misses 30 s."
+  "attack": "Read this way, the whole job likely misses 30 s.",
+  "claim": "Apollo tasks ran 40 and 70 percent longer, which would make the average job 48 to 57 s.",
+  "evidence": "supplement/references.md R16 and R17; supplement/code/reproduce.py, crew time, average"
  },
  "operations:47": {
   "status": "not shown"
@@ -555,5 +557,19 @@
  "risk:65": {
   "claim": "The first pulse scores 3 x 4 = 12: our assumed spark and the published law are both under the limit, a much faster spark is over",
   "attack": "Likelihood is our judgement, and nobody has measured the spark."
+ },
+ "concept:38": {
+  "claim": "Whole job averages 33 to 39 s, range 15 to 75 s, not counting the climb",
+  "attack": "Every step time is a guess. Over 30 s if the limit covers the whole job. Apollo tasks ran 40 to 70 percent longer, giving 48 to 57 s."
+ },
+ "operations:5": {
+  "claim": "Connecting through stowing averages 33 to 39 s (low 15, high 75); the likely step times add to 27 s.",
+  "attack": "Every step time is a guess, and so is the shape of the spread. Nobody has tried it. Over 30 s on average."
+ },
+ "operations:20": {
+  "attack": "Uses the likely step times, so the average is longer. The amber branch waits 15 s before the second try and counts 15 again, so about 60 s."
+ },
+ "risk:56": {
+  "claim": "Whole job averages 33 to 39 s, high 75 s"
  }
 }
