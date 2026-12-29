@@ -18,7 +18,7 @@ The entry was corrected after the freeze and differs from the spec in places. Th
 
 | | Spec | Entry (newer) |
 |---|---|---|
-| Declared first-jolt peak | 0.43 mA | 0.75 mA, the highest of 10 runs |
+| Declared first-jolt peak | 0.43 mA, over the suit | 1.5 mA into the palm, over the limit, the highest of 8 runs with a hand |
 | Crew count of 15 | from the last blink | from the first blink |
 | Latch, click and release force | about 15 N and 33 N | about 22 N and 26 N |
 | Fault walk (`procedure_check.py`) | 21 single faults, 196 pairs | 22 single faults, 216 pairs |

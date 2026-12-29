@@ -5,7 +5,7 @@ E=ROOT_+'/entry-src/entry'
 T,O,N='Technical','Operational','Environmental'
 # id,risk,type,cause,effect,L,C,fault current,noticed,mitigation,backup,t30,arc,ma,residual,test
 R=[
-('R01','Spark builds too fast; first jolt exceeds 1.0 mA',T,'Vacuum spark at the pad forms in 0.17 ns or less, or in a channel wider than about 0.5 mm radius','1 ns average over the suit 0.8 to 2.1 mA at a 0.17 ns spark, 3.4 to 4.1 mA at 0.085 ns, 9 to 10 mA for an instant one; with a spark 2 mm in radius 1.6 mA at 0.3 ns and 5.4 mA at 0.17 ns (model)',3,4,'Normal sequence, not a fault. Declared peak over the suit 0.75 mA at 0.3 ns, the highest of 10 runs (0.37 to 0.75), and up to 2.1 mA at 0.17 ns, all as 1 ns averages. Over 0.3 ns the declared case reads 1.8 to 3.0 mA. Through the lead, for sparks of 0.17 ns or slower, 0.06 mA or less with a 0.5 mm spark, 0.18 with a 2 mm one, 0.44 if the model leaves out hand and arm. With a gloved hand added on the grip, the 0.3 ns spark gives 0.50 to 0.84 mA over the suit and 0.9 to 1.5 mA into the palm, over the limit. With a published spark law for bare metal and a 1 mm gap: at most 0.27 mA over the suit and 0.46 mA into the palm. After the first microsecond, 0.065 mA at most through the glove','Not noticeable in use; only by vacuum test','Spark 42 cm deep in a foam-lined cup; hollow resistive tip and pad with no metal; carbon-core lead; resistance in clip, rod and post','No backup: every cup and wand has the same spark','no backup','no backup','no backup','High until measured','V02'),
+('R01','First jolt exceeds 1.0 mA',T,'The spark at the pad sends a brief pulse through the grip into the palm. Our assumed 0.3 ns spark is enough; a faster or wider one is worse','1 ns average into the palm 0.9 to 1.5 mA at a 0.3 ns spark. Over the suit 0.8 to 2.1 mA at a 0.17 ns spark, 3.4 to 4.1 mA at 0.085 ns, 9 to 10 mA for an instant one; with a spark 2 mm in radius 1.6 mA at 0.3 ns and 5.4 mA at 0.17 ns (model)',4,4,'Normal sequence, not a fault. Declared peak 1.5 mA into the palm at 0.3 ns, over the limit: the highest of 8 runs with a gloved hand on the grip (0.9 to 1.5), as 1 ns averages. Over 0.3 ns it reads 3.9 to 7.9 mA. Over the suit 0.37 to 0.84 mA at 0.3 ns and up to 2.1 mA at 0.17 ns. Through the lead, for sparks of 0.17 ns or slower, 0.06 mA or less with a 0.5 mm spark, 0.18 with a 2 mm one, 0.44 if the model leaves out hand and arm. With a published spark law for bare metal and a 1 mm gap: at most 0.46 mA into the palm and 0.27 mA over the suit, under the limit. With a tip twice as long, six runs give 0.66 to 1.03 mA into the palm (not the present design). Likelihood is 4 because our own assumed spark is over and the published law is under. After the first microsecond, 0.065 mA at most through the glove','Not noticeable in use; only by vacuum test','Spark 42 cm deep in a foam-lined cup; hollow resistive tip and pad with no metal; carbon-core lead; resistance in clip, rod and post','No backup: every cup and wand has the same spark','no backup','no backup','no backup','High until measured','V02'),
 ('R02','Flashover along the whole wand',T,'Rod surface breaks down, for example from a dust or frost track','First jolt 1.4 to 3.5 amperes over the suit surface, 1 ns average (model). Worst fault',2,5,'1,400 to 3,500 mA for about a nanosecond, then 0.092 mA steady','Lamp and green light may still work; look for tracks indoors','Long resistor string; 33 kV worst on 31 mm of rod at contact, a clean margin of 3.9 (3.3 to 5.2), scaled from PEEK data, not from glass-epoxy','No backup once it happens. Inspect wands indoors and retire a marked one','no backup','no backup','no backup','Medium; surface hold not tested','V09'),
 ('R03','Dusty cup mouth flashes over',N,'Dust on petals and flare between rod and metal rim','Current skips part of the rod and the post; spark at the mouth, nearer the glove',3,4,'At most 0.18 mA steady (clip resistors alone); first jolt not modelled','Lamp dim or irregular; flash seen at the mouth','147 mm surface path (0.75 MV/m average); two petal layers; mouth tilted down','Second cup, 4 s drain','yes','not shown','not shown','High: with assumed dust the margin is 1.3 to 0.3, depending on the published sample it is scaled from','V08'),
 ('R04','Wand broken or lead open',T,'Impact, cracked part, failed crimp','No drain; suit stays charged',2,3,'None: path open','No lamp, no green light; meter check indoors','Crimped joints; both wands metered before each walk','Second wand, 4 s drain, about 18 s from drawing it (45 s plus the step between cups, counted from the start of a failed try)','yes','yes','not shown','Low for total loss; 30 s is missed on the wide reading','V14'),
@@ -26,6 +26,7 @@ R=[
 ('R19','Suit eyelet or inner conductor open (shared single point)',T,'Loose eyelet, broken suit conductor','No path for any wand; suit stays charged',2,4,'None: path open','No lamp, no green light on either wand','Inspect and meter eyelet to jaw indoors','No backup. Second wand uses the same eyelet and conductor','no backup','no backup','no backup','Medium: suit interface not yet designed','V14'),
 ('R20','Dust fools the 40 V contact check',N,'Dust on tip or pad','Crew told there is no contact when there may be, or the reverse',3,2,'No change','Check disagrees with lamp','Soft springy pad; petals wipe the rod. The drain is passive, so the check cannot block it','Lamp and green light; second push or cup','yes','yes','not shown','Medium: dust on the pad not tested','V22'),
 ('R21','Green light wrong: never comes, or comes too early',T,'Light circuit not yet designed; leakage, noise or a drifted path','Crew waits, or climbs with more charge than thought. Early by a part fault at 1 s: 13.9 kV left. Path at 5.5 gigaohm at 155 nA of plasma: green at 7.7 s with about 1,030 V, or up to 1,500 V with a dead lamp circuit too. Plasma current over 0.2 microamp (2.6 m2 of suit in the strongest plasma sheet): never',3,3,'No change: 0.046 mA','Dark or green before the push, green before the lamp stops, or amber after it stops','Green needs path current under 0.2 microamp for 1 s and a 40 V test pulse that finds the suit, read through the same sense resistor, so a shorted sense part stays amber. Light must be amber before the push. The drain does not depend on it','Dark or green before the push: other cup. Green while the lamp is lit: ignore it, count 15 from the first blink. Blinked but still amber after 15 s: second wand at the other cup, which has its own circuit, and count 15. No new blink there most likely means drained: climb. A new blink that stays amber is a failed try','yes','yes','not shown','Medium until the circuit exists','V26'),
+('R22','Two crew touch before both have drained',O,'Helping a partner, a fall, or crowding at the ladder while one suit is drained and the other is charged','Spark from suit to suit. The drained suit goes back up to about half the voltage and must drain again',2,5,'Not modelled. No resistor in this path. At 110 kV about 0.6 J is released if both are off the lander, 1.2 J if one is still joined to it','Seen or felt; no other sign','Procedure only: one at a time at the cup, no touching until both have drained. A resistive link between suits is a possible addition, not designed','No backup. The drained suit can use its cup again','no backup','no backup','no backup','Medium: rests on procedure. No published data on voltage between two suits was found','V28'),
 ]
 B={'R03':'discharge yes (4 s); whole sequence not shown','R04':'discharge yes (4 s); whole sequence no (over 45 s)','R06':None,'R07':'discharge yes (4 s); whole sequence no (about 37 s)',
 'R08':'discharge yes (8.5 to 8.7 s); whole sequence not shown','R09':'not shown','R10':None,'R12':None,'R20':None,'R21':None,'R15':'not shown'}
@@ -36,7 +37,7 @@ def fixrow(r):
     if r[12]=='yes': r[12]='not shown'
     return tuple(r)
 R=[fixrow(r) for r in R]
-assert len(R)==21
+assert len(R)==22
 byid={r[0]:r for r in R}
 
 wb=openpyxl.Workbook(); wb.properties.creator='Entry team'; wb.properties.lastModifiedBy='Entry team'
@@ -96,7 +97,7 @@ M=[
 ('Heater lost on one cup','Cup heaters','Other cup','Lander supply','R12'),
 ('SHARED SINGLE POINT: suit eyelet open','Eyelet and clip jaw','NO BACKUP. Both wands clip to the same eyelet','Every drain','R19'),
 ('SHARED SINGLE POINT: suit inner conductor open or incomplete','Suit conductor','NO BACKUP','Every drain and the rail','R19'),
-('Fast spark over 1.0 mA','Foam-lined cup','NO BACKUP. Same spark in every cup and wand','Design common to all units','R01'),
+('First jolt over 1.0 mA','Foam-lined cup','NO BACKUP. Same spark in every cup and wand','Design common to all units','R01'),
 ('Early spark to the side of the cup','Centering guide','NO BACKUP. The second cup has the same risk','Design common to both cups','R16'),
 ('Whole-wand flashover','Long resistor string','NO BACKUP after the event','Design common to all wands','R02'),
 ('Dusty mouth flashover','147 mm path, petals','Second cup, if it is cleaner','Same dust exposure on both','R03'),
@@ -106,6 +107,7 @@ M=[
 ('Charged wand near crewmate','Tip resistance, guard disc, procedure','NO BACKUP','All wands','R17'),
 ('Cold lead stiff or cracked','Silicone lead','No proven backup: second wand has the same lead','Both wands','R11'),
 ('No drain anywhere','Wands and cups','Treat suit as charged, touch no metal, call the lander team. No approved way left to drain: open point','This is a safe-state procedure, not a drain','R19, R04'),
+('Two crew touch before both have drained','Procedure: one at a time, no touching','NO BACKUP. The drained suit goes back to its cup and drains again','Both crew','R22'),
 ]
 assert {x for m in M for x in m[4].split(', ')}=={r[0] for r in R}
 sheet(wb.create_sheet(),'Failure to backup','Each failure mode, what it defeats, what takes over, and what the two share. "NO BACKUP" is stated where none exists. The rail is never a backup for a charged suit. No backup has been tested.',
@@ -131,7 +133,7 @@ A,Te,I,D='Analysis','Test','Inspection','Demonstration'
 C='Calculated, not tested'; NS='Not started'
 V=[
 ('V01','Drain to 100 V within 30 s at 110 kV, 200 pF',Te,'100 V or less within 30 s with no plasma, worst lamp and path drift. In plasma above about 30 nA the suit settles above 100 V','Bench (5 kV scaled), then Phase 2',C),
-('V02','Peak current in normal use, first jolt included: 1.0 mA limit, 0.2 mA target',Te,'1 ns average under 1.0 mA; spark rise measured','Phase 2 at 100 kV or more','Not shown. Calculated over the suit: 0.37 to 0.75 mA at a 0.3 ns spark, 0.8 to 2.1 mA at 0.17 ns, more for faster or wider sparks. Into the palm: 0.9 to 1.5 mA at 0.3 ns. With a published spark law: at most 0.27 mA over the suit, 0.46 mA into the palm'),
+('V02','Peak current in normal use, first jolt included: 1.0 mA limit, 0.2 mA target',Te,'1 ns average under 1.0 mA; spark rise measured','Phase 2 at 100 kV or more','Not met with our assumed spark. Calculated into the palm: 0.9 to 1.5 mA at a 0.3 ns spark. Over the suit: 0.37 to 0.84 mA at 0.3 ns, 0.8 to 2.1 mA at 0.17 ns, more for faster or wider sparks. With a published spark law: at most 0.46 mA into the palm, 0.27 mA over the suit'),
 ('V03','No single shorted or open part raises steady current above 0.1 mA; a cracked lead or an arc at the mouth stays at 0.18 mA or less',Te,'Each section bridged in turn, under 0.1 mA scaled to 110 kV; clip sleeve alone 0.18 mA or less','Bench',C),
 ('V04','Suit voltage when green comes on (we propose 500 V, 25 microjoules)',Te,'500 V or less at the green light with no part failed and the path at 2.4 gigaohm; 1,000 V or less with one part failed','Bench',C),
 ('V05','An arc never contacts suit or astronaut',Te,'High-speed or camera record of every shot; all sparks inside the cup','Phase 2','Not shown'),
@@ -157,6 +159,7 @@ V=[
 ('V25','Contact bounce does not raise current',Te,'Openings of 1 to 300 ms: current not above the peak of an unbroken contact','Bench',C),
 ('V26','Green light comes only on a drained, connected suit',Te,'Green only after path current has stayed under 0.2 microamp for 1 s and the pulse finds the suit; never with the lead open, the sense resistor shorted, the wand out or the suit above 1,100 V (drifted path at 155 nA of plasma; up to 1,500 V if the lamp circuit has failed too)','Phase 2',NS),
 ('V27','Failure table never sends a charged suit up the ladder after one fault','Analysis','Program walks the ConOps table for every single fault and every pair, from 110, 10 and 2 kV. Pass: no single fault ends in a climb above 1,100 V','Software only','Checked in software, not with people. Leaves out an early pull, a light that fails part way and both wands at one cup. 22 single faults: none. 216 pairs from 110 kV: 10 do, most with an open second path after a first try that failed part way, was amber or was in strong plasma. Some drained crews are held: plasma over 200 nA, or no power and a suit under 3.3 kV'),
+('V28','Two crew, one drained and one charged, never touch',D,'Suited trials of a paired return with no contact before both have drained; later, a link between suits with no arc on either','Later',NS),
 ]
 assert {r[-1] for r in R} <= {v[0] for v in V}
 sheet(wb.create_sheet(),'Verification','How each requirement will be checked. No hardware has passed anything: status is calculated (on paper or in a model), checked in software, not shown or not started.',
@@ -164,25 +167,25 @@ sheet(wb.create_sheet(),'Verification','How each requirement will be checked. No
 wb.save(E+'/risk-matrix.xlsx')
 
 S={i:byid[i][5]*byid[i][6] for i in byid}
-top=[('R05','Bare lander metal touched first','Start 0.3 m back, free hand down, rail covers.','No backup.'),
+top=[('R01','First jolt over 1.0 mA in normal use','Foam, hollow tip. Next: a longer tip.','1.5 mA into the palm. No backup.'),
+('R05','Bare lander metal touched first','Start 0.3 m back, free hand down, rail covers.','No backup.'),
 ('R18','Charged fabric or item enters oxygen-rich cabin','Cups 2 m or more from a closed hatch. Charge stays.','Open: no fabric data.'),
-('R01','Very fast spark: first jolt over 1.0 mA','Foam, hollow tip. 1 ns average: to 0.75 mA over the suit, 1.5 into the palm; faster sparks 2.1 or more.','No backup.'),
 ('R03','Dusty cup mouth flashes over','147 mm surface, petals, down-tilt. Second cup.','Margin 1.3 to 0.3 (assumed dust).'),
 ('R11','Cold lead will not bend or cracks','0.6 gigaohm at the suit end. Cold bend test.','No lead selected yet.'),
 ('R09','Foam sheds or outgasses in vacuum','Behind the guide; outgassing test; other foam, not chosen.','No vacuum data.'),
 ('R14','Insulating glove: recharge on the climb','Glove resistance is a suit requirement.','No backup.'),
 ('R02','Whole-wand flashover (worst fault)','Long resistor string; inspection.','1.4 to 3.5 A, 1 ns.')]
-assert [S[t[0]] for t in top]==[15,15,12,12,12,12,12,10]
+assert [S[t[0]] for t in top]==[16,15,15,12,12,12,12,10]
 tr=''.join(f'<tr><th scope="row">{i} {n}</th><td class="n">{S[i]}</td><td>{a}</td><td>{b}</td></tr>' for i,n,a,b in top)
 html=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Risk Assessment Overview</title><link rel="stylesheet" href="style.css">
 <style>h2{{margin-top:4pt}}p{{margin-bottom:3pt}}li{{margin-bottom:1pt}}td,th{{padding-top:1pt;padding-bottom:1pt}}</style></head><body>
 <h1>Risk Assessment Overview</h1>
 <p class="sub">Resistive Wand and Shielded Cup: Draining a Charged Spacesuit Before the Ladder</p>
-<p><strong>The two highest risks have no backup: touching bare lander metal before using the cup, and charge left on suit fabric or carried items going into the cabin.</strong> Nothing has been built or tested; all figures are calculated, assumed or published. Scores are likelihood times consequence (1 to 5 each), our own judgement.</p>
+<p><strong>The highest risk is the first pulse: with our assumed 0.3 ns spark it puts 1.5 mA into the palm, over the 1.0 mA limit.</strong> Like the next two, it has no backup. Nothing has been built or tested; all figures are calculated, assumed or published. Scores are likelihood times consequence (1 to 5 each), our own judgement.</p>
 <table><thead><tr><th scope="col" style="width:34%">Top risks, in order</th><th scope="col" class="n" style="width:8%">Score</th><th scope="col" style="width:38%">What we do</th><th scope="col" style="width:20%">What is left</th></tr></thead><tbody>{tr}</tbody></table>
 <h2>Backups, and where there are none</h2>
-<p>A second cup or push repeats the 4 s drain. A second wand drains about 18 s after it is drawn, but over 45 s from the start of a failed first try, which misses 30 s. No backup is shown to keep arcs off the suit or stay under 1.0 mA. Nothing backs up an open suit eyelet (shared by every wand), a cold-cracked lead, foam loss, a fast spark, a spark to the side of the cup (1.2 to 6.0 mA in a stand-in model), a whole-wand flashover, bare metal touched first, or charge on fabric.</p>
+<p>A second cup or push repeats the 4 s drain. A second wand drains about 18 s after it is drawn, but over 45 s from the start of a failed first try, which misses 30 s. No backup is shown to keep arcs off the suit or stay under 1.0 mA. Nothing backs up an open suit eyelet (shared by every wand), a cold-cracked lead, foam loss, a fast spark, a spark to the side of the cup, a whole-wand flashover, bare metal touched first, two crew touching before both drain, or charge on fabric.</p>
 <p>One bridged resistor section keeps the steady current under 0.1 mA at 110 kV. A cracked lead, a mouth arc, or two bridged sections can reach 0.18 mA steady. At contact, resistors see 2 to 3 times their rating. The workbook maps every listed risk to its backup.</p>
 <h2>Proposed plan from readiness level 2 (nothing ordered, no lab arranged)</h2>
 <table><thead><tr><th scope="col" style="width:31%">When</th><th scope="col" style="width:61%">Work</th><th scope="col">Level</th></tr></thead><tbody>
@@ -192,7 +195,7 @@ html=f'''<!DOCTYPE html>
 </tbody></table>
 <h2>Three tests that would change our minds</h2>
 <ol>
-<li><strong>Spark speed and width in vacuum at 100 kV or more.</strong> Pass: under 1.0 mA over the suit and into the palm, 1 ns average. A published 81 kV surface spark formed its channel within 0.2 ns [1]; our model reads 0.8 to 2.1 mA at 0.17 ns. Fail: try a longer hollow tip.</li>
+<li><strong>Spark speed and width in vacuum at 100 kV or more.</strong> Pass: under 1.0 mA over the suit and into the palm, 1 ns average. Published: an 81 kV surface spark formed within 0.2 ns [1]. Fail: a tip twice as long (0.66 to 1.03 mA into the palm in our models).</li>
 <li><strong>Dusty mouth at 110 kV in vacuum.</strong> Pass: no flashover with lunar dust simulant. Fail: a longer or better protected surface.</li>
 <li><strong>Cold lead.</strong> Pass: 32 bends at 77 K, then holds 110 kV. Fail: a different lead.</li>
 </ol>

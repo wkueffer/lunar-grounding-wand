@@ -20,4 +20,6 @@ b 0.35 .1 h350_s3 $H; b 0.5 .1 h500_s3 $H; a .35 .1 h350_s3 $H; a .5 .1 h500_s3 
 b 0.125 $P1 h125g_P1 "$H GAP=1"; a .125 $P1 h125g_P1 "$H GAP=1" .04 2; b 0.125 .1 h125_s3 $H; a .125 .1 h125_s3 $H .04 2
 b 0.18 $P1 h180g_P1 "$H GAP=1"; a .18 $P1 h180g_P1 "$H GAP=1"; b 0.18 $P2 h180g_P2 "$H GAP=2"; a .18 $P2 h180g_P2 "$H GAP=2"
 b 0.18 $P3 h180g_P3 "$H GAP=3"; a .18 $P3 h180g_P3 "$H GAP=3"; b 0.25 $P3 h250g_P3 "$H GAP=3"; a .25 $P3 h250g_P3 "$H GAP=3"
+# the 80 mm tip with a hand and the assumed 0.3 ns spark
+b 0.18 .1 h180t80_s3 $H 80; b 0.25 .1 h250t80_s3 $H 80; b 0.35 .1 h350t80_s3 $H 80; b 0.5 .1 h500t80_s3 $H 80; a .18 .1 h180t80_s3 $H .08; a .25 .1 h250t80_s3 $H .08
 grep -E "${ONLY:-.}" $J > $J.run; seq $(wc -l < $J.run) | xargs -P ${JOBS:-3} -I{} sh -c "sed -n {}p $J.run | sh"   # one line per job; xargs on a Mac cannot pass lines this long

@@ -583,5 +583,32 @@
   "reference": "R31",
   "status": "supported with a caveat",
   "attack": "One run in each program. The palm current fell 47 percent in one and 4 percent in the other."
+ },
+ {
+  "where": "10 intro and top table; 11 R01",
+  "claim": "The first pulse is the top risk (4 x 4 = 16), because it goes over the limit in normal use with our assumed spark",
+  "basis": "estimate",
+  "evidence": "11 sheet Risk matrix R01",
+  "reference": "",
+  "status": "assumption stated as such",
+  "attack": "Likelihood is our judgement. The published spark law would put it lower, a faster spark higher."
+ },
+ {
+  "where": "11 R22, V28; 10 backups text",
+  "claim": "Two crew touching at 110 kV with one suit drained release about 0.6 J, or 1.2 J if one is still joined to the lander",
+  "basis": "calculated",
+  "evidence": "0.25 x 200 pF x (110 kV)^2 = 0.605 J; 0.5 x 200 pF x (110 kV)^2 = 1.21 J",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Two equal 200 pF suits. No source for the voltage between two suits was found, and only procedure prevents the touch."
+ },
+ {
+  "where": "08 s9; 01 result; 10 tests; 11 R01",
+  "claim": "With a tip twice as long and our assumed 0.3 ns spark, six runs give 0.66 to 1.03 mA into the palm and 0.20 to 0.42 mA over the suit",
+  "basis": "simulated",
+  "evidence": "09 sheet hand and spark law; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "Not the present design. One run in program A is still over the limit, and program A shows a cut of only 10 to 14 percent at the palm against 41 to 51 in program B."
  }
 ]

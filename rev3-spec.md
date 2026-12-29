@@ -4,7 +4,7 @@
 >
 > | | Below | Now |
 > |---|---|---|
-> | Declared first pulse | 0.43 mA | 0.75 mA, the highest of 10 runs, followed for 70 ns |
+> | Declared first pulse | 0.43 mA over the suit | 1.5 mA into the palm of the glove, over the 1.0 mA limit: the highest of 8 runs with a hand on the grip. Over the suit, at most 0.84 mA |
 > | Same, 0.17 ns spark | 1.1 mA | 0.8 to 2.1 mA |
 > | Same, 0.3 ns, hand on the grip | not computed | 0.50 to 0.84 mA over the suit, 0.86 to 1.5 mA into the palm |
 > | Published spark law, 1 mm gap | not run | at most 0.27 mA over the suit, 0.46 mA into the palm |

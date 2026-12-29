@@ -2,6 +2,15 @@
 
 The newest version is what `submission/` holds and what [centradiant.space/lunar/grounding](https://centradiant.space/lunar/grounding) shows. The entry closes January 15, 2027, and may change until then.
 
+## 2026-12-28, third version
+
+The declared peak goes up, because the organizers count current through the glove.
+
+- **Declared peak: 1.5 mA into the palm of the glove, over the 1.0 mA limit.** It was 0.75 mA over the suit, without a hand on the grip. The case is the same: our assumed 0.3 ns spark, averaged over 1 ns, the highest of 8 runs (0.86 to 1.53). A published spark law for bare metal still gives at most 0.46 mA there. Only a spark measured in vacuum can show which is right.
+- **A tip twice as long would help.** Six new runs with our assumed spark give 0.66 to 1.03 mA into the palm and 0.20 to 0.42 mA over the suit. The design has not changed yet.
+- The first pulse is now the top risk (score 16). A new risk covers two crew who touch before both have drained: about 0.6 J at 110,000 volts, and only procedure prevents it.
+- Documents 01, 08, 09, 10 and 11 and the form text say all this. 351 claims, 34 sources, 75 saved runs with the hand or the spark law.
+
 ## 2026-12-28, second version
 
 The first pulse with a gloved hand on the grip, and with a published spark law in place of our assumed spark. Both field programs, 69 runs, all figures averaged over 1 ns.

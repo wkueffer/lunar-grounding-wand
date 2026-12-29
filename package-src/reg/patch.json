@@ -1,6 +1,6 @@
 {
  "concept:4": {
-  "attack": "Over 0.3 ns the declared case reads 1.8 to 3.0 mA, over the limit. A reader may not accept 1 ns."
+  "attack": "Over 0.3 ns the declared peak reads 3.9 to 7.9 mA. A reader may not accept 1 ns."
  },
  "concept:13": {
   "attack": "Over the suit only. Lead current differs 6 to 9 times between programs when the arm is left out.",
@@ -46,12 +46,12 @@
   "attack": "Clips not designed. Draw and stow untried."
  },
  "risk:0": {
-  "attack": "Neither model settles and nothing was measured. Over 0.3 ns the same case reads 1.8 to 3.0 mA.",
-  "claim": "Declared first jolt is 0.75 mA at a 0.3 ns spark, highest of 10 runs (0.37 to 0.75), 1 ns average",
-  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75"
+  "attack": "Neither model settles and nothing was measured. Over 0.3 ns it reads 3.9 to 7.9 mA.",
+  "claim": "Declared first jolt is 1.5 mA into the palm at a 0.3 ns spark, over the limit, the highest of 8 runs (0.86 to 1.53), 1 ns average",
+  "evidence": "09 sheet hand and spark law, the assumed 0.3 ns rows; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py"
  },
  "risk:26": {
-  "attack": "The map is our own list. A failure we did not think of has no row."
+  "attack": "All R01 to R22 appear. Some 09 faults (bridged sections) have no row."
  },
  "risk:50": {
   "attack": "Up to three times the 500 V healthy limit. V26 allows it only with two faults."
@@ -115,12 +115,14 @@
   "attack": "Calculated only; no tube has been tested."
  },
  "concept:0": {
-  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75; supplement/code/results/first-jolt-B/er20wall_.1.txt"
+  "evidence": "09 sheet hand and spark law, the assumed 0.3 ns rows; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
+  "claim": "Declared first-pulse peak 1.5 mA into the palm of the glove, over the 1.0 mA limit, for a 0.3 ns spark",
+  "attack": "Over the limit. The hand is a metal ring in the model, not a real glove. Two coarser runs of program A, which model a wider spark, read 1.9 and 2.1. Never measured."
  },
  "concept:1": {
-  "claim": "0.75 mA is the highest of 10 model runs of one case, which read 0.37 to 0.75",
-  "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75",
-  "attack": "Ten related runs of two programs sharing one geometry are not ten independent checks."
+  "claim": "1.5 mA is the highest of 8 model runs with a gloved hand on the grip, which read 0.86 to 1.53",
+  "evidence": "09 sheet hand and spark law, the assumed 0.3 ns rows; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
+  "attack": "Eight related runs of two programs sharing one geometry are not eight independent checks."
  },
  "concept:2": {
   "claim": "A 0.17 ns spark gives 0.8 to 2.1 mA, so the limit is not shown to hold",
@@ -135,7 +137,8 @@
  "concept:6": {
   "claim": "A 0.085 ns spark gives 3.4 and 4.1 mA; an instant one 9 to 10 mA",
   "evidence": "supplement/code/results/first-jolt-B/base_.03.txt; supplement/code/results/first-jolt-B/er20_.03.txt; supplement/code/results/first-jolt-B/base_step.txt; supplement/code/results/first-jolt-B/er20_step.txt",
-  "attack": "One program and one grid only."
+  "attack": "One program and one grid only.",
+  "where": "11 R01; 09 sheet first jolt"
  },
  "concept:7": {
   "claim": "Early spark to bare metal gives 1.2 to 1.9 mA even at 0.3 ns, over the limit"
@@ -163,14 +166,14 @@
   "attack": "Program B falls steadily as its grid gets finer, program A does not. A moved outer wall is mixed in."
  },
  "electrical:18": {
-  "claim": "First jolt at 100 and 150 kV: 0.69 and 1.03 mA at 0.3 ns, 1.9 and 2.9 at 0.17 ns",
-  "evidence": "0.754 x 100/110 = 0.69; 0.754 x 150/110 = 1.03; 2.10 x 150/110 = 2.87"
+  "claim": "First jolt at 100 and 150 kV with a 0.3 ns spark: 1.4 and 2.1 mA into the palm, 0.69 and 1.03 over the suit without a hand",
+  "evidence": "1.53 x 100/110 = 1.39; 1.53 x 150/110 = 2.09; 0.754 x 100/110 = 0.69; 0.754 x 150/110 = 1.03"
  },
  "electrical:19": {
-  "claim": "If over 1.0 mA, try a longer tip: twice the length took 1.3 to 0.85 mA. Foam 60 mm nearer the rim gave 1.2 mA, not enough",
+  "claim": "If over 1.0 mA, try a longer tip: twice the length took the current over the suit from 1.3 to 0.85 mA at 0.17 ns. Foam 60 mm nearer the rim gave 1.2 mA, not enough",
   "evidence": "09 sheet first jolt rows 38, 77, 78, 86, 87; supplement/code/results/first-jolt-B/tip80_.06.txt",
   "attack": "One program, one grid. The same cut from the highest run, 2.1 mA, would still be over 1.0.",
-  "where": "08 s4 table, s9; 10"
+  "where": "08 s4 table, s9; 09 sheet first jolt; 10"
  },
  "electrical:21": {
   "claim": "Spark to the cup side: 0.061 mA steady, 1.2 to 6.0 mA first jolt"
@@ -192,13 +195,15 @@
   "evidence": "09 sheet first jolt rows 5, 7, 13 to 22 (program B); 37, 39, 65, 68, 80, 81 (program A)"
  },
  "jolt:0": {
-  "claim": "Declared peak over the suit is 0.75 mA for a 0.3 ns spark, 1 ns average, at 110 kV.",
-  "attack": "Coarsest grid, with the outer wall moved 1.5 m. Highest of a scatter that has not converged, not a bound. This run stops at 70 ns and was not repeated to 150."
+  "claim": "Declared peak is 1.5 mA into the palm for a 0.3 ns spark, 1 ns average, at 110 kV, over the 1.0 mA limit.",
+  "attack": "Over the limit. The hand is a metal ring in the model, not a real glove. Two coarser runs of program A, which model a wider spark, read 1.9 and 2.1. Never measured. The highest run is on the coarsest grid.",
+  "evidence": "09 sheet hand and spark law, the assumed 0.3 ns rows; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py"
  },
  "jolt:1": {
-  "claim": "The 10 runs of the declared case read 0.37 to 0.75 mA.",
+  "claim": "Without a hand on the grip, 10 runs of the same case read 0.37 to 0.75 mA over the suit.",
   "evidence": "09 sheet first jolt rows 39, 40, 62, 64, 65, 67, 68, 69, 74, 75",
-  "attack": "A 2 times spread for one case. Two of them repeated to 150 ns gave the same peaks, rows 72 and 73."
+  "attack": "A 2 times spread for one case. Two of them repeated to 150 ns gave the same peaks, rows 72 and 73.",
+  "where": "08 s4 table; 09 read me"
  },
  "jolt:3": {
   "claim": "If the spark builds in 0.17 ns the same case reads 0.8 to 2.1 mA.",
@@ -213,11 +218,13 @@
  "jolt:8": {
   "claim": "A 0.085 ns spark gives 3.4 to 4.1 mA over the suit.",
   "evidence": "supplement/code/results/first-jolt-B/base_.03.txt; supplement/code/results/first-jolt-B/er20_.03.txt",
-  "attack": "Middle and catalog capacitance, one grid each."
+  "attack": "Middle and catalog capacitance, one grid each.",
+  "where": "11 R01; 09 sheet first jolt"
  },
  "jolt:9": {
   "claim": "An instant spark gives 9 to 10 mA over the suit.",
-  "attack": "Energy balance is off 3.9 percent in these two runs. One program only."
+  "attack": "Energy balance is off 3.9 percent in these two runs. One program only.",
+  "where": "11 R01; 09 rows 12, 42"
  },
  "jolt:35": {
   "attack": "Largest is 0.27 percent outside the two instant step runs, which are off 3.9 percent."
@@ -230,8 +237,8 @@
   "attack": "The 3 ns peak falls at another time than the 1 ns peak."
  },
  "jolt:23": {
-  "claim": "First jolt at 100, 110, 150 kV: 0.69, 0.75, 1.03 mA (0.3 ns); 1.9, 2.1, 2.9 (0.17 ns)",
-  "evidence": "linear scaling of 0.754 and 2.10 by voltage"
+  "claim": "First jolt at 100, 110, 150 kV with a 0.3 ns spark: 1.4, 1.5, 2.1 mA into the palm; over the suit without a hand 0.69, 0.75, 1.03",
+  "evidence": "linear scaling of 1.53 and 0.754 by voltage"
  },
  "jolt:24": {
   "claim": "The foam lining cuts the current over the suit 11 to 18 times"
@@ -246,7 +253,7 @@
   "claim": "If over 1.0 mA, a tip twice as long helps (1.3 to 0.85 mA); foam nearer the rim is not enough (1.2 mA).",
   "evidence": "supplement/code/results/first-jolt-B/tip80_.06.txt; supplement/code/results/first-jolt-B/foam30_.06.txt; supplement/code/results/first-jolt-B/er20_.06.txt",
   "attack": "Single runs on one grid. A longer tip is not designed.",
-  "where": "08 s4 table, s9; 10 test 1"
+  "where": "08 s4 table, s9; 09 sheet first jolt; 10 test 1"
  },
  "jolt:42": {
   "claim": "The model reads 0.8 to 2.1 mA at a 0.17 ns spark",
@@ -276,7 +283,8 @@
   "evidence": "09 sheet first jolt rows 29 to 32, 76, 85"
  },
  "risk:22": {
-  "claim": "A spark to the side of the cup gives 1.2 to 6.0 mA, no backup"
+  "claim": "A spark to the side of the cup gives 1.2 to 6.0 mA, no backup",
+  "where": "10 backups text; 11 R16; 09 faults row 18; 08 s4"
  },
  "risk:33": {
   "claim": "Pass: under 1.0 mA over the suit, 1 ns average; fail: try a longer hollow tip",
@@ -371,5 +379,16 @@
  },
  "jolt:6": {
   "where": "08 s1; 10 first test"
+ },
+ "electrical:0": {
+  "claim": "Declared peak 1.5 mA into the palm for a 0.3 ns spark, 1 ns average, over the 1.0 mA limit",
+  "evidence": "09 sheet hand and spark law, the assumed 0.3 ns rows; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
+  "attack": "Over the limit. The hand is a metal ring in the model, not a real glove. Two coarser runs of program A, which model a wider spark, read 1.9 and 2.1. Never measured."
+ },
+ "risk:5": {
+  "claim": "Touching bare lander metal first scores 3 x 5 = 15, just under the first pulse, and has no backup"
+ },
+ "risk:28": {
+  "evidence": "submission/11-risk-matrix.xlsx scores: R01 16; R05, R18 15; R03, R09, R11, R14 12; R02 10. R22 also scores 10 and is named in the text"
  }
 }

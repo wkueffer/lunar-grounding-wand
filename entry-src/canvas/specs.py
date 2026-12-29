@@ -5,7 +5,7 @@ MASS=[float(re.search(p+r'\s+([0-9.]+)',m).group(1)) for p in ('subtotal','with 
 W,H=1800,1260
 ROWS=[
 ('Drain the suit','110 kV across a 200 pF suit, 1.21 J, to an about +100 V lander','2.4 gigaohms from hip clip to cup: 0.6 clip sleeve, 1.2 rod, 0.6 post. Time constant 0.48 s. Down to 100 V in about 4.0 s.','Circuit model'),
-('Peak current, first jolt','1.0 mA at most, 0.2 mA target','Declared peak 0.75 mA over the suit, the highest of 10 runs for an assumed 0.3 ns spark. A 0.17 ns spark gives up to 2.1 mA, over the limit, and 5.4 mA if it is also wide.','Two field models, 1 ns average. Spark speed must be measured'),
+('Peak current, first jolt','1.0 mA at most, 0.2 mA target','Declared peak 1.5 mA into the palm of the glove, over the limit: the highest of 8 runs for an assumed 0.3 ns spark. Over the suit, up to 0.84 mA, or 2.1 mA for a 0.17 ns spark.','Two field models, 1 ns average. Spark speed must be measured'),
 ('Steady current','Same limits','0.046 mA at 110 kV, 0.063 mA at 150 kV. One shorted or open part: under 0.1 mA. Cracked lead, mouth arc, or rod and post both bridged: 0.18 mA.','Calculated'),
 ('Arc','Never on the suit or astronaut','The spark is meant to happen at the pad, 42 cm deep in a lined cup, 0.8 m from the glove.','Design. Must be tested'),
 ('Time','30 s','Drain 4.0 s. If the path drifts to 5.5 gigaohms: 8.8 s. Drift, a dead lamp and one bleed open together: 18.6 s. Plasma current left out. Whole crew sequence: 27 s likely, 15 low, 75 high.','Drain: circuit model. Crew: estimate'),
