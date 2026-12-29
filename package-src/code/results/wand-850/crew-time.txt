@@ -1,9 +1,9 @@
 average s (nine in ten under), share within 30 s | same with the Moon factor
-now: grip to stowed                                                          8 steps | 33 to 39 (38 to 46), 3 to 25%                | 48 to 57 (57 to 68), 0 to 0%
-now, if the clock stops when the wand is out of the cup                      7 steps | 27 to 30 (30 to 35), 48 to 87%               | 38 to 43 (44 to 51), 0 to 3%
-1. green, hand on the rail, then let the hip clip go; wand stays in the cup  7 steps | 27 to 31 (31 to 35), 40 to 82%               | 38 to 44 (44 to 51), 0 to 2%
-2. as 1, and the flap becomes a slit the wand pulls through                  6 steps | 24 to 28 (28 to 32), 76 to 98%               | 34 to 39 (39 to 45), 4 to 20%
-3. as 2, clock started with the wand in the hand at the mark                 5 steps | 20 to 22 (23 to 26), 100 to 100%             | 26 to 30 (31 to 36), 51 to 85%
-4. as 2, with half the resistance (0.09 mA)                                  6 steps | 23 to 26 (26 to 30), 87 to 99%               | 32 to 37 (38 to 44), 7 to 30%
-2, first try gives no green: the second try alone                            9 steps | 38 to 44 (44 to 51), 0 to 1%                 | 55 to 64 (64 to 76), 0 to 0%
-2, first try gives no green: both tries, from the first grip                 13 steps | 60 to 69 (66 to 77), 0 to 0%                 | 84 to 96 (94 to 110), 0 to 0%
+today: grip to stowed                                                        8 steps | 33 to 39 (38 to 46), 3 to 25%                | 48 to 57 (57 to 68), 0 to 0%
+with the count of six                                                        8 steps | 35 to 40 (40 to 47), 1 to 12%                | 50 to 58 (58 to 70), 0 to 0%
+A. and the flap becomes a slit the wand pulls through                        7 steps | 31 to 37 (37 to 44), 8 to 38%                | 45 to 53 (53 to 64), 0 to 0%
+B. A, clock started with the wand in the hand at the mark                    6 steps | 27 to 32 (32 to 38), 40 to 81%               | 37 to 45 (45 to 55), 1 to 9%
+C. A, clock stopped when the wand is out of the cup (stowed after)           6 steps | 25 to 28 (29 to 33), 70 to 96%               | 35 to 40 (41 to 46), 2 to 12%
+D. B and C together                                                          5 steps | 20 to 23 (23 to 27), 99 to 100%              | 28 to 31 (32 to 37), 42 to 76%
+A, first try gives no green: the second try alone                            10 steps | 45 to 54 (54 to 66), 0 to 0%                 | 66 to 79 (81 to 99), 0 to 0%
+A, first try gives no green: both tries, from the first grip                 14 steps | 67 to 78 (77 to 91), 0 to 0%                 | 95 to 111 (110 to 132), 0 to 0%

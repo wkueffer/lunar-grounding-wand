@@ -1,0 +1,61 @@
+check against crew_rule.py, 1 faults: (24, 0, 3) and (24, 0, 3)
+check against crew_rule.py, 2 faults: (255, 6, 101) and (255, 6, 101)
+check against crew_rule.py, 3 faults: (1582, 123, 982) and (1582, 123, 982)
+
+Suit comes back at 110 kV. Cases that climb over 1.1 kV / told to stay, for 1, 2, 3 faults | per million walks, middle draw (8 in 10 draws)
+  none                   no battery climb 0/24 6/255 123/1582  stay 3 101 982  | climb charged    2.0 (0.3 to 11.2)   held   4553 (1230 to 10727)
+      one fault that still holds a person outside: eyelet open; power out; plasma 320
+  none                   battery    climb 0/26 6/304 141/2116  stay 2 84 1003  | climb charged    2.0 (0.3 to 11.2)   held   2343 (487 to 7616)
+      one fault that still holds a person outside: eyelet open; plasma 320
+  cup current            no battery climb 2/32 59/461 771/3958  stay 2 67 1018  | climb charged   1317 (264 to 3987)   held   3312 (650 to 9497)
+      ONE fault climbs charged: [{'wand1': 'opens at 1 s'}, {'cup1': 'opens at 1 s'}]
+      one fault that still holds a person outside: eyelet open; power out
+  cup current            battery    climb 2/34 65/526 954/4912  stay 1 39 706  | climb charged   1320 (265 to 3993)   held   1013 (165 to 6409)
+      ONE fault climbs charged: [{'wand1': 'opens at 1 s'}, {'cup1': 'opens at 1 s'}]
+      one fault that still holds a person outside: eyelet open
+  cup current + check    no battery climb 0/32 6/461 173/3958  stay 2 79 1279  | climb charged    0.2 (0.0 to 1.1)   held   3319 (657 to 9508)
+      one fault that still holds a person outside: eyelet open; power out
+  cup current + check    battery    climb 0/34 6/526 191/4912  stay 1 51 1005  | climb charged    0.2 (0.0 to 1.1)   held   1021 (172 to 6423)
+      one fault that still holds a person outside: eyelet open
+  wand current + check   no battery climb 0/30 0/408 16/3328  stay 1 47 817  | climb charged    0.0 (0.0 to 0.0)   held   1020 (172 to 6423)
+      one fault that still holds a person outside: eyelet open
+  wand current + check   battery    climb 0/32 0/469 16/4174  stay 1 49 896  | climb charged    0.0 (0.0 to 0.0)   held   1020 (172 to 6423)
+      one fault that still holds a person outside: eyelet open
+  cup field              no battery climb 0/34 10/525 270/4880  stay 4 134 1956  | climb charged    1.9 (0.3 to 9.0)   held   5654 (1510 to 12338)
+      one fault that still holds a person outside: eyelet open; power out; cloth charged; cloth charged the other way
+  cup field              battery    climb 0/36 10/594 300/5964  stay 3 110 1787  | climb charged    1.9 (0.3 to 9.0)   held   3294 (653 to 9401)
+      one fault that still holds a person outside: eyelet open; cloth charged; cloth charged the other way
+
+Suit comes back at 10 kV. Cases that climb over 1.1 kV / told to stay, for 1, 2, 3 faults | per million walks, middle draw (8 in 10 draws)
+  none                   no battery climb 0/24 6/255 119/1582  stay 3 101 982  | climb charged    2.0 (0.3 to 11.2)   held   4553 (1230 to 10727)
+  none                   battery    climb 0/26 6/304 137/2116  stay 2 84 1003  | climb charged    2.0 (0.3 to 11.2)   held   2343 (487 to 7616)
+  cup current            no battery climb 2/32 59/461 759/3958  stay 2 67 1018  | climb charged   1317 (264 to 3987)   held   3312 (650 to 9497)
+  cup current            battery    climb 2/34 65/526 942/4912  stay 1 39 706  | climb charged   1320 (265 to 3993)   held   1013 (165 to 6409)
+  cup current + check    no battery climb 0/32 6/461 169/3958  stay 2 79 1279  | climb charged    0.2 (0.0 to 1.1)   held   3319 (657 to 9508)
+  cup current + check    battery    climb 0/34 6/526 187/4912  stay 1 51 1005  | climb charged    0.2 (0.0 to 1.1)   held   1021 (172 to 6423)
+  wand current + check   no battery climb 0/30 0/408 16/3328  stay 1 47 817  | climb charged    0.0 (0.0 to 0.0)   held   1020 (172 to 6423)
+  wand current + check   battery    climb 0/32 0/469 16/4174  stay 1 49 896  | climb charged    0.0 (0.0 to 0.0)   held   1020 (172 to 6423)
+  cup field              no battery climb 2/34 55/525 689/4880  stay 4 127 1809  | climb charged   1312 (261 to 3975)   held   5651 (1504 to 12331)
+  cup field              battery    climb 2/36 61/594 860/5964  stay 3 103 1617  | climb charged   1316 (262 to 3984)   held   3290 (647 to 9397)
+
+Suit comes back at 2 kV. Cases that climb over 1.1 kV / told to stay, for 1, 2, 3 faults | per million walks, middle draw (8 in 10 draws)
+  none                   no battery climb 0/24 4/255 82/1582  stay 3 101 982  | climb charged    1.4 (0.2 to 8.6)   held   4553 (1230 to 10727)
+  none                   battery    climb 0/26 4/304 94/2116  stay 2 84 1003  | climb charged    1.5 (0.2 to 8.6)   held   2343 (487 to 7616)
+  cup current            no battery climb 0/32 8/461 222/3958  stay 2 67 1018  | climb charged    1.5 (0.2 to 8.6)   held   3312 (650 to 9497)
+  cup current            battery    climb 0/34 8/526 246/4912  stay 1 39 706  | climb charged    1.5 (0.2 to 8.6)   held   1013 (165 to 6409)
+  cup current + check    no battery climb 0/32 4/461 114/3958  stay 2 79 1279  | climb charged    0.1 (0.0 to 0.9)   held   3319 (657 to 9508)
+  cup current + check    battery    climb 0/34 4/526 126/4912  stay 1 51 1005  | climb charged    0.1 (0.0 to 0.9)   held   1021 (172 to 6423)
+  wand current + check   no battery climb 0/30 0/408 12/3328  stay 1 47 817  | climb charged    0.0 (0.0 to 0.0)   held   1020 (172 to 6423)
+  wand current + check   battery    climb 0/32 0/469 12/4174  stay 1 49 896  | climb charged    0.0 (0.0 to 0.0)   held   1020 (172 to 6423)
+  cup field              no battery climb 0/34 7/525 237/4880  stay 4 140 1934  | climb charged    0.9 (0.1 to 5.9)   held   5655 (1511 to 12338)
+  cup field              battery    climb 0/36 7/594 258/5964  stay 3 116 1787  | climb charged    0.9 (0.1 to 6.0)   held   3295 (653 to 9400)
+
+Each job by itself, 110 kV, battery in each box: climb charged / told to stay, 1 2 3 faults
+  cup current            veto only      0 12 362 / 2 109 1749
+  cup current            stand in only  2 65 954 / 1 34 594
+  cup current + check    veto only      0 6 197 / 2 111 1834
+  cup current + check    stand in only  0 12 352 / 1 42 796
+  wand current + check   veto only      0 0 16 / 2 103 1716
+  wand current + check   stand in only  0 6 171 / 1 42 721
+  cup field              veto only      0 6 242 / 4 167 2589
+  cup field              stand in only  0 16 444 / 1 44 975

@@ -58,23 +58,23 @@
   ok    clip sleeve: 6 bodies = 316.8 long in 350.0 of space, 3.64 mm radial room
   ok    post tube: 3 bodies = 158.4 long in 161.0 of space, 2.05 mm radial room
 6. Latch: ridge and fingers
-        tip at 370.0 (tip just touches the pad): ridge into fingers 114.097 mm3, gap 0.000 mm
+        tip at 370.0 (tip just touches the pad): ridge into fingers 140.977 mm3, gap 0.000 mm
   ok    fingers still pushed aside
-        tip at 372.5 (0.5 mm short): ridge into fingers 6.350 mm3, gap 0.000 mm
+        tip at 373.5 (0.5 mm short): ridge into fingers 6.350 mm3, gap 0.000 mm
   ok    fingers still pushed aside
-        tip at 373.0 (pressed 3 mm): ridge into fingers 0.000 mm3, gap 0.000 mm
+        tip at 374.0 (pressed 3 mm): ridge into fingers 0.000 mm3, gap 0.000 mm
   ok    fingers have just sprung back behind the ridge and touch it
   ok    off-center wand cannot miss: ridge stands 1.00 past the bumps, the rod can only shift 0.56 inside them, so at least 0.44 still catches on the far side
   ok    seated ridge at z 159.5 to 165.5, between petals and cone; it passes the petals on the way in
-        ridge runs from 213.5 to 207.5 behind the tip face; black band from 426 to 396 behind the tip face
+        ridge runs from 214.5 to 208.5 behind the tip face; black band from 427 to 397 behind the tip face
   ok    black band starts 2.5 mm behind the outside of the petals when seated (hidden) and shows once the wand backs out 2.5 mm or more
         calc, friction 0.2: six fingers open 1.00 mm with 14 N in all; push in 13 N, pull out 26 N
         calc, friction 0.3: six fingers open 1.00 mm with 14 N in all; push in 15 N, pull out 33 N
         calc, friction 0.4: six fingers open 1.00 mm with 14 N in all; push in 18 N, pull out 44 N
         calc: finger 37.5 long, 11.6 wide, 2 thick; stress at the root about 16 MPa (PEEK yields near 90 at room temperature; stiffer when cold, not calculated)
 7. Cold fit at 55 K (6061 shrinks 0.405 percent, PEEK about 1.0, G-10 about 0.25 assumed)
-  ok    wand at 55 K, cup at 55 K too: ridge to tip shrinks 2.0 mm, latch to pad grows 0.5, so a latched wand still presses the pad by 0.4 mm of 3
-  ok    wand at 55 K, cup heated to 233 K: ridge to tip shrinks 2.0 mm, latch to pad grows 0.2, so a latched wand still presses the pad by 0.8 mm of 3
+  ok    wand at 55 K, cup at 55 K too: ridge to tip shrinks 2.0 mm, latch to pad grows 0.5, so a latched wand still presses the pad by 1.4 mm of 4
+  ok    wand at 55 K, cup heated to 233 K: ridge to tip shrinks 2.0 mm, latch to pad grows 0.2, so a latched wand still presses the pad by 1.8 mm of 4
         collar bore on shell with PEEK 1.0 percent: +0.135 mm on diameter (+0.068 radial)
         collar bore on shell with PEEK 1.1 percent: +0.007 mm on diameter (+0.004 radial)
         collar bore on shell with PEEK 1.2 percent: -0.120 mm on diameter (-0.060 radial)

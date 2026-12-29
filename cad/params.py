@@ -5,7 +5,7 @@ import math
 CUP_OD, CUP_ID, CUP_L = 127.0, 120.65, 609.6                 # SPEC, uncut 24 in tube
 DEPTH, POST_L, BOARD_T, BOARD_D = 370.0, 238.0, 1.6, 98.0    # pad face; pad face to base board. The board stays at 608, so the tube, foam and end parts do not change
 PLATE_T = 3.175                                              # SPEC
-PAD_D, PAD_T, PRESS = 16.0, 24.0, 3.0                        # SPEC: hollow cap, no metal; it is its own spring
+PAD_D, PAD_T, PRESS = 16.0, 24.0, 4.0                        # hollow cap, no metal; it is its own spring. Press 4 since 2026-12-29 (3 before): cold shrinkage uses up about 2 and up to 3, see package-src/code/circuit/cold_press.py
 PAD_WALL, PAD_FACE, PAD_WEB = 1.0, 2.0, 1.5                  # cap side wall, face, rear web
 PSL_L, PSL_WALL, PSL_SOCK, PSL_OD = 50.0, 1.0, 20.0, 18.0   # pad sleeve: hollow resistive PEEK between the pad and the post, with a bare socket over the post tube
 POST_OD, POST_ID = 15.875, 12.7

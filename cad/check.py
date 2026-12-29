@@ -59,7 +59,7 @@ say('6. Latch: ridge and fingers')
 gd = cup['centering-guide']; rd = g['ridge'].val()
 at = lambda tz, dx=0: rd.moved(cq.Location(vec(dx, 0, tz)))
 play = (BUMP_ID-W_OD)/2
-for tz, name in ((DEPTH, 'tip just touches the pad'), (TIP_SEAT-.5, '0.5 mm short'), (TIP_SEAT, 'pressed 3 mm')):
+for tz, name in ((DEPTH, 'tip just touches the pad'), (TIP_SEAT-.5, '0.5 mm short'), (TIP_SEAT, f'pressed {PRESS:g} mm')):
     s = at(tz); v = overlap(s, gd); say(f'        tip at {tz:.1f} ({name}): ridge into fingers {v:.3f} mm3, gap {s.distance(gd):.3f} mm')
     test(v > .05 if tz < TIP_SEAT else (v < .01 and s.distance(gd) < .01), 'fingers still pushed aside' if tz < TIP_SEAT else 'fingers have just sprung back behind the ridge and touch it')
 defl = RIDGE_D/2-BUMP_ID/2
