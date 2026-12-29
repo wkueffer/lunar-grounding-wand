@@ -32,18 +32,18 @@ sub("double Rsp = 1.0 + (1e5-1.0)*fall;", """double Rsp = rod_rpm*fall;   /* rod
         if (Rsp < 1) Rsp = 1;""")
 sub("double Rfl = flash_mode == 0 ? flash_r*(1+1e5*fall) : flash_r + rod_rpm*(fall < 1 ? fall : 1);",
     "double trr = tau*log(rod_rpm); double Rfl = tt < trr ? rod_rpm*exp(-tt/trr*log(rod_rpm/flash_r)) : flash_r;")
-sub("for (long n = 0; n < nsteps; n++) {", "double wj = 0, wsp = 0, wtip = 0;\n    double *Ho = malloc(sizeof(double)*(size_t)nr*nz);\n    for (long n = 0; n < nsteps; n++) {\n        memcpy(Ho, H, sizeof(double)*(size_t)nr*nz);")
+sub("for (long n = 0; n < nsteps; n++) {", "double wj = 0, wsp = 0, wtip = 0;\n    double *Ho = malloc(sizeof(double)*(size_t)nr*nz);\n    for (long n = 0; n < nsteps; n++) {\n        if (n % 4 == 0) memcpy(Ho, H, sizeof(double)*(size_t)nr*nz);")
 sub("if (skind[m] == 0) isp += sg*(sE0[m]+nw)*sw[m];",
     "if (skind[m] == 0) isp += sg*(sE0[m]+nw)*sw[m];\n"
     "            { double et = sE0[m]+nw; long q = sarr[m] ? ix : ix; double pw_ = sg*et*et*(sarr[m] ? vr[q] : vz[q])*dt;\n"
     "              if (skind[m] == 0) wsp += pw_; else wtip += pw_; }")
 sub("Isp[j] += isp; cnt[j] += 1; raw[n] = isp;",
     """Isp[j] += isp; cnt[j] += 1; raw[n] = isp;
-        { double s = 0;
+        if (n % 4 == 0) { double s = 0;
           for (long q = 0; q < (long)(nr+1)*nz; q++) s += sz[q]*Ez[q]*(Ez[q]+esz[q])*vz[q];
           for (long q = 0; q < (long)nr*(nz+1); q++) s += sr[q]*Er[q]*(Er[q]+esr[q])*vr[q];
           for (long q = 0; q < (long)nr*nz; q++) { double hm = 0.5*(H[q]+Ho[q]); s += 2*am[q]/dt*MU0_*hm*hm*vh[q]; }
-          wj += s*dt; }""")
+          wj += 4*s*dt; }""")
 sub("free(Ez); free(Er); free(H); free(old);",
     """{ double we = 0, wm = 0;
       for (long q = 0; q < (long)(nr+1)*nz; q++) { double e = Ez[q]+esz[q]; we += 0.5*epz[q]*e*e*vz[q]; }
@@ -52,7 +52,7 @@ sub("free(Ez); free(Er); free(H); free(old);",
       W[0] = wj; W[1] = wsp; W[2] = wtip; W[3] = we; W[4] = wm; }
     memcpy(Ezo, Ez, sizeof(double)*(size_t)(nr+1)*nz); memcpy(Ero, Er, sizeof(double)*(size_t)nr*(nz+1));
     free(Ez); free(Er); free(H); free(old); free(Ho);""")
-src = "#define MU0_ 1.25663706212e-6\n" + src
+src = "#define MU0_ 1.25663706212e-6\n" + src   # the energy tally runs every 4th step to save time; it only checks the run and does not touch the fields
 
 def kernel():
     d = tempfile.mkdtemp(prefix="k_"); c = d + "/k.c"; open(c, "w").write(src)

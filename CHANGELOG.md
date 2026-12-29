@@ -2,6 +2,18 @@
 
 The newest version is what `submission/` holds and what [centradiant.space/lunar/grounding](https://centradiant.space/lunar/grounding) shows. The entry closes January 15, 2027, and may change until then.
 
+## 2026-12-29, revision 4
+
+The first design change since the entry went public: a longer tip on the same 900 mm wand.
+
+- **The hollow resistive tip grows from 40 to 160 mm.** The rod is 120 mm shorter and holds ten resistors, not twelve, with the same total resistance. The cup, the crew steps and the slow drain do not change. [`rev4-spec.md`](rev4-spec.md) lists every size.
+- **Declared peak: 0.29 mA into the palm of the glove, under the 1.0 mA limit.** It was 1.5. The case is the same: our assumed 0.3 ns spark, averaged over 1 ns, the highest of 8 runs (0.15 to 0.29). A 0.17 ns spark gives up to 0.66.
+- **It is still not shown for every spark.** A 0.085 ns spark gives up to 2.9 mA into the palm, and a 0.17 ns spark 2 mm in radius 2.2. The spark is assumed, so only a vacuum test can settle it.
+- **The price is the post.** The charge on the long tip lands on it at contact. One 53 mm resistor there sees 51 to 82 kV, 2.5 to 4 times its rating, for up to about 4 ms (it was 38 to 59 kV), and its surface margin falls from 3.0 to 2.2.
+- The first pulse drops from a risk score of 16 to 12. The overload of the post's resistors rises to 12.
+- Every first-pulse case was run again with the new tip. The field program B now checks its energy balance every fourth step, not every step. That does not touch the currents: test runs gave identical ones.
+- 56 lines of parts, 351 claims, 34 sources, 87 saved runs with the hand or the spark law.
+
 ## 2026-12-28, third version
 
 The declared peak goes up, because the organizers count current through the glove.

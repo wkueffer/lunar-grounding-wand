@@ -18,7 +18,8 @@ The entry was corrected after the freeze and differs from the spec in places. Th
 
 | | Spec | Entry (newer) |
 |---|---|---|
-| Declared first-jolt peak | 0.43 mA, over the suit | 1.5 mA into the palm, over the limit, the highest of 8 runs with a hand |
+| Declared first-jolt peak | 0.43 mA, over the suit | 0.29 mA into the palm, the highest of 8 runs with a hand (revision 4, 160 mm tip). It was 1.5 with the 40 mm tip |
+| Tip and rod | 40 mm tip, 720 mm rod, twelve resistors | 160 mm tip, 600 mm rod, ten resistors: `rev4-spec.md` |
 | Crew count of 15 | from the last blink | from the first blink |
 | Latch, click and release force | about 15 N and 33 N | about 22 N and 26 N |
 | Fault walk (`procedure_check.py`) | 21 single faults, 196 pairs | 22 single faults, 216 pairs |

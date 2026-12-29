@@ -1,4 +1,4 @@
-0.3 ns spark, grid 0.25 mm | 0.3 ns average 2.32 mA at 31 ns | 1 ns average 0.462 mA at 31 ns | 3 ns average 0.246 mA at 30 ns | 10 ns average 0.0593 mA at 27 ns
-0.3 ns spark, grid 0.125 mm | 0.3 ns average 1.98 mA at 14 ns | 1 ns average 0.374 mA at 15 ns | 3 ns average 0.209 mA at 17 ns | 10 ns average 0.0503 mA at 27 ns
-0.3 ns spark, grid 0.5 mm, wider space (the declared run) | 0.3 ns average 2.96 mA at 31 ns | 1 ns average 0.754 mA at 31 ns | 3 ns average 0.237 mA at 17 ns | 10 ns average 0.0682 mA at 28 ns
-0.17 ns spark, grid 0.25 mm | 0.3 ns average 5.84 mA at 30 ns | 1 ns average 1.33 mA at 31 ns | 3 ns average 0.608 mA at 30 ns | 10 ns average 0.131 mA at 32 ns
+0.3 ns spark, grid 0.25 mm | 0.3 ns average 0.567 mA at 28 ns | 1 ns average 0.114 mA at 29 ns | 3 ns average 0.0445 mA at 28 ns | 10 ns average 0.0125 mA at 28 ns
+0.3 ns spark, grid 0.125 mm | 0.3 ns average 0.413 mA at 28 ns | 1 ns average 0.0925 mA at 28 ns | 3 ns average 0.0377 mA at 30 ns | 10 ns average 0.00968 mA at 38 ns
+0.3 ns spark, grid 0.5 mm, wider space (the highest run without a hand) | 0.3 ns average 0.575 mA at 29 ns | 1 ns average 0.161 mA at 30 ns | 3 ns average 0.052 mA at 32 ns | 10 ns average 0.0131 mA at 40 ns
+0.17 ns spark, grid 0.25 mm | 0.3 ns average 1.71 mA at 28 ns | 1 ns average 0.454 mA at 28 ns | 3 ns average 0.13 mA at 28 ns | 10 ns average 0.0336 mA at 38 ns

@@ -4,7 +4,7 @@ Near the Moon's poles a spacesuit may build up a large static charge. This is an
 
 ![The wand and the cup beside a lander ladder](entry-src/entry/fig/hero.png)
 
-**Status: nothing has been built or measured.** Every number is calculated, simulated, assumed or taken from a published source, and the files say which. The biggest open question is the first few billionths of a second of the spark: with the spark we assumed, the current into the palm of the glove goes over the contest's limit.
+**Status: nothing has been built or measured.** Every number is calculated, simulated, assumed or taken from a published source, and the files say which. The biggest open question is the first few billionths of a second of the spark: with the spark we assumed, the current into the palm of the glove stays under the contest's limit, but a faster spark would break it, and nobody has measured this spark.
 
 - Read about it: [centradiant.space/lunar/grounding](https://centradiant.space/lunar/grounding)
 - The current contest entry: [`submission/`](submission) (what changed: [`CHANGELOG.md`](CHANGELOG.md))

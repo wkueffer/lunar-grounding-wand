@@ -18,6 +18,23 @@ The tip is still hollow, with 1 mm walls and no metal, and 0.1 to 10 megohm from
 
 Not changed: overall length, grip, guard, latch ridge, black band, lead, clip sleeve, cup, foam, post, lamp, green light and crew steps. The path is still 2.4 gigaohm, so the slow drain, the lamp and the green light do not move.
 
+## What it buys
+
+1 ns average, 110 kV, mA. Neither field program settles as its grid gets finer, so the highest run counts.
+
+| | Revision 3 | Revision 4 |
+|---|---|---|
+| **Declared peak: into the palm, 0.3 ns spark, highest of 8 runs** | 1.5 (0.86 to 1.5) | **0.29** (0.15 to 0.29) |
+| Over the suit, same spark, all runs | 0.37 to 0.84 | 0.06 to 0.17 |
+| Into the palm, 0.17 ns spark | 2.5 (one run) | 0.41 to 0.66 |
+| Over the suit, 0.17 ns spark | 0.77 to 2.1 | 0.19 to 0.52 |
+| Into the palm, 0.085 ns spark | 5.3 to 10 | 1.7 to 2.9: **over the limit** |
+| Into the palm, spark 2 mm in radius, 0.3 and 0.17 ns | not run | 0.94 and 2.2 |
+| Into the palm, tip and pad of permittivity 3 | not run | 0.65 |
+| Published spark law, 1 mm gap, into the palm | 0.27 to 0.46 | 0.05 to 0.10 |
+
+Never write that the limit is met in all cases. The spark is assumed.
+
 ## What it costs
 
 | | Revision 3 | Revision 4 | Source |
