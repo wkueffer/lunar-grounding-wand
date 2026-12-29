@@ -15,7 +15,7 @@ one = block('One cup assembly (foam and standoffs are listed further down; the l
 box = block('One lamp box', [('lamp-box', 1), ('lamp-hood', 1)], [('board, capacitors, resistors, lamp, light, wires', 90)])
 res = (V['clip-sleeve']['box'][2], 3.14159/4*(CLIP_SID**2-RES_H**2)*CLIP_SL/1000*1.2)
 w = block('One wand set', [('rod-tube', 1), ('resistive-tip', 1), ('latch-ridge', 1), ('guard-disc', 1), ('grip', 1), ('lead', 1), ('clip-sleeve', 1)],
-          [('12 rod + 6 clip resistors (4 g each)', 72), ('epoxy filling the clip sleeve', round(res[1])), ('crimps, end fittings, suit clip', 60), ('carry clips and flap', 100)])
+          [('10 rod + 6 clip resistors (4 g each)', 64), ('epoxy filling the clip sleeve', round(res[1])), ('crimps, end fittings, suit clip', 60), ('carry clips and flap', 100)])
 foam = 2*V['foam-lining']['g']; so = 8*V['mount-standoff']['g']
 rows = [('2 cup assemblies', 2*one), ('2 lamp boxes', 2*box), ('4 wand sets', 4*w), ('electronics (stated allowance)', 1000), ('mounts (stated allowance)', 500), ('rail and rung covers (stated allowance)', 2000),
         (f'blankets, standoffs, heaters (allowance 0.6; CAD standoffs are {so/1000:.3f} of it)', 600),

@@ -51,7 +51,7 @@ say('4. Centering guide, foam and rod')
 q = cup['centering-guide'].distance(cup['foam-lining']); test(q > 2, f'guide clears the foam lining by {q:.2f} mm (closest at the front of the lining, z {FOAM_Z0:g})')
 q = seat['centering-guide'].distance(E['rod-tube']); test(.4 < q < 1 and THROAT_ID > RIDGE_D, f'the finger bumps ({BUMP_ID:g} bore) ring the rod with {q:.2f} mm radial play; the {THROAT_ID:g} throat lets the {RIDGE_D:g} ridge through')
 say('5. Resistor bodies (52.8 long, 8.6 across, modeled as round, the worst case)')
-for n, pref, tubes, count, bore, avail in (('rod', 'rod-resistor', 'rod-tube', N_ROD, W_ID, EXPOSED+IN_GRIP-TIP_L-10), ('clip sleeve', 'clip-resistor', 'clip-sleeve', N_CLIP, CLIP_SID, CLIP_SL), ('post tube', 'post-resistor', 'post-tube', N_POST, POST_ID, DEPTH+POST_L-DEPTH-27)):
+for n, pref, tubes, count, bore, avail in (('rod', 'rod-resistor', 'rod-tube', N_ROD, W_ID, EXPOSED+IN_GRIP-TIP_L-TIP_STEM-2), ('clip sleeve', 'clip-resistor', 'clip-sleeve', N_CLIP, CLIP_SID, CLIP_SL), ('post tube', 'post-resistor', 'post-tube', N_POST, POST_ID, DEPTH+POST_L-DEPTH-27)):
     d = cup if 'post' in n else wand; rs = [s for k, s in d.items() if k.startswith(pref)]
     test(len(rs) == count and all(overlap(s, d[tubes]) < .01 for s in rs) and count*RES_L <= avail and RES_H < bore, f'{n}: {count} bodies = {count*RES_L:.1f} long in {avail:.1f} of space, {(bore-RES_H)/2:.2f} mm radial room')
 say('6. Latch: ridge and fingers')
@@ -75,6 +75,7 @@ for mu in (.2, .3, .4):
     say(f'        calc, friction {mu}: six fingers open {defl:.2f} mm with {Fr:.0f} N in all; push in {ax(RAMP_IN):.0f} N, pull out {ax(RAMP_OUT):.0f} N')
 say(f'        calc: finger {Lf:.1f} long, {2*ha*Rm:.1f} wide, {FINGER_T:g} thick; stress at the root about {Ff*Lf*max(yb, FINGER_T)/If:.0f} MPa (PEEK yields near 90 at room temperature; stiffer when cold, not calculated)')
 say('7. Cold fit at 55 K (6061 shrinks 0.405 percent, PEEK about 1.0, G-10 about 0.25 assumed)')
+short = TIP_L*(.010-.0025); say(f'        the tip shrinks {short:.1f} mm more than the same length of rod, so a latched wand still presses the pad by {TIP_SEAT-DEPTH-short:.1f} mm of {TIP_SEAT-DEPTH:g}')
 for k in (.010, .011, .012):
     c = COLLAR_BORE*(1-k) - CUP_OD*(1-.00405); say(f'        collar bore on shell with PEEK {100*k:.1f} percent: {c:+.3f} mm on diameter ({c/2:+.3f} radial)')
 test(COLLAR_BORE*.99 - CUP_OD*.99595 > 0, f'collar bore {COLLAR_BORE} still clears the shell at 55 K (room temperature {COLLAR_BORE-CUP_OD:.2f} on diameter)')
@@ -97,13 +98,29 @@ say(f'        wand: tip to rear of grip {wb[0].zmax-wb[1].zmin:.1f}; tip to fron
 say('10. Wand strength, rough hand calculation (E 18.6 GPa and 260 MPa assumed for G-10, not from a maker sheet)')
 D, d, E_, S, Lc = W_OD/1000, W_ID/1000, 18.6e9, 260e6, EXPOSED/1000
 I = math.pi/64*(D**4-d**4); A = math.pi/4*(D*D-d*d); wt = A*1850; wr = ROD_MASS_RES/(RES_L/1000); w = wt+wr; mt = .005
-say(f'        I {I*1e12:.0f} mm4; tube {wt*1000:.0f} g/m + resistors {wr*1000:.0f} g/m (4 g each assumed); tip and ridge 5 g at the end')
-for gg, p in ((1.62, 'Moon'), (9.81, 'Earth')): say(f'        own-weight tip sag, {p}: {1000*(w*gg*Lc**4/(8*E_*I) + mt*gg*Lc**3/(3*E_*I)):.2f} mm')
+say(f'        I {I*1e12:.0f} mm4; tube {wt*1000:.0f} g/m + resistors {wr*1000:.0f} g/m (4 g each assumed)')
+# two pieces: G-10 rod, then the thin PEEK tip (E 3.8 GPa, yield near 90 MPa at room temperature). Finite differences along the exposed length
+import numpy as np
+Et, St, Lt = 3.8e9, 90e6, TIP_L/1000; dt_ = (W_OD-2*TIP_WALL)/1000; It = math.pi/64*(D**4-dt_**4); wtip = math.pi/4*(D*D-dt_**2)*1400; mt = .001
+n = 1400; x = np.linspace(0, Lc, n+1); h = Lc/n; on = x > Lc-Lt; EI = np.where(on, Et*It, E_*I); lin = np.where(on, wtip, w)     # x from the front of the grip
+def bend(M): th = np.concatenate([[0], np.cumsum((M/EI)[:-1]+(M/EI)[1:])*h/2]); return np.concatenate([[0], np.cumsum(th[:-1]+th[1:])*h/2])
+say(f'        tip I {It*1e12:.0f} mm4, {1000*wtip:.0f} g/m')
+for gg, p in ((1.62, 'Moon'), (9.81, 'Earth')):
+    M = np.array([np.sum(lin[i:]*(x[i:]-x[i]))*h for i in range(n+1)])*gg + mt*gg*(Lc-x); say(f'        own-weight tip sag, {p}: {1000*bend(M)[-1]:.2f} mm')
 for F in (10,):
-    s = F*Lc*D/2/I; say(f'        {F} N sideways at the tip: bends {1000*F*Lc**3/(3*E_*I):.0f} mm, stress {s/1e6:.0f} MPa, {S/s:.1f} times under the assumed strength')
-    say(f'        force on the grip from that: {F*Lc/.06:.0f} N couple across the 60 mm held inside the grip')
-say(f'        buckling, tip free {math.pi**2*E_*I/(2*Lc)**2:.0f} N; tip held in the guide {math.pi**2*E_*I/(.7*Lc)**2:.0f} N')
-say(f'        first bending frequency, grip held solid: {math.sqrt(3*E_*I/(Lc**3*(mt+.236*w*Lc)))/(2*math.pi):.1f} Hz (a gloved hand will be softer)')
+    s = F*Lc*D/2/I; st = F*Lt*D/2/It; say(f'        {F} N sideways at the tip: bends {1000*bend(F*(Lc-x))[-1]:.0f} mm, stress {s/1e6:.0f} MPa in the rod, {S/s:.1f} times under the assumed strength, and {st/1e6:.0f} MPa in the tip, {St/st:.1f} times under yield')
+    say(f'        force on the grip from that: {F*Lc/.06:.0f} N couple across the 60 mm held inside the grip; {F*Lt/(TIP_STEM/1500):.0f} N couple across the {TIP_STEM:g} mm tip stem')
+def buckle(held):     # EI y'' + P y = R (L-x), clamped at the grip; power iteration on y = double integral of the moment
+    y = 1-np.cos(np.pi*x/(2*Lc)) if not held else np.sin(np.pi*x/Lc)
+    for _ in range(200):
+        if held: a, b = bend(y), bend(Lc-x); m = a-b*a[-1]/b[-1]          # tip pinned: side force cancels the tip movement
+        else: m = bend(y[-1]-y)
+        P = np.max(abs(y))/np.max(abs(m)); y = m/np.max(abs(m))
+    return P
+say(f'        buckling, tip free {buckle(False):.0f} N; tip held in the guide {buckle(True):.0f} N')
+f1 = np.array([bend(np.array([np.sum(lin[i:]*q[i:]*(x[i:]-x[i]))*h for i in range(n+1)]) + mt*q[-1]*(Lc-x)) for q in [(x/Lc)**2]])[0]
+for _ in range(6): q = f1/f1[-1]; f1 = bend(np.array([np.sum(lin[i:]*q[i:]*(x[i:]-x[i]))*h for i in range(n+1)]) + mt*q[-1]*(Lc-x))
+say(f'        first bending frequency, grip held solid: {1/math.sqrt(f1[-1])/(2*math.pi):.1f} Hz (a gloved hand will be softer)')
 # ---- picture: cut the real solids
 colr = {c: v for c, v in g['C'].items()}
 cols = {n: g['C'][c] for n, _, c in g['entry_items']()}

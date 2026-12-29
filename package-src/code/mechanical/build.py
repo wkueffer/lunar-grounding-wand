@@ -95,7 +95,7 @@ rod = save('rod-tube', tube(W_OD, W_ID, ZR, -TIP_L), 'g10', 'cut tube')
 tip = disc(W_OD, -TIP_L, 0).faces('>Z').edges().fillet(4).union(disc(W_ID-.1, -TIP_L-TIP_STEM, -TIP_L+1))
 tip = tip.cut(disc(W_OD-2*TIP_WALL-2, -5, -TIP_WALL-.5)).cut(disc(W_OD-2*TIP_WALL, -TIP_L+1.5, -5)).cut(disc(W_ID-.1-2*TIP_WALL, -TIP_L-TIP_STEM-1, -TIP_L+1.6)).clean()   # hollow, 1 wall, 1.5 face
 save('resistive-tip', tip, 'cfpeek', 'thin PEEK cap with a resistive skin (bench: thin print, brushed carbon coat), bonded', stl=True)
-RR0 = -TIP_L-10
+RR0 = -TIP_L-TIP_STEM-2
 rod_res = [disc(RES_H, RR0-(i+1)*RES_L, RR0-i*RES_L) for i in range(N_ROD)]
 RL, rr, ro = RIDGE_Z, W_OD/2, RIDGE_D/2
 a1 = RL + RIDGE_DZ/math.tan(math.radians(RAMP_OUT)); a2 = a1 + RIDGE_FLAT; a3 = a2 + RIDGE_DZ/math.tan(math.radians(RAMP_IN))

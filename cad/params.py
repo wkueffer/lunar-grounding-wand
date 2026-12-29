@@ -30,14 +30,14 @@ BAND_Z0, BAND_L = -53.0, 30.0                                # black seat band, 
 STANDOFF_D, STANDOFF_L = 11.3, 30.0                          # SPEC about 1 cm2, 30 long
 LAMP = (110.0, 70.0, 45.0); HOOD_L, HOOD_OD, HOOD_ID = 40.0, 28.0, 23.0
 # ---- wand. Local z=0 is the tip face, -z goes back to the glove
-W_OD, W_ID, TIP_L, TIP_WALL, TIP_STEM = 15.875, 12.7, 40.0, 1.0, 8.0
+W_OD, W_ID, TIP_L, TIP_WALL, TIP_STEM = 15.875, 12.7, 160.0, 1.0, 25.0   # stem 25 MINE: a longer tip needs a longer joint
 EXPOSED, IN_GRIP = 700.0, 60.0                               # SPEC
 GRIP_OD, GRIP_ID, GRIP_L = 38.1, 31.75, 200.0                # ID MINE
 GUARD_D, GUARD_T, GROOVE = 100.0, 8.0, 6.0                   # groove that takes the grip end, MINE
 LEAD_OD, LEAD_TOTAL = 17.5, 1100.0
 CLIP_SL, CLIP_SOD, CLIP_SID = 350.0, 19.05, 15.875
 LEAD_L = LEAD_TOTAL - CLIP_SL                                # outside the grip
-RES_L, RES_H, N_ROD, N_CLIP, N_POST = 52.8, 8.6, 12, 6, 3
+RES_L, RES_H, N_ROD, N_CLIP, N_POST = 52.8, 8.6, 10, 6, 3                  # rod: eight 100 megohm and two 200 megohm, the 200s second and third from the grip
 # ---- derived
 TIP_SEAT = DEPTH + PRESS                                     # tip face, world z, when clicked in
 RIDGE_DZ = (RIDGE_D/2 - W_OD/2)

@@ -1,23 +1,23 @@
 """Slow current through the glove after contact. A circuit estimate, after the first microsecond. The nanosecond part is not computed.
 The hand is at suit voltage and couples to the lead and rod through the insulating grip wall. Whatever enters the wand there must leave through the rest of the rod and the post.
-Bound: 110 kV over 11 of the 12 rod parts and the post (1.7 gigaohm), because the grip end is close to the first rod part. It holds for any grip capacitance and if the grip wall breaks down.
+Bound: 110 kV over the rod without its first 100 megohm part, and the post (1.7 gigaohm), because the grip end is close to the first rod part. It holds for any grip capacitance and if the grip wall breaks down.
 Assumed: 5, 10 or 30 pF from hand to lead (a coaxial estimate for a hand on the grip gives about 9), 0 to 100 pF from lead to suit, 0.5 pF from each rod joint to the lander, 0.6 pF per resistor.
 Usage: python3 glove_current.py"""
 import numpy as np
 V0 = 110e3
 def run(hand, lead, Cp=.6e-12, stray=.5e-12, Cs=200e-12):
-    """Nodes: 0 suit and hand, 1 lead, 2 to 13 rod joints (13 is the tip on the pad), 14 and 15 post joints. Peaks in mA: glove, all paths out of the suit."""
-    n = 16; G = np.zeros((n, n)); C = np.zeros((n, n))
+    """Nodes: 0 suit and hand, 1 lead, 2 to 11 rod joints (11 is the tip on the pad), 12 and 13 post joints. Rod parts from the grip: 100, 200, 200, then seven of 100 megohm. Peaks in mA: glove, all paths out of the suit."""
+    n = 14; G = np.zeros((n, n)); C = np.zeros((n, n))
     def part(a, b, R, c):
         for M, v in ((G, 1/R), (C, c)):
             M[a, a] += v
             if b is not None: M[b, b] += v; M[a, b] -= v; M[b, a] -= v
     part(0, 1, .6e9, Cp/6)
-    for k in range(12): part(1+k, 2+k, 1e8, Cp)
-    part(13, 14, 2e8, Cp); part(14, 15, 2e8, Cp); part(15, None, 2e8, Cp); C[0, 0] += Cs
+    for k in range(10): part(1+k, 2+k, 2e8 if k in (1, 2) else 1e8, Cp)
+    part(11, 12, 2e8, Cp); part(12, 13, 2e8, Cp); part(13, None, 2e8, Cp); C[0, 0] += Cs
     for a, c in ((1, hand+lead), (2, .3*hand)): C[a, a] += c; C[0, 0] += c; C[a, 0] -= c; C[0, a] -= c
-    for k in range(2, 14): C[k, k] += stray
-    y0 = np.full(n, V0); y0[14:] = 0; A = -np.linalg.solve(C, G); w, P = np.linalg.eig(A); c = np.linalg.solve(P, y0.astype(complex)); t = np.logspace(-6, 1, 1500)
+    for k in range(2, 12): C[k, k] += stray
+    y0 = np.full(n, V0); y0[12:] = 0; A = -np.linalg.solve(C, G); w, P = np.linalg.eig(A); c = np.linalg.solve(P, y0.astype(complex)); t = np.logspace(-6, 1, 1500)
     Y = ((P*c) @ np.exp(np.outer(w, t))).real; D = ((P*(c*w)) @ np.exp(np.outer(w, t))).real
     g = hand*(D[0]-D[1])+.3*hand*(D[0]-D[2]); tot = g+lead*(D[0]-D[1])+(Y[0]-Y[1])/.6e9
     return 1e3*abs(g).max(), 1e3*t[abs(g).argmax()], 1e3*abs(tot).max()

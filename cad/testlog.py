@@ -62,7 +62,7 @@ sheet('1a Latch','Stage 1a: latch force and click','Spring gauge, mock-up with t
  ['How the wand is held','Tries','Clicks heard','Highest push force, N','Lowest pull-out force, N','Highest pull-out force, N','Band hidden (yes or no)','Result'],
  [[p,10,None,None,None,None,None,'=IF(OR(C#="",E#="",F#="",G#=""),"",IF(AND(C#>=B#,E#>=26,F#<=44,G#="yes"),"PASS","FAIL"))'] for p in ('Guided down the axis','Held hard left','Held hard right','Held hard up','Held hard down','With both dust petal layers fitted')],[34,8,12,16,16,16,14,10],range(3,8))
 
-res=[('Rod, 12 x 100 megohm',1.2),('Clip sleeve, 6 x 100 megohm',0.6),('Post, 3 x 200 megohm',0.6),('Whole path, clip to pad to copper',2.4)]
+res=[('Rod, 8 x 100 and 2 x 200 megohm',1.2),('Clip sleeve, 6 x 100 megohm',0.6),('Post, 3 x 200 megohm',0.6),('Whole path, clip to pad to copper',2.4)]
 w=sheet('1b Resistance','Stage 1b: resistance in gigaohms','Supply, its 100 megohm resistor, the part, and a 10 megohm meter, all in series: R = 0.010 x (supply volts / meter volts - 1) - 0.100 gigaohm. Pass: within 5% at each voltage (chosen).',
  ['Item','Design, gigaohm','Supply, V','Meter reading, V','Resistance, gigaohm','Off by','Result'],
  [[n,r,v,None,'=IF(D#="","",0.01*(C#/D#-1)-0.1)','=IF(D#="","",E#/B#-1)','=IF(D#="","",IF(ABS(F#)<=0.05,"PASS","FAIL"))'] for n,r in res for v in (500,1000)],[36,16,12,16,18,10,10],(4,))

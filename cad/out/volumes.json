@@ -176,25 +176,25 @@
   ]
  },
  "rod-tube": {
-  "cm3": 51.304,
+  "cm3": 42.753,
   "mat": "g10",
-  "g": 94.91,
+  "g": 79.09,
   "make": "cut tube",
   "box": [
    15.9,
    15.9,
-   720.0
+   600.0
   ]
  },
  "resistive-tip": {
-  "cm3": 2.472,
+  "cm3": 8.699,
   "mat": "cfpeek",
-  "g": 3.46,
+  "g": 12.18,
   "make": "thin PEEK cap with a resistive skin (bench: thin print, brushed carbon coat), bonded",
   "box": [
    15.9,
    15.9,
-   48.0
+   185.0
   ]
  },
  "latch-ridge": {
