@@ -1,0 +1,39 @@
+Suit comes back at 110 kV
+  old nine-row table                       1 fault     22 cases:    0 climb charged,    2 told to stay (1 still charged) [({'eyelet': 'open'}, 112800), ({'plasma': 320}, 850)]
+  old nine-row table                       2 faults   216 cases:   10 climb charged,   64 told to stay (46 still charged) 
+  old nine-row table                       3 faults  1248 cases:  143 climb charged,  606 told to stay (494 still charged) 
+  rule alone                               1 fault     22 cases:    0 climb charged,    3 told to stay (2 still charged) [({'eyelet': 'open'}, 112800), ({'power': 'out'}, 110000), ({'plasma': 320}, 850)]
+  rule alone                               2 faults   216 cases:    0 climb charged,  123 told to stay (98 still charged) 
+  rule alone                               3 faults  1248 cases:    0 climb charged, 1037 told to stay (905 still charged) 
+  rule, then backup                        1 fault     22 cases:    0 climb charged,    3 told to stay (1 still charged) [({'eyelet': 'open'}, 118400), ({'power': 'out'}, 95), ({'plasma': 320}, 850)]
+  rule, then backup                        2 faults   216 cases:    0 climb charged,   99 told to stay (53 still charged) 
+  rule, then backup                        3 faults  1248 cases:    0 climb charged,  929 told to stay (640 still charged) 
+  rule, then backup, battery in each box   1 fault     22 cases:    0 climb charged,    2 told to stay (1 still charged) [({'eyelet': 'open'}, 118400), ({'plasma': 320}, 850)]
+  rule, then backup, battery in each box   2 faults   216 cases:    0 climb charged,   80 told to stay (48 still charged) 
+  rule, then backup, battery in each box   3 faults  1248 cases:    0 climb charged,  812 told to stay (587 still charged) 
+Suit comes back at 10 kV
+  old nine-row table                       1 fault     22 cases:    0 climb charged,    2 told to stay (1 still charged) 
+  old nine-row table                       2 faults   216 cases:   10 climb charged,   64 told to stay (42 still charged) 
+  old nine-row table                       3 faults  1248 cases:  123 climb charged,  606 told to stay (478 still charged) 
+  rule alone                               1 fault     22 cases:    0 climb charged,    3 told to stay (2 still charged) 
+  rule alone                               2 faults   216 cases:    0 climb charged,  123 told to stay (94 still charged) 
+  rule alone                               3 faults  1248 cases:    0 climb charged, 1037 told to stay (885 still charged) 
+  rule, then backup                        1 fault     22 cases:    0 climb charged,    3 told to stay (1 still charged) 
+  rule, then backup                        2 faults   216 cases:    0 climb charged,   99 told to stay (53 still charged) 
+  rule, then backup                        3 faults  1248 cases:    0 climb charged,  929 told to stay (639 still charged) 
+  rule, then backup, battery in each box   1 fault     22 cases:    0 climb charged,    2 told to stay (1 still charged) 
+  rule, then backup, battery in each box   2 faults   216 cases:    0 climb charged,   80 told to stay (48 still charged) 
+  rule, then backup, battery in each box   3 faults  1248 cases:    0 climb charged,  812 told to stay (586 still charged) 
+Suit comes back at 2 kV
+  old nine-row table                       1 fault     22 cases:    0 climb charged,    3 told to stay (1 still charged) 
+  old nine-row table                       2 faults   216 cases:    2 climb charged,   99 told to stay (45 still charged) 
+  old nine-row table                       3 faults  1248 cases:   29 climb charged,  796 told to stay (512 still charged) 
+  rule alone                               1 fault     22 cases:    0 climb charged,    3 told to stay (2 still charged) 
+  rule alone                               2 faults   216 cases:    0 climb charged,  123 told to stay (80 still charged) 
+  rule alone                               3 faults  1248 cases:    0 climb charged, 1037 told to stay (764 still charged) 
+  rule, then backup                        1 fault     22 cases:    0 climb charged,    3 told to stay (1 still charged) 
+  rule, then backup                        2 faults   216 cases:    0 climb charged,   99 told to stay (53 still charged) 
+  rule, then backup                        3 faults  1248 cases:    0 climb charged,  929 told to stay (639 still charged) 
+  rule, then backup, battery in each box   1 fault     22 cases:    0 climb charged,    2 told to stay (1 still charged) 
+  rule, then backup, battery in each box   2 faults   216 cases:    0 climb charged,   80 told to stay (48 still charged) 
+  rule, then backup, battery in each box   3 faults  1248 cases:    0 climb charged,  812 told to stay (586 still charged) 
