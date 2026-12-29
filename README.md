@@ -38,6 +38,7 @@ It recalculates the drain, lamp, plasma, fault and heater figures and prints eac
 | [`rev4-spec.md`](rev4-spec.md) | What the longer tip changes, and what it costs |
 | [`rev3-spec.md`](rev3-spec.md) | The rest of the design in one file: sizes, values, crew steps, sources, and the claims we never make |
 | [`USES.md`](USES.md) | Other jobs the wand might do |
+| [`experiments/van-de-graaff/`](experiments/van-de-graaff) | A test to build and run: parts, print files, wiring, code, steps, data log. Not run yet |
 
 ## Run more analysis
 
@@ -57,7 +58,7 @@ LEADR=16e3 TIPER=1.7 POSTN=24 POSTNER=1.7 RODER=20 POSTER=20 TIPLEN=160 python3 
 
 `runs_A.sh` and `runs_B.sh` repeat every run in the entry, and `runs_law.sh` repeats the runs with a gloved hand and with the published spark law (`law_table.py` prints the saved ones). Follow every run for at least 70 ns, because the pulse peaks near 30 ns. Better still, build the case in a field program of your own and tell us what you get.
 
-**Tests on real parts.** The [experiments page](https://centradiant.space/lunar/grounding/experiments) has steps, pass lines and safety limits, and `cad/out/test-log.xlsx` has blank tables. Read the safety part of [`CONTRIBUTING.md`](CONTRIBUTING.md) first: high voltage kills.
+**Tests on real parts.** The [experiments page](https://centradiant.space/lunar/grounding/experiments) has steps, pass lines and safety limits, and `cad/out/test-log.xlsx` has blank tables. The [Van de Graaff test](experiments/van-de-graaff) is written out in full, ready to build. Read the safety part of [`CONTRIBUTING.md`](CONTRIBUTING.md) first: high voltage kills.
 
 ## Change the design
 
@@ -79,7 +80,7 @@ LEADR=16e3 TIPER=1.7 POSTN=24 POSTNER=1.7 RODER=20 POSTER=20 TIPLEN=160 python3 
 
 ## Take part
 
-Open an issue if you find a mistake, have a source we missed, or ran a test. A result that proves us wrong is as useful as one that agrees. [`CONTRIBUTING.md`](CONTRIBUTING.md) says what helps most, how to send a change, and how outside work relates to the contest entry.
+Open an issue if you find a mistake, have a source we missed, or ran a test. A result that proves us wrong is as useful as one that agrees. [`CONTRIBUTING.md`](CONTRIBUTING.md) says what helps most, who can send a change under the contest's rules, and how. Every change to `main` goes through a branch, a pull request and the owner's approval.
 
 ## How this was made
 
