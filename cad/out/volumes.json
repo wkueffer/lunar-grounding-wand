@@ -76,6 +76,17 @@
    24.0
   ]
  },
+ "pad-sleeve": {
+  "cm3": 3.794,
+  "mat": "cfpeek",
+  "g": 5.31,
+  "make": "thin PEEK sleeve, resistive skin on the front 50 only (bench: thin print, brushed carbon coat), bonded over the post tube",
+  "box": [
+   18.1,
+   18.1,
+   70.0
+  ]
+ },
  "aiming-cone": {
   "cm3": 7.68,
   "mat": "peek",
@@ -110,14 +121,14 @@
   ]
  },
  "centering-guide": {
-  "cm3": 128.896,
+  "cm3": 102.714,
   "mat": "peek",
-  "g": 170.14,
+  "g": 135.58,
   "make": "print or mill; saw six slits for the latch fingers",
   "box": [
    118.5,
    118.5,
-   204.0
+   164.0
   ]
  },
  "dust-petals": {
@@ -176,25 +187,25 @@
   ]
  },
  "rod-tube": {
-  "cm3": 42.753,
+  "cm3": 36.34,
   "mat": "g10",
-  "g": 79.09,
+  "g": 67.23,
   "make": "cut tube",
   "box": [
    15.9,
    15.9,
-   600.0
+   510.0
   ]
  },
  "resistive-tip": {
-  "cm3": 8.699,
+  "cm3": 10.568,
   "mat": "cfpeek",
-  "g": 12.18,
+  "g": 14.8,
   "make": "thin PEEK cap with a resistive skin (bench: thin print, brushed carbon coat), bonded",
   "box": [
    15.9,
    15.9,
-   185.0
+   225.0
   ]
  },
  "latch-ridge": {

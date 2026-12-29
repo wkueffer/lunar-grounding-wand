@@ -7,7 +7,7 @@ import sys, numpy as np, blind_rebuild as b, shielded_cup as s
 from blind_rebuild import EPS
 f,wand,Rw,Rc,pl,pr=map(float,sys.argv[1:7]); x=list(map(float,sys.argv[7:])); en,nl,ep=(x+[4,0,4])[:3] if len(x)>=3 else (4,0,4); pl*=1e-3; nl*=1e-3
 import os
-cr,dep,a,lead,clipL,gap=float(os.getenv('CR','.060325')),.42,.008,1.1,.37,.004
+cr,dep,a,lead,clipL,gap=float(os.getenv('CR','.060325')),float(os.getenv('DEP','.42')),.008,1.1,.37,.004
 L=lead+wand+pl; d=b.D.setdefault((L,a,f),b.find_d(L,a,f)); zt=d+b.HS; Z=zt+L; c=Z-pl; e=c-gap; z1=zt+clipL; z2=zt+lead; Rm=Rw/(e-z2)
 tl=float(os.getenv('TL','.010')); pt=float(os.getenv('PT','.006')); q0=e-tl-nl
 rod=[(zt,z1,'res',Rc),(z1,z2,'metal',0),(z2,q0,'res',Rm*(q0-z2))]+([(q0,e-tl,'res',(x[3] if len(x)>3 else Rm*nl))] if nl else [])+[(e-tl,e,'metal',0),(e,c,'gap',0),(c,c+pt,'metal',0),(c+pt,Z,'res',pr)]   # tip (TL) and pad (PT) taken as metal: the hard case

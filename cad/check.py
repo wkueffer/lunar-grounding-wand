@@ -27,7 +27,7 @@ for n, d in (('cup', cup), ('wand', wand), ('wand seated in cup', entry)):
 say('2. Mating parts, gap in mm (limit)')
 E = entry
 for a, b, lim, d in (('cup-shell', 'end-plate', .001, cup), ('base-board', 'end-plate', .001, cup), ('angle-clip-1', 'cup-shell', .02, cup), ('angle-clip-2', 'cup-shell', .02, cup), ('angle-clip-3', 'cup-shell', .02, cup), ('angle-clip-1', 'end-plate', .001, cup),
-    ('post-socket', 'base-board', .001, cup), ('post-tube', 'post-socket', .07, cup), ('post-tube', 'base-board', .001, cup), ('aiming-cone', 'post-tube', .1, cup), ('contact-pad', 'post-tube', .001, cup), ('post-resistor-1', 'contact-pad', 3.01, cup),
+    ('post-socket', 'base-board', .001, cup), ('post-tube', 'post-socket', .07, cup), ('post-tube', 'base-board', .001, cup), ('aiming-cone', 'pad-sleeve', .1, cup), ('contact-pad', 'pad-sleeve', .001, cup), ('pad-sleeve', 'post-tube', .001, cup), ('post-resistor-1', 'pad-sleeve', 3.7, cup),
     ('foam-lining', 'cup-shell', .01, cup), ('foam-lining', 'base-board', .001, cup), ('collar', 'cup-shell', .5, cup), ('centering-guide', 'collar', .4, cup), ('petal-keeper', 'collar', .3, cup), ('dust-petals-1', 'petal-keeper', .001, cup), ('dust-petals-1', 'dust-petals-2', .001, cup),
     ('lamp-box', 'end-plate', .001, cup), ('lamp-hood', 'lamp-box', .001, cup), ('mount-standoff-1', 'cup-shell', .001, cup), ('mount-standoff-4', 'cup-shell', .001, cup),
     ('resistive-tip', 'rod-tube', .05, wand), ('latch-ridge', 'rod-tube', .02, wand), ('guard-disc', 'rod-tube', .07, wand), ('guard-disc', 'grip', .001, wand), ('lead', 'rod-tube', .001, wand), ('clip-sleeve', 'lead', .01, wand),
@@ -49,9 +49,10 @@ for x in (-28, 28):
     p = pin(3.2, vec(x, 52, CUP_L-.5), vec(0, 0, 1), 8); test(overlap(p, cup['end-plate']) < .01 and overlap(p, cup['lamp-box']) < .01, f'lamp box foot to end plate, M4 at x {x}')
 say('4. Centering guide, foam and rod')
 q = cup['centering-guide'].distance(cup['foam-lining']); test(q > 2, f'guide clears the foam lining by {q:.2f} mm (closest at the front of the lining, z {FOAM_Z0:g})')
+gap_ = DEPTH-2-(GUIDE_L+THROAT_L); say(f'        guide wall leans {math.degrees(math.atan((g["ri"](0)-THROAT_ID/2)/GUIDE_L)):.1f} degrees from the axis; the tip then runs {gap_:g} on its own to the aiming cone, which takes a lean of {math.degrees(math.atan((CONE_D/2-1.5-W_OD/2)/gap_)):.1f} degrees')
 q = seat['centering-guide'].distance(E['rod-tube']); test(.4 < q < 1 and THROAT_ID > RIDGE_D, f'the finger bumps ({BUMP_ID:g} bore) ring the rod with {q:.2f} mm radial play; the {THROAT_ID:g} throat lets the {RIDGE_D:g} ridge through')
 say('5. Resistor bodies (52.8 long, 8.6 across, modeled as round, the worst case)')
-for n, pref, tubes, count, bore, avail in (('rod', 'rod-resistor', 'rod-tube', N_ROD, W_ID, EXPOSED+IN_GRIP-TIP_L-TIP_STEM-2), ('clip sleeve', 'clip-resistor', 'clip-sleeve', N_CLIP, CLIP_SID, CLIP_SL), ('post tube', 'post-resistor', 'post-tube', N_POST, POST_ID, DEPTH+POST_L-DEPTH-27)):
+for n, pref, tubes, count, bore, avail in (('rod', 'rod-resistor', 'rod-tube', N_ROD, W_ID, EXPOSED+IN_GRIP-TIP_L-TIP_STEM-2), ('clip sleeve', 'clip-resistor', 'clip-sleeve', N_CLIP, CLIP_SID, CLIP_SL), ('post tube', 'post-resistor', 'post-tube', N_POST, POST_ID, POST_L-PAD_T-PSL_L-3)):
     d = cup if 'post' in n else wand; rs = [s for k, s in d.items() if k.startswith(pref)]
     test(len(rs) == count and all(overlap(s, d[tubes]) < .01 for s in rs) and count*RES_L <= avail and RES_H < bore, f'{n}: {count} bodies = {count*RES_L:.1f} long in {avail:.1f} of space, {(bore-RES_H)/2:.2f} mm radial room')
 say('6. Latch: ridge and fingers')
@@ -86,9 +87,9 @@ path = [(W_OD/2, -FLARE_L+SEAT_H), (FLARE_ID/2, -FLARE_L+SEAT_H), (LIP_R, -LIP_L
 on = max(col.distance(cq.Vertex.makeVertex(x, 0, z)) for x, z in path[1:4]); L = sum(math.dist(p, q) for p, q in zip(path, path[1:]))
 test(on < .01 and L >= 147, f'behind the petals and down the flare: {L:.2f} mm (need 147); corners lie on the collar solid within {on:.3f}')
 say('9. Uncut 609.6 tube')
-inside = ('base-board', 'post-socket', 'post-tube', 'contact-pad', 'aiming-cone', 'foam-lining', 'angle-clip-1', 'angle-clip-2', 'angle-clip-3', 'centering-guide')
+inside = ('base-board', 'post-socket', 'post-tube', 'contact-pad', 'pad-sleeve', 'aiming-cone', 'foam-lining', 'angle-clip-1', 'angle-clip-2', 'angle-clip-3', 'centering-guide')
 zmax = max(cup[n].BoundingBox().zmax for n in inside); sb = cup['cup-shell'].BoundingBox()
-test(abs(sb.zlen-609.6) < .01 and zmax <= sb.zmax+.01, f'shell {sb.zlen:.1f} long; rearmost inside part ends at z {zmax:.1f}; stack 420 + {POST_L:g} + {BOARD_T} = {DEPTH+POST_L+BOARD_T:.1f}')
+test(abs(sb.zlen-609.6) < .01 and zmax <= sb.zmax+.01, f'shell {sb.zlen:.1f} long; rearmost inside part ends at z {zmax:.1f}; stack {DEPTH:g} + {POST_L:g} + {BOARD_T} = {DEPTH+POST_L+BOARD_T:.1f}')
 test(cup['end-plate'].BoundingBox().zmin >= 609.59, 'end plate sits on the tube end, outside it')
 test(cup['centering-guide'].distance(cup['aiming-cone']) > 100, f'guide ends at z {cup["centering-guide"].BoundingBox().zmax:g}, cone starts at {cup["aiming-cone"].BoundingBox().zmin:g}')
 mouth = KEEPER_ID; say(f'        mouth {mouth:g} clear; aim room for the tip from a glove 0.8 to 0.9 m back: {math.degrees(math.atan((mouth-W_OD)/2/900)):.1f} to {math.degrees(math.atan((mouth-W_OD)/2/800)):.1f} degrees either way')
@@ -107,6 +108,7 @@ def bend(M): th = np.concatenate([[0], np.cumsum((M/EI)[:-1]+(M/EI)[1:])*h/2]); 
 say(f'        tip I {It*1e12:.0f} mm4, {1000*wtip:.0f} g/m')
 for gg, p in ((1.62, 'Moon'), (9.81, 'Earth')):
     M = np.array([np.sum(lin[i:]*(x[i:]-x[i]))*h for i in range(n+1)])*gg + mt*gg*(Lc-x); say(f'        own-weight tip sag, {p}: {1000*bend(M)[-1]:.2f} mm')
+Is = math.pi*(POST_OD**4-(POST_OD-2*PSL_WALL)**4)/64; say(f'        10 N sideways on the pad: {10*(PAD_T+PSL_L)*POST_OD/2/Is:.1f} MPa in the pad sleeve at the post tube')
 for F in (10,):
     s = F*Lc*D/2/I; st = F*Lt*D/2/It; say(f'        {F} N sideways at the tip: bends {1000*bend(F*(Lc-x))[-1]:.0f} mm, stress {s/1e6:.0f} MPa in the rod, {S/s:.1f} times under the assumed strength, and {st/1e6:.0f} MPa in the tip, {St/st:.1f} times under yield')
     say(f'        force on the grip from that: {F*Lc/.06:.0f} N couple across the 60 mm held inside the grip; {F*Lt/(TIP_STEM/1500):.0f} N couple across the {TIP_STEM:g} mm tip stem')

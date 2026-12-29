@@ -3,14 +3,14 @@ New geometry class and run wrapper; kernel copy edited for the spark law, a swit
 usage: jolt_solver2.py h_mm lined(0/1) arm(0/1) spark tip(fixed|switch) [r_ch_mm] [after_ns]
 spark: tau_ns (exponential fall), snap (one step), or law:point:3e6:2 / law:flat:3e6:2 (published spark law:
 cathode shape, plasma speed in cm/s, gap in mm; the current then follows the voltage left across the gap).
-GAP = modeled gap in mm (4). HAND=1 adds a gloved hand on the grip and records what lands on it."""
+GAP = modeled gap in mm (4). WAND = wand ahead of the grip in m (0.7), DEPTH = rim to pad in m (0.42), POSTL = pad face to lander in mm (188). HAND=1 adds a gloved hand on the grip and records what lands on it."""
 import sys, math, json, ctypes, os, subprocess, tempfile, time
 sys.path.insert(1, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 import numpy as np, cup_rebuild as cr
 from cup_rebuild import EPS0, MU0, C0, V0
 E_=lambda k,d: float(os.getenv(k,d))
 TL=E_("TIPLEN",10)*1e-3
-A = 0.008; RB = 0.35; HB = 1.9; CR = 0.060325; L = 1.1 + 0.7 + 0.188
+A = 0.008; RB = 0.35; HB = 1.9; CR = 0.060325; WA = E_('WAND',.7); L = 1.1 + WA + E_('POSTL',188)*1e-3
 
 # ---- kernel copy with edits
 src = cr.C_SRC
@@ -63,7 +63,7 @@ class G:
     static, edge_avg, pec_edges, nodes = cr.Geo.static, cr.Geo.edge_avg, cr.Geo.pec_edges, cr.Geo.nodes
     def __init__(s, h, d, lined, arm, tip, bare=False, lin_sig=0.2):
         sc = {0.5: 1.0, 0.35: 0.8, 0.25: 0.65, 0.18: 0.55, 0.125: 0.45}[round(h * 1e3, 3)]
-        zt = d + HB; z1 = zt + .37; z2 = zt + 1.1; c = z2 + .7; e = c - E_('GAP',4)*1e-3; Z = zt + L
+        zt = d + HB; z1 = zt + .37; z2 = zt + 1.1; c = z2 + WA; e = c - E_('GAP',4)*1e-3; Z = zt + L
         zm = c - E_('DEPTH',.42); zl = zm + E_('FOAM0',.09)
         s.zb0, s.zt, s.e, s.c, s.Z, s.zm = d, zt, e, c, Z, zm
         def hr(x):
