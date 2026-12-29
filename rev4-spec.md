@@ -44,7 +44,7 @@ Never write that the limit is met in all cases. The spark is assumed.
 | Post surface margin, clean | 3.0 (2.4 to 4.3) | **2.2 (1.7 to 3.2)** | `nose_step.py` |
 | One 53 mm rod part at first contact | 31 to 43 kV | 19 to 21 kV, back under its 15.8 kV rating within about 0.01 ms | same two |
 | Rod surface margin, clean | 3.9 (3.3 to 5.2) | 7.8 (7.1 to 8.8) | `nose_step.py` |
-| Press on the pad at 55 K | 3 | 1.8. The longer plastic tip shrinks 1.2 more than the rod | `cad/check.py` |
+| Press on the pad at 55 K | 3 | 0.8 to 1.1 of 3, counting every part between latch and pad. First written as 1.8, which counted only the tip | `rev5-spec.md` |
 | 10 N sideways at the tip | bends 33 | bends 36 | `cad/check.py` |
 | Parts with a long lead time | 6 | 14 of SM108032006FE | `cad/partslist.py` |
 

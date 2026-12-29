@@ -12,7 +12,7 @@ def run(f,V0=110e3):
     V=V0; blinked=False; nA=f['plasma']; fl=floor(nA)
     def pre(c):
         if f['power']=='out': return 'dark'
-        return {'ok':'amber','stuck amber':'amber','dark':'dark','stuck green':'green'}[f['light%d'%c]]
+        return {'ok':'amber','stuck amber':'amber','dark':'dark','stuck green':'green','green at 1 s':'amber'}[f['light%d'%c]]
     def push(w,c,secs=15):
         """returns: lamp blinked, light after 15 s, click"""
         nonlocal V
@@ -28,7 +28,7 @@ def run(f,V0=110e3):
             else: V=drain(V,secs,fl)
         L=f['light%d'%c]
         if f['power']=='out' or L=='dark': a='dark'
-        elif L=='stuck green': a='green'
+        elif L in ('stuck green','green at 1 s'): a='green'        # green at 1 s: used by crew_rule.py only
         elif L=='stuck amber': a='amber'
         else: a='green' if still and nA<200 else 'amber'
         return lit,a,click

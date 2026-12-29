@@ -73,7 +73,8 @@
         calc, friction 0.4: six fingers open 1.00 mm with 14 N in all; push in 18 N, pull out 44 N
         calc: finger 37.5 long, 11.6 wide, 2 thick; stress at the root about 16 MPa (PEEK yields near 90 at room temperature; stiffer when cold, not calculated)
 7. Cold fit at 55 K (6061 shrinks 0.405 percent, PEEK about 1.0, G-10 about 0.25 assumed)
-        the tip shrinks 1.5 mm more than the same length of rod, so a latched wand still presses the pad by 1.5 mm of 3
+  ok    wand at 55 K, cup at 55 K too: ridge to tip shrinks 2.0 mm, latch to pad grows 0.5, so a latched wand still presses the pad by 0.4 mm of 3
+  ok    wand at 55 K, cup heated to 233 K: ridge to tip shrinks 2.0 mm, latch to pad grows 0.2, so a latched wand still presses the pad by 0.8 mm of 3
         collar bore on shell with PEEK 1.0 percent: +0.135 mm on diameter (+0.068 radial)
         collar bore on shell with PEEK 1.1 percent: +0.007 mm on diameter (+0.004 radial)
         collar bore on shell with PEEK 1.2 percent: -0.120 mm on diameter (-0.060 radial)

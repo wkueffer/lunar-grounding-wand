@@ -76,7 +76,11 @@ for mu in (.2, .3, .4):
     say(f'        calc, friction {mu}: six fingers open {defl:.2f} mm with {Fr:.0f} N in all; push in {ax(RAMP_IN):.0f} N, pull out {ax(RAMP_OUT):.0f} N')
 say(f'        calc: finger {Lf:.1f} long, {2*ha*Rm:.1f} wide, {FINGER_T:g} thick; stress at the root about {Ff*Lf*max(yb, FINGER_T)/If:.0f} MPa (PEEK yields near 90 at room temperature; stiffer when cold, not calculated)')
 say('7. Cold fit at 55 K (6061 shrinks 0.405 percent, PEEK about 1.0, G-10 about 0.25 assumed)')
-short = TIP_L*(.010-.0025); say(f'        the tip shrinks {short:.1f} mm more than the same length of rod, so a latched wand still presses the pad by {TIP_SEAT-DEPTH-short:.1f} mm of {TIP_SEAT-DEPTH:g}')
+# press left on the pad, latch face to pad face, every part in the loop. Total shrink from room temperature, assumed: 55 K aluminum .405 percent, PEEK 1.0, G-10 .25, silicone 2.0; at 233 K .14, .28, .07, 1.5
+Lr = -RIDGE_Z; wsh = TIP_L*.010+(Lr-TIP_L)*.0025
+for nm, al, pk, g10, si in (('cup at 55 K too', .00405, .010, .0025, .020), ('cup heated to 233 K', .0014, .0028, .0007, .015)):
+    open_ = -(DEPTH+POST_L)*al + POST_TUBE_L*g10 + PSL_L*pk + PAD_T*si + (GUIDE_L+THROAT_L)*pk; left = TIP_SEAT-DEPTH-wsh-open_
+    test(left > 0, f'wand at 55 K, {nm}: ridge to tip shrinks {wsh:.1f} mm, latch to pad grows {open_:.1f}, so a latched wand still presses the pad by {left:.1f} mm of {TIP_SEAT-DEPTH:g}')
 for k in (.010, .011, .012):
     c = COLLAR_BORE*(1-k) - CUP_OD*(1-.00405); say(f'        collar bore on shell with PEEK {100*k:.1f} percent: {c:+.3f} mm on diameter ({c/2:+.3f} radial)')
 test(COLLAR_BORE*.99 - CUP_OD*.99595 > 0, f'collar bore {COLLAR_BORE} still clears the shell at 55 K (room temperature {COLLAR_BORE-CUP_OD:.2f} on diameter)')
