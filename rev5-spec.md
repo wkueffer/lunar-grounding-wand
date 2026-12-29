@@ -17,7 +17,7 @@ Three parts, and each can be taken without the others:
 | Part | Revision 4 | Revision 5 | Why |
 |---|---|---|---|
 | overall length | 900 | 850 | shorter to carry and to aim |
-| resistive-tip | 160, 25 stem | 200, 25 stem | a longer tip lowers the first pulse, to make up for the shorter wand |
+| resistive-tip | 160, 25 stem | 200, 25 stem | a longer tip lowers the first pulse, which makes up for the shorter wand |
 | rod-tube | 600 | 510 | |
 | rod resistors | eight 100 and two 200 megohm | six 100 and three 200 megohm, still 1.2 gigaohm | nine bodies fit behind the tip. The 200s sit second to fourth from the grip |
 | pad face, inside the rim | 420 | 370 | keeps the glove 280 mm outside the rim. With the pad left at 420 the field at the glove would be 1.02 MV/m, over our 1 MV/m line. At 370 it is 0.89, the same as today |
@@ -33,7 +33,18 @@ Not changed: cup tube, foam, collar, petals, end plate, board, post tube, pad, a
 
 1 ns average, 110 kV, mA. The highest run counts, because neither program settles as its grid gets finer.
 
-PULSE_TABLE
+| | Revision 4 | Revision 5 |
+|---|---|---|
+| **Peak into the palm, 0.3 ns spark, highest of 8 runs** | **0.29** (0.15 to 0.29) | **0.24** (0.12 to 0.24) |
+| Over the suit, same spark | 0.06 to 0.17 | 0.07 to 0.16 |
+| Into the palm, 0.17 ns spark | 0.41 to 0.66 | 0.32 to 0.56 |
+| Over the suit, 0.17 ns spark | 0.19 to 0.52 | 0.18 to 0.63 |
+| Into the palm, 0.085 ns spark | 1.7 to 2.9: **over the limit** | 1.4 to 2.5: **over the limit** |
+| Into the palm, spark 2 mm in radius, 0.3 and 0.17 ns | 0.94 and 2.2 | 0.80 and **2.0: over the limit** |
+| Into the palm, tip and pad of permittivity 3 | 0.65 | 0.61 |
+| Published spark law, 1 mm gap, into the palm | 0.05 to 0.10 | 0.05 to 0.10 |
+
+**The shorter wand is about as good as the longer one, not clearly better.** The two ranges overlap, and the spread between grids and programs is bigger than the gap between the wands. The same two spark cases still go over 1.0 mA. Runs: `runs_850.sh`, 31 runs, saved in `package-src/code/results/wand-850/`.
 
 ### What it costs
 
