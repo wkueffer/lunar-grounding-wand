@@ -98,7 +98,7 @@ W=[('clip sleeve (six 100 megohm)','steady (settled)',27.5,4.6,15.8,''),('wand r
 sheet('wand and post voltage',['place','kind','voltage (kV)','voltage on one part (kV)','part rating (kV)','flashover margin'],W,[46,24,14,22,18,18],
  note='Margins scale the 125 kV at which 30 mm of PEEK flashed over in vacuum (LLNL, 2005) as the square root of length, our assumption. Ranges for rod and post cover resistor capacitance; ranges for the mouth cover other published starting points (60 kV first discharge on the same sample, 47.6 kV on 10 mm of acrylic) and a weaker length law. The rod and post are glass-epoxy, for which no data were used.')
 X=[]
-for key,lab in (('er20_.06','0.17 ns spark'),('er20_.1','0.3 ns spark'),('er20_step','true instant step (energy off 4 percent)')):
+for key,lab in (('er20_.06','0.17 ns spark'),('er20_.1','0.3 ns spark'),('er20_step','true instant step (energy off 2.7 percent)')):
     z=np.load(f'{ROOT_}/analysis/out/run3B/{key}.npz'); t=z['t']; dt=t[1]-t[0]; n=int(round(1e-9/dt)); av=lambda k:(lambda c:np.abs(c[n:]-c[:-n])/(n*dt)*1e3)(np.concatenate([[0],np.cumsum(z[k])*dt]))
     out,lead=av('out'),av('lead'); g=np.abs(z['gap']); t0=t[np.argmax(g>.02*g.max())]; tt=t[n-1:][:len(out)]; m=len(tt); step=int(np.ceil(m/500)); g=g[n-1:]
     for j in range(0,m,step): X.append((lab,round(float((tt[j]-t0)*1e9),3),float('%.4g'%g[j:j+step].max()),float('%.4g'%lead[j:j+step].max()),float('%.4g'%out[j:j+step].max())))
