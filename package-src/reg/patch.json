@@ -75,7 +75,8 @@
  },
  "jolt:30": {
   "evidence": "09 sheet first jolt, side spark rows",
-  "claim": "Stand-in for a side spark: 1.2 to 1.9 mA at 0.3 ns, 3.7 to 6.0 mA at 0.17 ns."
+  "claim": "Stand-in for a side spark: 1.2 to 1.9 mA at 0.3 ns, 3.7 to 6.0 mA at 0.17 ns.",
+  "where": "08 s4 side spark; 09 faults row 18; 11 R16; 01"
  },
  "jolt:46": {
   "status": "not shown",
@@ -284,7 +285,7 @@
  },
  "risk:22": {
   "claim": "A spark to the side of the cup gives 1.2 to 6.0 mA, no backup",
-  "where": "10 backups text; 11 R16; 09 faults row 18; 08 s4"
+  "where": "11 R16; 09 faults row 18; 08 s4"
  },
  "risk:33": {
   "claim": "Pass: under 1.0 mA over the suit, 1 ns average; fail: try a longer hollow tip",
