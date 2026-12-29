@@ -1,9 +1,9 @@
 average s (nine in ten under), share within 30 s | same with the Moon factor
 now: grip to stowed                                                          8 steps | 33 to 39 (38 to 46), 3 to 25%                | 48 to 57 (57 to 68), 0 to 0%
 now, if the clock stops when the wand is out of the cup                      7 steps | 27 to 30 (30 to 35), 48 to 87%               | 38 to 43 (44 to 51), 0 to 3%
-1. green, hand on the rail, then let the hip clip go; wand stays in the cup  7 steps | 27 to 30 (30 to 35), 48 to 88%               | 38 to 43 (44 to 50), 0 to 3%
-2. as 1, and the flap becomes a slit the wand pulls through                  6 steps | 23 to 27 (27 to 31), 81 to 99%               | 33 to 38 (38 to 45), 5 to 27%
-3. as 2, clock started with the wand in the hand at the mark                 5 steps | 19 to 22 (22 to 25), 100 to 100%             | 26 to 30 (30 to 35), 57 to 89%
-4. as 2, with half the resistance (0.09 mA)                                  6 steps | 22 to 26 (26 to 30), 91 to 100%              | 32 to 37 (37 to 43), 9 to 37%
-2, first try gives no green: the second try alone                            9 steps | 37 to 44 (43 to 51), 0 to 2%                 | 54 to 64 (63 to 75), 0 to 0%
-2, first try gives no green: both tries, from the first grip                 13 steps | 59 to 68 (66 to 76), 0 to 0%                 | 83 to 96 (93 to 109), 0 to 0%
+1. green, hand on the rail, then let the hip clip go; wand stays in the cup  7 steps | 27 to 31 (31 to 35), 40 to 82%               | 38 to 44 (44 to 51), 0 to 2%
+2. as 1, and the flap becomes a slit the wand pulls through                  6 steps | 24 to 28 (28 to 32), 76 to 98%               | 34 to 39 (39 to 45), 4 to 20%
+3. as 2, clock started with the wand in the hand at the mark                 5 steps | 20 to 22 (23 to 26), 100 to 100%             | 26 to 30 (31 to 36), 51 to 85%
+4. as 2, with half the resistance (0.09 mA)                                  6 steps | 23 to 26 (26 to 30), 87 to 99%               | 32 to 37 (38 to 44), 7 to 30%
+2, first try gives no green: the second try alone                            9 steps | 38 to 44 (44 to 51), 0 to 1%                 | 55 to 64 (64 to 76), 0 to 0%
+2, first try gives no green: both tries, from the first grip                 13 steps | 60 to 69 (66 to 77), 0 to 0%                 | 84 to 96 (94 to 110), 0 to 0%

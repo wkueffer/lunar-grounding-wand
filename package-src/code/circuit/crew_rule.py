@@ -1,6 +1,6 @@
 """Crew rule with a backup table, walked through every combination of 1, 2 and 3 faults on the return trip. Same voltages and drain model as procedure_check.py.
 Same faults too, plus one that its list leaves out: a light that turns green by itself 1 s into the drain.
-RULE   Amber light: push until it clicks, count five. Green: climb. Not green by ten: other wand, other cup. Still no green: stay and call.
+RULE   Amber light: push until it clicks, count six. Green: climb. Not green by ten: other wand, other cup. Still no green: stay and call.
 BACKUP Read out on the call. Never lets anyone climb without green. It adds pushes: every other pairing of wand and cup, dark boxes too, since a cup drains without its light.
 least = the count before green is believed. 1 = leave as soon as it shows. How people behave is not modeled. battery=True: each box keeps its own battery."""
 import procedure_check as pc
@@ -18,7 +18,7 @@ def push(s,w,c,least):
     return true or false
 def wait(s,t=20): s['V']+=s['f']['plasma']*1e-9/pc.CS*t
 def amber(f,c): return f['power']=='ok' and f['light%d'%c] in ('ok','stuck amber',FALSE)
-def rule(f,V0,backup=False,battery=False,least=5):
+def rule(f,V0,backup=False,battery=False,least=6):
     s=dict(f=dict(f),V=V0); g=s['f']
     if battery: g['power']='ok'
     order=[c for c in (1,2) if amber(g,c)]; tries=0; done=set(zip((1,2),order))
@@ -36,11 +36,15 @@ def score(fn,k,V0,opts):
         if a!='climb': held+=1; charged+=V>pc.CHARGED; w.append((d,round(V)))
     return n,bad,held,charged,w,b
 if __name__=='__main__':
-    F=(('old nine-row table',pc.run),('rule, leave when green shows',lambda f,V:rule(f,V,least=1)),('rule, count five first',rule),('count five, then backup',lambda f,V:rule(f,V,True)),('same, battery in each box',lambda f,V:rule(f,V,True,True)))
+    F=(('old nine-row table',pc.run),('rule, leave when green shows',lambda f,V:rule(f,V,least=1)),('rule, count six first',rule),('count six, then backup',lambda f,V:rule(f,V,True)),('same, battery in each box',lambda f,V:rule(f,V,True,True)))
     for title,opts in (('Fault list of procedure_check.py',OLD),('With a light that turns green by itself added',NEW)):
         for V0 in (110e3,10e3,2e3):
             print(f'{title}. Suit comes back at {V0/1e3:g} kV')
             for nm,fn in F:
                 for k in (1,2,3):
                     n,b,h,c,w,bl=score(fn,k,V0,opts); print(f'  {nm:30s} {k} fault{"s" if k>1 else " "} {n:5d} cases: {b:4d} climb charged, {h:4d} told to stay ({c} still charged)','held '+str(w)+(' CLIMBS CHARGED '+str(bl) if bl else '') if k==1 and V0>1e5 else '')
-    pc.opts=NEW; print('charged climbs, two faults, count five then backup, 110 kV:',score(lambda f,V:rule(f,V,True),2,110e3,NEW)[5])
+    pc.opts=NEW; print('charged climbs, two faults, count six then backup, 110 kV:',score(lambda f,V:rule(f,V,True),2,110e3,NEW)[5])
+    pc.TAU=1.1; print('Same with a drifted path of 5.5 gigaohm (time constant 1.1 s):')
+    for nm,fn in (('leave when green shows',lambda f,V:rule(f,V,least=1)),('count five',lambda f,V:rule(f,V,least=5)),('count six',rule),('count six, then backup',lambda f,V:rule(f,V,True))):
+        for k in (1,2,3):
+            n,b,h,c,w,bl=score(fn,k,110e3,NEW); print(f'  {nm:30s} {k} fault{"s" if k>1 else " "} {n:5d} cases: {b:4d} climb charged',bl if k==1 else '')

@@ -83,12 +83,12 @@ The sleeve shares the load more evenly, so the weakest margin goes from 1.7 to 2
 
 **Primary, printed on the cup:**
 
-> **Amber? Push until it clicks. Count five.** Not amber: use the other cup.
+> **Amber? Push until it clicks. Count six.** Not amber: use the other cup.
 > **Green: climb.**
 > **Not green by ten: other wand, other cup.**
 > **Still not green: stay, touch no metal, and call.**
 
-Green comes at 3.6 to 4.3 s, and 7.7 s in the worst drifted case, so ten covers it. **The count of five is there for one fault**: a light that turns green by itself 1 s into the drain. Leaving at once would send a person up at 13.8 kV. By five the drain is over, at 3 V, or at 1.2 kV in the worst drifted case.
+Green comes at 3.6 to 4.3 s, and 7.7 s in the worst drifted case, so ten covers it. **The count of six is there for one fault**: a light that turns green by itself 1 s into the drain. Leaving at once would send a person up at 13.8 kV. By six the drain is over, with 470 V left in the worst drifted case. Five is not enough there: it leaves 1.2 to 1.3 kV, over our own 1.1 kV line.
 
 **Backup, read out over the radio during that call. The crew does not memorize it.**
 
@@ -115,8 +115,9 @@ Every combination of faults, suit returning at 110 kV (`crew_rule.py`). The firs
 | The rule, with or without the backup table | **0** | **0** | **0** |
 | **With a light that turns green by itself**, cases | 24 | 255 | 1,582 |
 | Today's nine rows | 0 | 16 | 270 |
-| The rule without the count of five | **1** | 27 | 244 |
-| **The rule with the count of five, with or without the backup table** | **0** | **6** | **123** |
+| The rule without the count of six | **1** | 27 | 244 |
+| **The rule with the count of six, with or without the backup table** | **0** | **6** | **123** |
+| Same, every resistor path drifted to 5.5 gigaohm | 0 | 7 | 143 |
 
 | Told to stay outside (published fault list) | 1 fault | 2 faults | 3 faults |
 |---|---|---|---|
@@ -127,7 +128,7 @@ Every combination of faults, suit returning at 110 kV (`crew_rule.py`). The firs
 
 The price is more people told to wait. The single faults that still strand someone are an open connection at the hip eyelet, no lander power, and plasma over 200 nA. A battery in each box removes the second.
 
-**What the zeros mean.** They follow from two things: nobody climbs without green, and the published fault list has no false green after the push. So the whole rule rests on the green light. All six pairs that still go wrong are a false green together with a broken path. Green needs two separate circuits to agree (low current, and a contact check), and neither is designed. How people behave under stress is not modeled.
+**Better than today's table, but not zero.** The zeros on the published list follow from two things: nobody climbs without green, and that list has no false green after the push. So the whole rule rests on the green light. All six pairs that still go wrong are a false green together with a broken path. Green needs two separate circuits to agree (low current, and a contact check), and neither is designed. How people behave under stress is not modeled.
 
 ## 3. The time
 
@@ -138,11 +139,11 @@ Three written answers from the organizers say the 30 s covers the discharge, whi
 | | Average, s | Nine in ten under | Tries within 30 s | Average with the Moon factor |
 |---|---|---|---|---|
 | Today, grip to stowed | 33 to 39 | 38 to 46 | 3 to 25% | 48 to 57 |
-| 1. Leave the wand in the cup | 27 to 30 | 30 to 35 | 48 to 88% | 38 to 43 |
-| **2. And draw it through a slit, no flap** | **23 to 27** | **27 to 31** | **81 to 99%** | **33 to 38** |
-| 3. Same, clock starts with the wand in the hand at the mark | 19 to 22 | 22 to 25 | about 100% | 26 to 30 |
+| 1. Leave the wand in the cup | 27 to 31 | 31 to 35 | 40 to 82% | 38 to 44 |
+| **2. And draw it through a slit, no flap** | **24 to 28** | **28 to 32** | **76 to 98%** | **34 to 39** |
+| 3. Same, clock starts with the wand in the hand at the mark | 20 to 22 | 23 to 26 | about 100% | 26 to 30, with 51 to 85% within 30 s |
 
-Each range is two shapes of curve through the same low, likely and high figures (`crew_time.py`). No step is assumed faster because the wand is shorter. The three proposals include the count of five. Halving the resistance as well saves only about 1 s, because the count still holds, so it is not proposed.
+Each range is two shapes of curve through the same low, likely and high figures (`crew_time.py`). No step is assumed faster because the wand is shorter. The three proposals include the count of six. Halving the resistance as well saves only 1 to 2 s, because the count still holds, so it is not proposed.
 
 **So: under 30 s on average on the ground, and not on the Moon if tasks there really take 1.4 to 1.7 times as long, unless the clock starts at the mark.**
 
@@ -166,7 +167,7 @@ The crew then has five motions: draw, push, wait for green, hand on the rail, le
 | That wand now lives outside between walks, holding the dust petals open, and misses the indoor meter check | It sits in the heated cup with its tip covered, and the check push replaces the meter | The concept of operations promises about 2 minutes outside per walk. That line would have to go, and the dust test would have to cover it |
 | Lips leave the wand less covered than a flap | Two overlapping lips | Dust through the slit |
 
-**A failed first try does not fit in 30 s under any of these.** The second try takes 37 to 44 s by itself and 59 to 68 s with the first, on average. Its discharge is still 4 s. We found no way round this: the crew has to notice, pull out, stow, step across, draw and push again.
+**A failed first try does not fit in 30 s under any of these.** The second try takes 38 to 44 s by itself and 60 to 69 s with the first, on average. Its discharge is still 4 s. We found no way round this: the crew has to notice, pull out, stow, step across, draw and push again.
 
 ## To make this the entry
 
