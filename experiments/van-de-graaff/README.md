@@ -40,6 +40,7 @@ These tests are in air, at 24,000 volts or less, on a flat dummy. They do not me
 - [ ] High-voltage lead has read this whole page, agrees with it, and will be in the room. Name and signature: ______________________
 - [ ] The generator's owner and the owner of the room agree to this use. Signature: ______________________
 - [ ] Generator model ______________ Dome diameter ________
+- [ ] Anyone under 18 who will be in the room has a waiver signed by a parent or guardian. Names: ______________________
 - [ ] Room dry, humidity under 50 percent. No fuel, solvent, pool chemicals or gas lines. Room for the 4 foot line on every side.
 - [ ] Outlet ground tested. Switched power strip outside the line.
 - [ ] Every row of the wiring list ticked by the high-voltage lead.
@@ -49,7 +50,7 @@ These tests are in air, at 24,000 volts or less, on a flat dummy. They do not me
 - **Nobody stands in for the suit, holds the wand or touches the dome.** No exceptions, however small the voltage.
 - **24,000 volts is the most to plan for. At 26,000 the switch goes off.** The rig then holds up to 0.075 joule, enough for a hard, painful jolt.
 - **A meter that reads zero does not mean zero volts.** If the holding string falls off the dome, the meter reads zero while the dome climbs until safety gap 1 sparks, near 30,000 volts and 0.1 joule. Without the gaps it could store well over 1 joule.
-- Adults only. Nobody under 18 in the room while the generator is plugged in.
+- Adults do every job. Nobody under 18 is in the room while the generator is plugged in, unless a parent or guardian has signed a waiver. With a waiver they watch from behind the line: they take none of the four roles and touch nothing on the rig.
 - Anyone with a pacemaker or other implant stays out of the room.
 - Tape a line on the floor 4 feet from anything that can be charged. Nobody crosses it until the rig person says "safe".
 - Work everything from behind the line, with dry nylon cord and dry 8 foot PVC pipes. Hold only the last 18 inches of a pipe. Never an aluminum pole.
