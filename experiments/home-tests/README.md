@@ -18,7 +18,7 @@ Four tests that need no high voltage. They measure how people handle the wand, h
 | 1 Handling | Seconds for each step, how often the wand seats first time, flap against slit cover, push and pull force | 60 timed, 15 failed first tries, 20 pulls |
 | 2 Dust | Share of dust that stays on each material compared with bare aluminum, and how much the petals and the flap keep off | 25 squares, 10 wipes, 5 flap pairs, 10 mouth runs |
 | 3 Cold | Resistance, lamp voltage and bending at dry ice temperature, 195 K | 5 resistors for 10 cycles, 5 lamps, 3 samples |
-| 4 Radio | Loss from the bottom of the cup to the glove end of the wand, 2 to 5 GHz, against length of foam | 8 set-ups, 3 times each |
+| 4 Radio | Loss from the bottom of the cup to the glove end of the wand, 2 to 5 GHz, against length and strength of foam | 10 set-ups, 3 times each |
 
 What they do not show: anything in vacuum, a real spark, or temperatures below 195 K.
 
@@ -77,7 +77,8 @@ Part numbers are examples that meet the need. Check stock and price before you o
 | Part | Qty | Note |
 |---|---|---|
 | Round duct with end cap: 5 inch, 4 inch, 3 inch, 24 in long | 1, 2, 1 | Not the cup of test 1. One 4 inch piece is the arm |
-| Absorber foam, carbon-loaded, Eccosorb LS-18 or the nearest grade, 19 mm in total | 24 x 24 in | Thinner sheets may be stacked |
+| Absorber foam, carbon-loaded, Eccosorb LS-18, 1/4 inch thick, 24 x 24 in | 2 | Three layers make the 19 mm lining. A fourth is squeezed in for set-up 10 |
+| PVC pipe, 3 inch schedule 40, solid wall (3.5 inch outside) | 1 ft | Cut 280 mm long: the sleeve that holds the squeezed foam |
 | SMA jack, flange mount, female, solder pin | 5 | One in each end cap, one spare |
 | Copper wire, 1.3 mm (16 AWG), bare | 1 ft | Probes, 25 mm each |
 | SMA cable, good to 6 GHz | 1 m and 3 m | One each |
@@ -230,7 +231,7 @@ The spark sends out radio waves, mostly between 2 and 6 GHz. This test sends a w
 2. **Cups.** Cut the 5, 4 and 3 inch ducts so that each is 370 mm from the inside of the cap to the rim. Tape every seam and the edge of every cap with foil tape. A gap in the tape leaks more signal than the foam lets through.
 3. **Arm.** The second piece of 4 inch duct, 600 mm long, capped at the end that faces the cup.
 4. **Wand.** 648 mm of CPVC pipe. It slides over both probe wires.
-5. **Foam.** Cut the sheet into four strips 70 mm wide, long enough to line the 5 inch duct with the ends meeting. Rolled in place, each makes a ring 70 mm long.
+5. **Foam.** Cut strips 70 mm wide. Roll three layers into the 5 inch duct, each cut so that its ends meet: that is one ring, 70 mm long and 19 mm thick. Make four. The free bore is 89 mm, so the 3 inch pipe should just slide through.
 6. Lay cup and arm on foam blocks on a wooden table, in one straight line, 280 mm from rim to arm. Keep metal, walls and people 1 m away. Put the analyzer behind the arm. The short cable runs through the arm duct to its jack. The long one runs to the cup along the floor. Clip five ferrites on each cable.
 
 ### Run
@@ -249,8 +250,12 @@ The spark sends out radio waves, mostly between 2 and 6 GHz. This test sends a w
 | 6 | 4 inch | none |
 | 7 | 3 inch | none |
 | 8 | 5 inch, no wand | 4 rings |
+| 9 | 5 inch | 4 rings, with the PVC sleeve inside them |
+| 10 | 5 inch | the same, with a fourth layer squeezed in |
 
-4. Measure the foam: two strips 50 mm wide, 100 and 50 mm long, foil clamped on each end, resistance of each end to end. Conductivity in siemens per meter = 0.05 / (width x thickness x (R of the long one - R of the short one)), in meters and ohms. Type it into `radio_model.py` as `sig=` and run it again.
+For set-up 10, wrap all four layers around the sleeve, wrap a sheet of thin plastic film tightly around them, push the roll into the duct, and pull the film out. The foam is now pressed to three quarters of its thickness.
+
+4. Measure the foam: two strips 50 mm wide, 100 and 50 mm long, three layers thick, foil clamped on each end, resistance of each end to end. Then do the same with four layers pressed between two boards to 19 mm. Conductivity in siemens per meter = 0.05 / (width x thickness x (R of the long one - R of the short one)), in meters and ohms. This is the value for steady current. At radio frequencies it can be different, so use it to compare sheets and to see what squeezing does. What the foam does to the pulse is decided by set-ups 5, 9 and 10.
 
 ### Expected
 
@@ -266,6 +271,8 @@ Loss in dB, average over each band. A bigger number means less gets through. All
 | 6. 4 inch, no foam | 38 | 31 | 32 | 47 |
 | 7. 3 inch, no foam | 72 | 46 | 35 | 39 |
 | 8. 5 inch, 4 rings, no wand | 71 | 69 | 76 | 80 |
+| 9. Set-up 5 with the sleeve | 70 | 69 | 75 | 61 |
+| 10. Set-up 9, foam squeezed | 75 | 72 | 79 | 66 |
 
 The foam's conductivity matters most. Set-up 5 with foam of another strength:
 
@@ -275,11 +282,14 @@ The foam's conductivity matters most. Set-up 5 with foam of another strength:
 | 0.2 S/m, the design | 66 | 66 | 76 | 73 |
 | 0.4 S/m | 78 | 76 | 79 | 77 |
 
+Set-up 5 is also the test of the design foam: it must lose at least 60 dB from 2 to 3 GHz. Less means foam under about 0.15 S/m, too weak for the cup.
+
 A reading within 6 dB of the floor counts as "at least". With 90 dB of range below 3 GHz and 70 dB above it, every set-up can be read from 2 to 3 GHz, and set-ups 1, 2, 3, 6 and 7 from 3 to 5 GHz.
 
 **Pass**
 
 - Every reading that is not "at least" is within 6 dB, a factor of 2 in current, of the expected one.
+- Set-up 10 loses at least 2 dB more than set-up 9 in three of the four bands (3 to 5 dB expected). Less than that means squeezing did not raise the conductivity. If it passes, squeezed foam is worth a design change: in the field models it cuts the pulse into the palm to less than half.
 - The lined cup lets through less than the bare 4 inch cup from 2 to 3 GHz, and less than the bare 3 inch cup from 2.5 to 4 GHz. If it does not, a narrow cup does the job without foam.
 
 ## 10. What to send back
