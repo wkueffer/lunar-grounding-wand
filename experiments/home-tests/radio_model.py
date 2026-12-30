@@ -3,13 +3,13 @@ Two capped metal ducts face each other on one axis. Each cap has an SMA jack wit
 Solves Maxwell's equations in time for fields with no angle around the axis (Ez, Er, H). Needs numpy, scipy and clang.
 usage: radio_model.py name=value ...      all lengths in mm
   bore 127 (cup inside)  depth 370  foam 19.1 (0 = bare)  sig 0.2 (S/m)  er 1.55  bare 90 (unlined length behind the rim)
-  sleeve 0 (wall of a plastic pipe inside the foam, permittivity 3)
+  sleeve 0 (wall of a plastic pipe inside the foam, permittivity 3)  spacer 0 (plain foam between the metal and the absorber, permittivity 1.05)
   gap 280 (rim to arm)  arm 102 (arm duct outside)  armlen 600  pin 25  pipe 1 (0 = no wand)  per 3.2 (pipe permittivity)  seal 1
   cell 2  ns 40  out file.npz
 Prints the ratio of voltage out of the arm jack to voltage into the cup jack, in dB, by band."""
 import sys, math, os, subprocess, tempfile, ctypes, time, json
 import numpy as np
-P = dict(bore=127., depth=370., foam=19.1, sig=.2, er=1.55, bare=90., sleeve=0., gap=280., arm=102., armlen=600., pin=25., pipe=1., per=3.2, cell=2., ns=40., out='')
+P = dict(bore=127., depth=370., foam=19.1, sig=.2, er=1.55, bare=90., sleeve=0., spacer=0., gap=280., arm=102., armlen=600., pin=25., pipe=1., per=3.2, cell=2., ns=40., out='')
 for a in sys.argv[1:]:
     k, v = a.split('='); P[k] = v if k == 'out' else float(v)
 E0, M0, C = 8.8541878e-12, 4e-7*math.pi, 299792458.
@@ -54,14 +54,15 @@ def main():
     zc, zr, za = 0., D, D+m('gap')             # cup floor, rim, arm face; coax runs 20 mm behind each face
     CX = .02; zmin, zmax = -.45, za+m('armlen')+.35; rmax = .62
     fr = [A, B]
-    r = grid([0, A, B, Xi, X, R1-m('foam')-m('sleeve'), R1-m('foam'), R1, R1+W, Ra-W, Ra, .35, rmax], lambda s: np.minimum(np.where(s < B, .24e-3, .24e-3+.15*(s-B)), cell))
+    r = grid([0, A, B, Xi, X, R1-m('spacer')-m('foam')-m('sleeve'), R1-m('spacer')-m('foam'), R1-m('spacer'), R1, R1+W, Ra-W, Ra, .35, rmax], lambda s: np.minimum(np.where(s < B, .24e-3, .24e-3+.15*(s-B)), cell))
     near = [zc, za, zc+m('pin'), za-m('pin')]
     z = grid([zmin, zmin+.3, -CX, zc-W, zc, zc+m('pin'), D-m('bare'), zr, za-m('pin'), za, za+W, za+CX, za+m('armlen'), zmax-.3, zmax],
              lambda s: np.minimum(cell, np.min([.4e-3+.15*abs(s-q) for q in near], axis=0)))
     nr, nz = len(r)-1, len(z)-1; dr, dz = np.diff(r), np.diff(z); rc, zm = .5*(r[1:]+r[:-1]), .5*(z[1:]+z[:-1]); G, Z = np.meshgrid(rc, zm, indexing='ij')
     eps, sig, met = np.full(G.shape, E0), np.zeros(G.shape), np.zeros(G.shape, bool)
     if P['foam']:
-        q = (G > R1-m('foam')) & (G < R1) & (Z > 0) & (Z < D-m('bare')); eps[q] = P['er']*E0; sig[q] = P['sig']
+        q = (G > R1-m('spacer')-m('foam')) & (G < R1-m('spacer')) & (Z > 0) & (Z < D-m('bare')); eps[q] = P['er']*E0; sig[q] = P['sig']
+        q = (G > R1-m('spacer')) & (G < R1) & (Z > 0) & (Z < D-m('bare')); eps[q] = 1.05*E0
     if P['sleeve']:
         q = (G > R1-m('foam')-m('sleeve')) & (G < R1-m('foam')) & (Z > .5e-3) & (Z < D-m('bare')); eps[q] = 3*E0
     if P['pipe']:

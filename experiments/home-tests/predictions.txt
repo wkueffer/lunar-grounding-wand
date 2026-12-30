@@ -1,12 +1,15 @@
-Expected signal at the arm for 1 unit sent into the cup, dB, averaged over each band. Calculated, not measured. Foam 19.1 mm, 0.2 S/m, permittivity 1.55; squeezed to 3/4 of its thickness, 0.267 S/m and 1.73 (assumed to follow the density).
+Expected signal at the arm for 1 unit sent into the cup, dB, averaged over each band. Calculated, not measured. Foam 19.1 mm, 0.2 S/m, permittivity 1.55; squeezed to 3/4 of its thickness, 0.267 S/m and 1.73 (assumed to follow the density). Thin sheet 3.2 mm, 2.3 S/m and 7.9, worked out from the maker's table for LS-24 at 3 GHz.
 Bands, GHz: 1-1.5  1.5-2  2-2.5  2.5-3  3-4  4-5  5-6
-bare     | 1. 5 inch, no foam               |   -93.9   -43.0   -32.9   -29.5   -34.8   -38.7   -50.8
-foam70   | 2. 5 inch, 1 ring                |  -101.0   -50.5   -40.9   -39.6   -46.5   -49.1   -54.8
-foam140  | 3. 5 inch, 2 rings               |  -103.2   -58.5   -49.2   -49.1   -59.5   -58.2   -64.6
-foam210  | 4. 5 inch, 3 rings               |  -104.2   -66.9   -57.5   -58.2   -68.9   -68.1   -63.3
-foam280  | 5. 5 inch, 4 rings               |  -104.3   -74.2   -66.1   -66.0   -75.5   -72.7   -68.1
-duct4    | 6. 4 inch, no foam               |   -91.2   -85.5   -37.5   -31.4   -32.5   -47.1   -43.4
-duct3    | 7. 3 inch, no foam               |   -86.0   -86.7   -72.1   -45.6   -35.3   -39.2   -56.6
-nowand   | 8. 5 inch, 4 rings, no wand      |  -104.9   -79.6   -70.6   -68.8   -76.5   -79.6   -74.8
-sleeve   | 9. Set-up 5 with the sleeve      |  -104.4   -81.8   -70.4   -69.1   -75.2   -60.9   -69.7
-squeezed | 10. Set-up 9, foam squeezed      |  -104.2   -91.2   -74.5   -72.0   -79.4   -65.9   -73.9
+bare      | 1. 5 inch, no foam                 |   -93.9   -43.0   -32.9   -29.5   -34.8   -38.7   -50.8
+foam70    | 2. 5 inch, 1 ring                  |  -101.0   -50.5   -40.9   -39.6   -46.5   -49.1   -54.8
+foam140   | 3. 5 inch, 2 rings                 |  -103.2   -58.5   -49.2   -49.1   -59.5   -58.2   -64.6
+foam210   | 4. 5 inch, 3 rings                 |  -104.2   -66.9   -57.5   -58.2   -68.9   -68.1   -63.3
+foam280   | 5. 5 inch, 4 rings                 |  -104.3   -74.2   -66.1   -66.0   -75.5   -72.7   -68.1
+duct4     | 6. 4 inch, no foam                 |   -91.2   -85.5   -37.5   -31.4   -32.5   -47.1   -43.4
+duct3     | 7. 3 inch, no foam                 |   -86.0   -86.7   -72.1   -45.6   -35.3   -39.2   -56.6
+nowand    | 8. 5 inch, 4 rings, no wand        |  -104.9   -79.6   -70.6   -68.8   -76.5   -79.6   -74.8
+sleeve    | 9. Set-up 5 with the sleeve        |  -104.4   -81.8   -70.4   -69.1   -75.2   -60.9   -69.7
+squeezed  | 10. Set-up 9, foam squeezed        |  -104.2   -91.2   -74.5   -72.0   -79.4   -65.9   -73.9
+wall      | 11. Thin strong sheet on the wall  |   -79.8   -45.7   -35.9   -32.8   -40.6   -51.4   -61.3
+off       | 12. Same sheet, 16 mm off the wall |  -103.5   -75.1   -60.1   -55.5   -51.9   -57.2   -69.0
+offnowand | 13. Set-up 12, no wand             |  -104.4   -79.4   -61.3   -57.2   -53.6   -58.2   -70.0

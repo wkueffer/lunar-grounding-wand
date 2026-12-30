@@ -45,8 +45,11 @@ s = sheet('3 Lamps', 'Test 3B. Neon lamps', ['Lamp', 'Lights, warm and light, V'
 s = sheet('3 Bending', 'Test 3C. 32 bends in the cold', ['Sample', 'Cracked? yes / no', 'Warm before, ohms', 'Cold, ohms', 'Warm after, ohms', 'Check'], [['PTFE film', None, '', '', '', '=IF(B#="","",IF(B#="no","PASS","FAIL"))'], ['Polyimide film', None, '', '', '', '=IF(B#="","",IF(B#="no","PASS","FAIL"))'], ['Spark plug wire', None, None, None, None, '=IF(OR(B#="",COUNT(C#,E#)<2),"",IF(AND(B#="no",ABS(E#/C#-1)<=0.1),"PASS","FAIL"))']])
 from predict import table, BANDS, SETUPS
 P = table(); keep = [i for i, b in enumerate(BANDS) if b in ((2, 2.5), (2.5, 3), (3, 4), (4, 5))]
-rows = [[n, f'{BANDS[i][0]:g} to {BANDS[i][1]:g}', None, None, None, None, num('D#,E#,F#', '(D#+E#+F#)/3'), round(P[k][i], 1), num('C#,D#,E#,F#', 'IF(G#<C#+6,"at least",IF(ABS(G#-H#)<=6,"PASS","FAIL"))')] for k, n in SETUPS for i in keep]
-s = sheet('4 Radio', 'Test 4. Signal at the arm, dB. Average of each band, as negative numbers', ['Set-up', 'Band, GHz', 'Floor, dB', 'Trace 1', 'Trace 2', 'Trace 3', 'Average', 'Expected', 'Within 6 dB'], rows, 30)
+rows = [[n, f'{BANDS[i][0]:g} to {BANDS[i][1]:g}', None, None, None, None, num('D#,E#,F#', '(D#+E#+F#)/3'), round(P[k][i], 1), num('C#,D#,E#,F#', 'IF(G#<C#+6,"at least",IF(ABS(G#-H#)<=' + ('10' if k in ('wall', 'off', 'offnowand') else '6') + ',"PASS","FAIL"))')] for k, n in SETUPS for i in keep]
+s = sheet('4 Radio', 'Test 4. Signal at the arm, dB. Average of each band, as negative numbers', ['Set-up', 'Band, GHz', 'Floor, dB', 'Trace 1', 'Trace 2', 'Trace 3', 'Average', 'Expected', 'Within 6 dB (10 for 11 to 13)'], rows, 30)
+at = lambda k, b: 4 + [q for q, _ in SETUPS].index(k)*len(keep) + b      # the row of set-up k, band b, on sheet 4 Radio
+s = sheet('4 Stage A', 'Test 4. How much more the thin sheet takes away when it is held off the metal', ['Band, GHz', 'Set-up 11, dB', 'Set-up 12, dB', 'Difference, dB', 'At least 12 dB'],
+          [[f'{BANDS[keep[b]][0]:g} to {BANDS[keep[b]][1]:g}', f"='4 Radio'!G{at('wall', b)}", f"='4 Radio'!G{at('off', b)}", num('B#,C#', 'B#-C#'), num('B#,C#', 'IF(D#>=12,"PASS","FAIL")')] for b in (0, 1)], 16)
 s = sheet('4 Foam', 'Test 4. Foam strips, 50 mm wide', ['Strip pair', 'Thickness, mm', '100 mm strip, ohms', '50 mm strip, ohms', 'Conductivity, S/m'], [[k, None, None, None, num('B#,C#,D#', '1000/(B#*(C#-D#))')] for k in (1, 2, 3)], 12)
 W.save(HERE + '/data-log.xlsx')
 if __name__ == '__main__':
@@ -65,7 +68,7 @@ if __name__ == '__main__':
         for r in range(4, 39): cold = w['3 Resistors'][f'B{r}'].value.endswith('cold'); put('3 Resistors', r, dict(C=9., D=9*10/(10+100*((1.2 if bad else 1.03) if cold else 1.03 if bad and (r-4) % 7 else 1))))
         for r in (4, 5, 6): put('3 Bending', r, dict(B='yes' if bad else 'no'))
         put('3 Bending', 6, dict(C=15000, D=14000, E=15100))
-        for r in range(4, 4+len(rows)): e = w['4 Radio'][f'H{r}'].value+(-9 if bad else 2); put('4 Radio', r, dict(C=-120, D=e, E=e, F=e))
+        for r in range(4, 4+len(rows)): e = w['4 Radio'][f'H{r}'].value+((12 if '12.' in w['4 Radio'][f'A{r}'].value else -12) if bad else 2); put('4 Radio', r, dict(C=-120, D=e, E=e, F=e))
         put('4 Foam', 4, dict(B=19.1, C=524, D=262)); w.save(t); r = cw.Book(t).all(); return {k: v for k, v in r.items() if v in ('PASS', 'FAIL', 'CHECK')}, r
     good, v = fill(False); poor, _ = fill(True); empty = cw.Book(HERE + '/data-log.xlsx').all()
     print('good readings:', len(good), 'verdicts, not PASS:', {k: q for k, q in good.items() if q != 'PASS'}); print('bad readings: PASS left:', [k for k, q in poor.items() if q == 'PASS']); print('blank log shows a verdict:', [k for k, q in empty.items() if q in ('PASS', 'FAIL', 'CHECK')])
