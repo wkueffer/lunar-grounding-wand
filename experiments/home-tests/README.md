@@ -77,9 +77,10 @@ Part numbers are examples that meet the need. Check stock and price before you o
 | Part | Qty | Note |
 |---|---|---|
 | Round duct with end cap: 5 inch, 4 inch, 3 inch, 24 in long | 1, 2, 1 | Not the cup of test 1. One 4 inch piece is the arm |
-| **Stage A.** Absorber foam, carbon-loaded, Eccosorb LS-24, 1/8 inch thick, 24 x 24 in | 1 | A strong foam, sold from stock. Too strong for the cup itself: it tests the calculation |
+| **Stage A.** Absorber foam, carbon-loaded, Eccosorb LS-24, 1/8 inch thick, 24 x 24 in | 1 | A strong foam, sold from stock. Too strong for the cup itself: it is here to test the calculation |
 | **Stage A.** Plain upholstery foam, 16 mm (5/8 in) thick in all | 24 x 24 in | White or yellow. Not black or pink antistatic foam, which conducts |
-| **Stage B.** Absorber foam, Eccosorb LS-18, 1/4 inch thick, 24 x 24 in | 2 | The design foam. Three layers make the 19 mm lining. A fourth is squeezed in for set-up 10. Often not in stock: on December 30, 2026 one large distributor quoted eight weeks and a minimum of seven sheets |
+| **Stage B.** Absorber foam, Eccosorb LS-18, 3/4 inch thick, 24 x 24 in | 1 | The design foam, enough for every set-up but number 10. On December 30, 2026 no seller we checked had any LS-18 in stock. Quotes ran from three to eight weeks |
+| **Stage B.** The same foam, 1/4 inch thick, 24 x 24 in | 1 | The extra layer for set-up 10 only. Sellers asked for five to seven sheets at a time: leave out set-up 10 if that is too much |
 | **Stage B.** PVC pipe, 3 inch schedule 40, solid wall (3.5 inch outside) | 1 ft | Cut 280 mm long: the sleeve that holds the squeezed foam |
 | SMA jack, flange mount, female, solder pin | 5 | One in each end cap, one spare |
 | Copper wire, 1.3 mm (16 AWG), bare | 1 ft | Probes, 25 mm each |
@@ -111,7 +112,7 @@ PLA, which is about as stiff as the flight plastic. Three walls, 20 percent fill
 | Milligram scale, 50 g | Dust | 500 to 1,000 mg put on, 20 to 500 mg left | **1 mg.** The finest reading of test 2 |
 | Multimeter, 10 megohm input | Resistor, 9 volts through it | 0.82 V | 0.001 V steps |
 | Same | Lamp voltage | 50 to 105 V | 0.1 V steps |
-| Thermometer with a wire probe | Dry ice pack | 195 K (-78 C) | Reads to -80 C or lower, 2 degrees |
+| Thermometer with a wire probe | Dry ice pack | 195 K (-78 C) | Reads to -80 C or lower, 2 degrees. Many probes stop at -75 C: check the rating |
 | Network analyzer, two ports, stage A | Loss | 29 to 62 dB, 2 to 3 GHz | **70 dB of range to 3 GHz** |
 | Same, with a 20 dB amplifier, stage B | Loss | 29 to 80 dB, 2 to 5 GHz | 90 dB of range to 3 GHz, 70 dB to 6 GHz, amplifier included |
 | Humidity meter | Room, tests 2 and 3 | Under 50 percent | 5 percent |
@@ -226,7 +227,7 @@ Share removed = (loaded - after) / (loaded - clean).
 
 The spark sends out radio waves, mostly between 2 and 6 GHz. This test sends a weak signal of the same kind from the bottom of the cup and measures how much reaches the glove end of the wand.
 
-It checks the program that the design rests on, not the spark itself. **Stage A** uses a thin, strong foam that is sold from stock. The program says that one sheet of it does almost nothing when it lies on the metal, and takes away 20 dB more, ten times in current, when plain foam holds it 16 mm off the metal. **Stage B** repeats the test with the design foam when it arrives.
+It checks how a conducting foam lining takes energy out of these waves. The design rests on that, and both of its pulse programs work it out the same way. `radio_model.py` is a separate program for this rig, with the same physics. It does not test a spark. **Stage A** uses a thin, strong foam that is sold from stock. The model says that one sheet of it does almost nothing when it lies on the metal, and takes away 20 dB more, ten times in current, when plain foam holds it 16 mm off the metal. **Stage B** repeats the test with the design foam when it arrives.
 
 ![Radio test](fig/radio.svg)
 
@@ -237,7 +238,7 @@ It checks the program that the design rests on, not the spark itself. **Stage A*
 3. **Arm.** The second piece of 4 inch duct, 600 mm long, capped at the end that faces the cup.
 4. **Wand.** 648 mm of CPVC pipe. It slides over both probe wires.
 5. **Stage A foam.** Cut four strips of the thin absorber 70 mm wide and 399 mm long, and line the 5 inch duct with them, from the cap to 90 mm behind the rim, ends meeting. Then line the inside of that with the 16 mm plain foam. Cut the plain foam 399 mm long too and squeeze it in. That is set-up 11: run it first. For set-up 12 swap them: plain foam on the metal, then the absorber inside it, trimmed to about 300 mm so that its ends just meet. Set-up 1 has the plain foam alone, which should change nothing.
-6. **Stage B foam.** Cut strips 70 mm wide. Roll three layers into the 5 inch duct, each cut so that its ends meet: that is one ring, 70 mm long and 19 mm thick. Make four. The free bore is 89 mm, so the 3 inch pipe should just slide through.
+6. **Stage B foam.** Cut four strips 70 mm wide from the 3/4 inch sheet and roll each into the 5 inch duct, cut so that its ends meet: that is one ring, 70 mm long and 19 mm thick. Three layers of 1/4 inch do as well. The free bore is 89 mm, so the 3 inch pipe should just slide through.
 7. Lay cup and arm on foam blocks on a wooden table, in one straight line, 280 mm from rim to arm. Keep metal, walls and people 1 m away. Put the analyzer behind the arm. The short cable runs through the arm duct to its jack. The long one runs to the cup along the floor. Clip five ferrites on each cable.
 
 ### Run
@@ -262,9 +263,9 @@ It checks the program that the design rests on, not the spark itself. **Stage A*
 | B | 9 | 5 inch | 4 rings, with the PVC sleeve inside them |
 | B | 10 | 5 inch | the same, with a fourth layer squeezed in |
 
-For set-up 10, wrap all four layers around the sleeve, wrap a sheet of thin plastic film tightly around them, push the roll into the duct, and pull the film out. The foam is now pressed to three quarters of its thickness.
+For set-up 10, wrap the 1/4 inch layer and then the four rings around the sleeve, wrap a sheet of thin plastic film tightly around them, push the roll into the duct, and pull the film out. The foam is now pressed to three quarters of its thickness.
 
-4. Measure the foam: two strips 50 mm wide, 100 and 50 mm long, foil clamped on each end, resistance of each end to end. Stage A: one layer thick. Stage B: three layers thick, then four layers pressed between two boards to 19 mm. Conductivity in siemens per meter = 0.05 / (width x thickness x (R of the long one - R of the short one)), in meters and ohms. This is the value for steady current. At radio frequencies it can be different, so use it to compare sheets and to see what squeezing does. What the foam does to the waves is decided by the set-ups.
+4. Measure the foam: two strips 50 mm wide, 100 and 50 mm long, foil clamped on each end, resistance of each end to end. Stage A: one layer thick. Stage B: the 3/4 inch foam, then the same with the 1/4 inch layer added and pressed between two boards to 19 mm. Conductivity in siemens per meter = 0.05 / (width x thickness x (R of the long one - R of the short one)), in meters and ohms. This is the value for steady current. At radio frequencies it can be different, so use it to compare sheets and to see what squeezing does. What the foam does to the waves is decided by the set-ups.
 
 ### Expected
 
@@ -286,7 +287,7 @@ Loss in dB, average over each band. A bigger number means less gets through. All
 | **12. Same sheet, 16 mm off the metal** | **60** | **55** | 52 | 57 |
 | 13. Set-up 12, no wand | 61 | 57 | 54 | 58 |
 
-For the thin sheet we took 2.3 S/m and a permittivity of 7.9, worked out from the maker's table. With 1.2 S/m and 5, or 3.5 and 10, the difference between set-ups 12 and 11 is still 15 to 25 dB from 2 to 3 GHz.
+For the thin sheet we took 2.3 S/m and a permittivity of 7.9, worked back from the maker's printed table: 11 dB/cm and a relative impedance of 0.25 at 3 GHz ([Laird, RFP-DS-LS 070116](https://www.laird.com/sites/default/files/2021-01/RFP-DS-LS%2018062020.pdf), page 1). With 1.2 S/m and 5, or 3.5 and 10, the difference between set-ups 12 and 11 is still 15 to 25 dB from 2 to 3 GHz.
 
 The design foam's conductivity matters most. Set-up 5 with foam of another strength:
 
@@ -296,7 +297,7 @@ The design foam's conductivity matters most. Set-up 5 with foam of another stren
 | 0.2 S/m, the design | 66 | 66 | 76 | 73 |
 | 0.4 S/m | 78 | 76 | 79 | 77 |
 
-The maker's two sets of figures disagree. Its printed table gives about 0.26 S/m for LS-18 and 0.37 for LS-20. Its older curves give about 0.2 for LS-18, and a permittivity near 3 for LS-20, which would rule LS-20 out. That is why the foam has to be measured.
+The maker's two sets of figures disagree. Its printed table, worked back the same way, gives about 0.26 S/m for LS-18 and 0.37 for LS-20, and an impossible value for LS-22. Its older curves give about 0.2 for LS-18, and a permittivity near 3 for LS-20, which would rule LS-20 out. That is why the foam has to be measured.
 
 Set-up 5 is also the test of the design foam: it must lose at least 60 dB from 2 to 3 GHz. Less means foam under about 0.15 S/m, too weak for the cup.
 
@@ -304,7 +305,7 @@ A reading within 6 dB of the floor counts as "at least". With 70 dB of range to 
 
 **Pass**
 
-- **Stage A: set-up 12 loses at least 12 dB more than set-up 11 from 2 to 3 GHz.** Less means the program is wrong about how a lining absorbs, and every first-pulse figure in the entry is in doubt.
+- **Stage A: set-up 12 loses at least 12 dB more than set-up 11 from 2 to 3 GHz.** If it is less, look for a leak first: tape every seam again, repeat the floor and set-up 13. If the result stands, we have the lining wrong, and every first-pulse figure in the entry is in doubt.
 - Every reading that is not "at least" is within 6 dB, a factor of 2 in current, of the expected one. For set-ups 11 to 13, within 10 dB, because the sheet's own properties are less well known.
 - Set-up 10 loses at least 2 dB more than set-up 9 in three of the four bands (3 to 5 dB expected). Less than that means squeezing did not raise the conductivity. If it passes, squeezed foam is worth a design change: in the field models it cuts the pulse into the palm to less than half.
 - The lined cup lets through less than the bare 4 inch cup from 2 to 3 GHz, and less than the bare 3 inch cup from 2.5 to 4 GHz. If it does not, a narrow cup does the job without foam.

@@ -9,7 +9,7 @@ def table():
     return {l.split('|')[0].strip(): [float(x) for x in l.split('|')[2].split()] for l in open(F) if l.count('|') == 2 and l.split('|')[0].strip() in ARGS}
 def write(res):
     with open(F, 'w') as f:
-        f.write('Expected signal at the arm for 1 unit sent into the cup, dB, averaged over each band. Calculated, not measured. Foam 19.1 mm, 0.2 S/m, permittivity 1.55; squeezed to 3/4 of its thickness, 0.267 S/m and 1.73 (assumed to follow the density). Thin sheet 3.2 mm, 2.3 S/m and 7.9, worked out from the maker\'s table for LS-24 at 3 GHz.\n')
+        f.write('Expected signal at the arm for 1 unit sent into the cup, dB, averaged over each band. Calculated, not measured. Foam 19.1 mm, 0.2 S/m, permittivity 1.55; squeezed to 3/4 of its thickness, 0.267 S/m and 1.73 (assumed to follow the density). Thin sheet 3.2 mm, 2.3 S/m and 7.9, worked back from the maker\'s printed table for LS-24 at 3 GHz (11 dB/cm, relative impedance 0.25).\n')
         f.write('Bands, GHz: ' + '  '.join(f'{a:g}-{b:g}' for a, b in BANDS) + '\n'); [f.write(f'{k:9s} | {n:34s} | ' + ' '.join(f'{x:7.1f}' for x in res[k]) + '\n') for k, n in SETUPS]
 if __name__ == '__main__':
     def go(k): return k, json.loads(subprocess.run([sys.executable, H + '/radio_model.py', 'cell=3', 'ns=20', *ARGS[k].split(), *sys.argv[1:]], capture_output=True, text=True, check=True).stdout)['s21_dB']
