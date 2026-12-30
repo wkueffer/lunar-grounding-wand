@@ -50,6 +50,10 @@ cd package-src/code/circuit
 python3 -c "from drain_split import sim; r=sim(CS=400e-12, Ip=28e-9); print(r['t100'], 's to 100 V,', r['flashes'], 'flashes')"
 ```
 
+**The green light and the voltmeter.** `package-src/code/light-and-meter/` has the schematics, the parts and a simulation of both at once. `python3 sim.py normal` there runs one case in under a minute. Neither circuit is built, so a bench version would be a good project to take on.
+
+**What plasma and sunlight do.** `zsh package-src/code/charge-balance/run.sh` works out where a suit settles in NASA's lunar plasma environments, and how much sunlit metal the lander needs. It takes about two minutes.
+
 **The first pulse.** Two field programs, written separately, solve the same shape. Sizes and materials are environment variables. One run on the coarsest grid takes a minute or two:
 
 ```sh
@@ -57,7 +61,7 @@ cd package-src/code/first-jolt
 WAND=.65 DEPTH=.37 POSTL=238 LEADR=16e3 TIPER=1.7 POSTN=74 POSTNER=1.7 RODER=20 POSTER=20 TIPLEN=200 python3 jolt_solver2.py 0.5 1 1 .1 fixed 0.5 70
 ```
 
-`runs_A.sh` and `runs_B.sh` repeat every run in the entry, and `runs_law.sh` repeats the runs with a gloved hand and with the published spark law (`law_table.py` prints the saved ones). Follow every run for at least 70 ns, because the pulse peaks near 30 ns. Better still, build the case in a field program of your own and tell us what you get.
+`runs_A.sh` and `runs_B.sh` repeat every run in the entry, `runs_law.sh` repeats the runs with a gloved hand and with the published spark law (`law_table.py` prints the saved ones), and `runs_foam.sh` changes the foam (`foam_table.py`). Follow every run for at least 70 ns, because the pulse peaks near 30 ns. Better still, build the case in a field program of your own and tell us what you get.
 
 **Tests on real parts.** The [experiments page](https://centradiant.space/lunar/grounding/experiments) has steps, pass lines and safety limits, and `cad/out/test-log.xlsx` has blank tables. The [Van de Graaff test](experiments/van-de-graaff) is written out in full, ready to build. Read the safety part of [`CONTRIBUTING.md`](CONTRIBUTING.md) first: high voltage kills.
 

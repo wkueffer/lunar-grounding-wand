@@ -2,6 +2,20 @@
 
 The newest version is what `submission/` holds and what [centradiant.space/lunar/grounding](https://centradiant.space/lunar/grounding) shows. The entry closes January 15, 2027, and may change until then.
 
+## 2026-12-30, revision 5, corrected
+
+No size and no crew step changes. We found errors in our own text and one property that decides the result. [`rev5-spec.md`](rev5-spec.md) section 4 has the tables.
+
+- **The foam now has limits: 0.2 to 0.6 S/m, with a permittivity of 2 or less.** Both field programs agree that the lining's conductivity sets the margin. The declared 0.24 mA into the palm becomes 0.7 to 1.0 at half our conductivity and under 0.1 at 0.3 to 0.4 S/m. The nearest lighter stock grade gives 1.1 mA, over the limit.
+- **If a vacuum spark reads over the limit, stronger foam is now the first change, not a longer tip.** Squeezing the same foam by a quarter should be enough to cut the palm current to less than half for our assumed spark. It is an option, not part of this version, and nobody has measured it.
+- **The peak with no averaging is now stated: 2.6 to 3.8 mA into the palm, over 1 mA for about 1 ns in all.** The declared 0.24 mA is still the 1 ns average.
+- **Plasma figures corrected.** We had held the plasma current constant. A suit that goes negative repels electrons. In shade a 2 square meter suit settles at up to 420 V, not 450, and at 100 to 210 V in average conditions, not 95 to 410. With 12 square meters it can be 1,550 V. "19 s in wake plasma" is now up to 13 s, and "4 to 23 kV back in 30 s" is 0.6 to 10 kV.
+- **New risk, R23: the lander has to shed the drained charge.** It needs 2 to 11 square meters of bare metal facing the Sun. In full shade it would swing 16 to 33 kV negative, a danger to a second person who touches it.
+- Wear is now estimated: under 0.06 mm at the latch and petal edges after 32 insertions. We looked for published dust adhesion figures for our materials and found none.
+- **The green light and the voltmeter in the grip now exist on paper**: schematics, parts and a simulation of both at once. Neither is built. Neither gave a wrong signal in any simulated break or early lift, as long as what stays on the wand holds under 120 pF. At 150 pF or more, one break fools both. A torn suit conductor could do that, and it is now listed under R21. The voltmeter shows HIGH, LOW or NO PATH, not kilovolts.
+- Each astronaut wears about 2.1 kg, not 1.9: the voltmeters were left out of that figure. They were already in the total.
+- New programs and saved runs: `code/charge-balance/`, `code/light-and-meter/`, `first-jolt/runs_foam.sh`, `results/foam/`. The electrical workbook has two new sheets, foam and charge balance.
+
 ## 2026-12-29, revision 5
 
 A shorter wand, a simpler rule for the crew, and a second way to know the suit is drained. [`rev5-spec.md`](rev5-spec.md) lists every size.

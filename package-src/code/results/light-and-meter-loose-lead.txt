@@ -1,0 +1,4 @@
+core, mm | flat on lander metal | wrapped in lander metal, full length | flat on the suit | wrapped in the suit     (pF, all with the wand end)
+       2 |                   74 |                                   95 |               59 |           69
+       3 |                   85 |                                  114 |               65 |           78
+       4 |                   95 |                                  134 |               70 |           87

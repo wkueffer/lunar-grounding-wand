@@ -1,0 +1,348 @@
+
+===== check =====
+A. Entry currents at 2 m2 (nA): electrons minus ions at zero potential
+lobes mean: e 74, e-th 70, e-ram/4 72, e-flux 63 | 95%: e 102, e-th 96, e-ram/4 96, e-flux 81 | 99.7%: e 90, e-th 85, e-ram/4 86, e-flux 73 | max: e 104, e-th 98, e-ram/4 99, e-flux 86
+sheet mean: e 144, e-th 137, e-ram/4 143, e-flux 137 | 95%: e 124, e-th 117, e-ram/4 120, e-flux 110 | 99.7%: e 115, e-th 109, e-ram/4 111, e-flux 98 | max: e 163, e-th 157, e-ram/4 157, e-flux 139
+sheath-day mean: e 2161, e-th 2063, e-ram/4 1936, e-flux 1263 | 95%: e 2666, e-th 2527, e-ram/4 2360, e-flux 1441 | 99.7%: e 93, e-th 88, e-ram/4 87, e-flux 67 | max: e 152, e-th 146, e-ram/4 145, e-flux 123
+sheath-wake mean: e 72, e-th 68, e-ram/4 72, e-flux 72 | 95%: e 26, e-th 24, e-ram/4 26, e-flux 26 | 99.7%: e 53, e-th 50, e-ram/4 53, e-flux 53 | max: e 67, e-th 63, e-ram/4 67, e-flux 67
+sw-day mean: e 1067, e-th 1047, e-ram/4 865, e-flux 259 | 95%: e 3315, e-th 3226, e-ram/4 2533, e-flux 188 | 99.7%: e 12480, e-th 12140, e-ram/4 10345, e-flux 3939 | max: e 39713, e-th 38749, e-ram/4 35619, e-flux 23340
+sw-term mean: e 107, e-th 105, e-ram/4 86, e-flux 26 | 95%: e 332, e-th 323, e-ram/4 253, e-flux 19 | 99.7%: e 1248, e-th 1214, e-ram/4 1034, e-flux 394 | max: e 3971, e-th 3875, e-ram/4 3562, e-flux 2334
+sw-wake mean: e 30, e-th 28, e-ram/4 30, e-flux 30 | 95%: e 19, e-th 18, e-ram/4 19, e-flux 19 | 99.7%: e 37, e-th 34, e-ram/4 37, e-flux 37 | max: e 26, e-th 23, e-ram/4 26, e-flux 26
+
+B. Debye length, m (electrons)
+lobes {'mean': 115.2, '95%': 242.8, '99.7%': 551.3, 'max': 934.7}
+sheet {'mean': 194.1, '95%': 470.2, '99.7%': 881.5, 'max': 2022.3}
+sheath-day {'mean': 10.2, '95%': 12.8, '99.7%': 276.6, 'max': 1009.0}
+sheath-wake {'mean': 120.6, '95%': 327.4, '99.7%': 817.5, 'max': 1039.1}
+sw-day {'mean': 10.1, '95%': 7.9, '99.7%': 5.9, 'max': 10.3}
+sw-term {'mean': 31.8, '95%': 25.0, '99.7%': 18.8, 'max': 32.5}
+sw-wake {'mean': 213.1, '95%': 422.9, '99.7%': 514.1, 'max': 1016.5}
+photoelectron layer 1.1
+
+C. Isolated shaded surface (flat), floating potential V, without / with secondary emission; DSNE Table 3.4.3-2 value
+  lobes       -129     -53   table -100
+  sheet       -450       1   table -1000
+  sw-term      -18     -14   table -200
+  sw-wake     -241     -29   table -100
+  sw-day       -18     -14   table -500
+  HDBK-4002B Table 12, 1 AU solar wind: shaded [-21.3, -20.9, -17.2, -16.9] table -22.6
+  same, sunlit with 20 uA/m2 on a quarter of the area: 5.3 table +7.5 (2 eV photoelectrons give a few V)
+
+D. Circuit check: settled |V| at constant current (entry values 95, 240, 410, 450)
+[(28, 95), (70, 238), (137, 407), (155, 449)]
+
+E. Jackson conducting suit: 12 m2, 100 pF, 136 V per step every 2 s, leeward ion current 0.04 nA/m2
+  current 0.5 nA: after 30 s -1896 V   (paper: below -2 kV inside the crater; quick return topside)
+  current 480.0 nA: after 30 s 0 V   (paper: below -2 kV inside the crater; quick return topside)
+
+===== suit floor =====
+TABLE 1. Settled |V| suit below lander, wand seated (V). Negative = suit above lander.
+const = entry method (electrons minus ions at zero potential x area, through the entry circuit model)
+curve = same circuit, current depends on suit potential; range over secondary emission off/on, flat/orbit collection (and depth 1 or 0.01 in wake)
+row                 A    const | shade, lander +100 |    shade, lander 0 |  sunlit suit, +100 |      sunlit, 0 | isolated shaded suit, vs plasma
+lobes mean          2      236 |          99 to 127 |           18 to 58 |          98 to 103 |    -1.8 to 3.1 |                    -129 to -48
+lobes mean         12     1078 |         116 to 180 |           36 to 97 |          98 to 103 |    -1.8 to 3.1 |                    -129 to -48
+lobes 95%           2      303 |          98 to 181 |       -0.91 to 128 |          98 to 103 |    -1.8 to 3.1 |                   -408 to 0.92
+lobes 95%          12     1432 |          99 to 325 |       -0.92 to 255 |          98 to 103 |    -1.8 to 3.1 |                   -408 to 0.92
+lobes 99.7%         2      274 |          98 to 214 |       -0.93 to 180 |          98 to 103 |    -1.8 to 3.1 |                  -1141 to 0.94
+lobes 99.7%        12     1280 |          99 to 502 |       -0.94 to 448 |          98 to 103 |    -1.8 to 3.1 |                  -1141 to 0.94
+lobes max           2      309 |          99 to 265 |      -0.021 to 246 |          98 to 103 |    -1.8 to 3.1 |                 -2517 to 0.021
+lobes max          12     1466 |         100 to 742 |      -0.021 to 698 |          98 to 103 |    -1.8 to 3.1 |                 -2517 to 0.021
+sheet mean          2      407 |          99 to 211 |       -0.78 to 153 |          98 to 103 |    -1.8 to 3.2 |                   -450 to 0.79
+sheet mean         12     2061 |          99 to 355 |       -0.79 to 284 |          98 to 103 |    -1.8 to 3.2 |                   -450 to 0.79
+sheet 95%           2      359 |          98 to 261 |       -0.89 to 226 |          98 to 103 |    -1.8 to 3.2 |                  -1230 to 0.89
+sheet 95%          12     1756 |          99 to 575 |       -0.89 to 519 |          98 to 103 |    -1.8 to 3.2 |                  -1230 to 0.89
+sheet 99.7%         2      339 |          99 to 286 |     -0.0059 to 265 |          98 to 103 |    -1.8 to 3.2 |                -2629 to 0.0061
+sheet 99.7%        12     1631 |         100 to 787 |     -0.0062 to 741 |          98 to 103 |    -1.8 to 3.2 |                -2629 to 0.0061
+sheet max           2      448 |         326 to 417 |         318 to 408 |          98 to 103 |    -1.8 to 3.2 |                -10917 to -7761
+sheet max          12     2311 |       1206 to 1547 |       1180 to 1517 |          98 to 103 |    -1.8 to 3.2 |                -10917 to -7761
+sheath-day mean     2     4694 |         126 to 136 |           28 to 38 |          99 to 105 |      -1 to 5.5 |                     -39 to -28
+sheath-day mean    12    27689 |         128 to 139 |           28 to 39 |          99 to 105 |      -1 to 5.5 |                     -39 to -28
+sheath-day 95%      2     5688 |         130 to 154 |           32 to 57 |          99 to 107 |      -1 to 7.3 |                     -58 to -33
+sheath-day 95%     12    33645 |         132 to 157 |           33 to 58 |          99 to 107 |      -1 to 7.3 |                     -58 to -33
+sheath-day 99.7%    2      279 |          98 to 178 |          -1 to 127 |          98 to 103 |    -1.8 to 3.1 |                      -430 to 1
+sheath-day 99.7%   12     1304 |          99 to 331 |          -1 to 263 |          98 to 103 |    -1.8 to 3.1 |                      -430 to 1
+sheath-day max      2      420 |         104 to 360 |          95 to 343 |          98 to 103 |    -1.8 to 3.2 |                 -3811 to -1683
+sheath-day max     12     2136 |        402 to 1050 |        377 to 1007 |          98 to 103 |    -1.8 to 3.2 |                 -3811 to -1683
+sheath-wake mean    2      230 |          99 to 127 |           17 to 60 |                  - |              - |                    -141 to -50
+sheath-wake mean   12     1056 |         114 to 184 |          36 to 102 |                  - |              - |                    -141 to -50
+sheath-wake 95%     2       81 |           81 to 90 |        -0.54 to 47 |                  - |              - |                   -226 to 0.56
+sheath-wake 95%    12      421 |          99 to 181 |       -0.56 to 114 |                  - |              - |                   -226 to 0.56
+sheath-wake 99.7%   2      169 |          97 to 152 |       -0.74 to 130 |                  - |              - |                  -1525 to 0.75
+sheath-wake 99.7%  12      797 |          99 to 435 |       -0.75 to 394 |                  - |              - |                  -1525 to 0.75
+sheath-wake max     2      215 |          98 to 191 |        -0.2 to 172 |                  - |              - |                  -2419 to 0.21
+sheath-wake max    12      989 |         100 to 572 |       -0.21 to 535 |                  - |              - |                  -2419 to 0.21
+sw-day mean         2     2159 |         113 to 117 |           14 to 18 |          99 to 104 |    -1.4 to 3.8 |                     -18 to -14
+sw-day mean        12    12536 |         114 to 118 |           14 to 18 |          99 to 104 |    -1.4 to 3.8 |                     -18 to -14
+sw-day 95%          2     6164 |         114 to 124 |           15 to 24 |          99 to 106 |   -0.84 to 6.2 |                     -24 to -15
+sw-day 95%         12    36505 |         115 to 124 |           15 to 24 |          99 to 106 |   -0.84 to 6.2 |                     -24 to -15
+sw-day 99.7%        2    24860 |         124 to 149 |           24 to 49 |         100 to 130 |     0.28 to 31 |                     -49 to -24
+sw-day 99.7%       12   >100kV |         124 to 149 |           24 to 49 |         100 to 131 |     0.28 to 31 |                     -49 to -24
+sw-day max          2    85315 |          99 to 379 |       -0.84 to 280 |          99 to 332 |   -0.95 to 233 |                   -283 to 0.84
+sw-day max         12   >100kV |          99 to 382 |       -0.84 to 282 |          99 to 334 |   -0.95 to 234 |                   -283 to 0.84
+sw-term mean        2      283 |         104 to 108 |           12 to 16 |                  - |              - |                     -18 to -14
+sw-term mean       12     1326 |         112 to 116 |           14 to 18 |                  - |              - |                     -18 to -14
+sw-term 95%         2      685 |         109 to 118 |           14 to 23 |                  - |              - |                     -24 to -15
+sw-term 95%        12     3733 |         114 to 123 |           15 to 24 |                  - |              - |                     -24 to -15
+sw-term 99.7%       2     2563 |         120 to 144 |           24 to 47 |                  - |              - |                     -49 to -24
+sw-term 99.7%      12    14954 |         124 to 148 |           24 to 49 |                  - |              - |                     -49 to -24
+sw-term max         2     8618 |          99 to 353 |       -0.84 to 261 |                  - |              - |                   -283 to 0.84
+sw-term max        12    51227 |          99 to 377 |       -0.84 to 279 |                  - |              - |                   -283 to 0.84
+sw-wake mean        2       97 |         0.93 to 97 |        0.044 to 41 |                  - |              - |                    -241 to -25
+sw-wake mean       12      489 |         5.6 to 164 |         0.26 to 96 |                  - |              - |                    -241 to -25
+sw-wake 95%         2       60 |         0.56 to 72 |        -0.62 to 36 |                  - |              - |                   -362 to 0.66
+sw-wake 95%        12      334 |         3.4 to 163 |       -0.65 to 106 |                  - |              - |                   -362 to 0.66
+sw-wake 99.7%       2      115 |         1.1 to 105 |           -1 to 71 |                  - |              - |                    -766 to 1.1
+sw-wake 99.7%      12      564 |         6.5 to 261 |        -1.1 to 209 |                  - |              - |                    -766 to 1.1
+sw-wake max         2       80 |         0.75 to 79 |        -0.96 to 61 |                  - |              - |                     -1394 to 1
+sw-wake max        12      415 |         4.5 to 265 |       -0.99 to 228 |                  - |              - |                     -1394 to 1
+
+===== suit recharge =====
+
+TABLE 2. Wand out, suit starts at lander potential, 200 pF, shaded, nothing else leaking. Seconds until |V| passes 100 / 500 / 1000 V
+row                 A   const (100/500/1000) |                           curve, lander +100 |                              curve, lander 0 | |V| at 30 s, lander +100 / 0
+lobes mean          2           0.29/1.4/2.9 |                  0.15 to 0.3 / never / never |                 1.4 to never / never / never | 148 to 229 / 48 to 129
+lobes mean         12        0.048/0.24/0.48 |               0.025 to 0.051 / never / never |                0.23 to never / never / never | 148 to 229 / 48 to 129
+lobes 95%           2           0.21/1.1/2.1 |          0.16 to never / 12 to never / never |                0.31 to never / never / never | 99 to 508 / 0 to 408
+lobes 95%          12        0.036/0.18/0.36 |          0.027 to never / 2 to never / never |               0.051 to never / never / never | 99 to 508 / 0 to 408
+lobes 99.7%         2           0.24/1.2/2.4 |   0.21 to never / 1.9 to never / 11 to never |   0.27 to never / 2.5 to never / 16 to never | 99 to 1197 / 0 to 1098
+lobes 99.7%        12           0.04/0.2/0.4 | 0.036 to never / 0.32 to never / 1.8 to never | 0.045 to never / 0.41 to never / 2.7 to never | 99 to 1241 / 0 to 1141
+lobes max           2             0.21/1/2.1 |   0.2 to never / 1.3 to never / 3.5 to never |  0.22 to never / 1.4 to never / 3.9 to never | 100 to 2302 / 0 to 2205
+lobes max          12        0.035/0.17/0.35 | 0.033 to never / 0.21 to never / 0.58 to never | 0.037 to never / 0.23 to never / 0.65 to never | 100 to 2615 / 0 to 2515
+sheet mean          2          0.15/0.73/1.5 |         0.11 to never / 5.2 to never / never |                0.21 to never / never / never | 99 to 549 / 0 to 449
+sheet mean         12        0.024/0.12/0.24 |       0.018 to never / 0.87 to never / never |               0.035 to never / never / never | 99 to 550 / 0 to 450
+sheet 95%           2          0.17/0.86/1.7 |  0.15 to never / 1.3 to never / 6.9 to never |  0.19 to never / 1.7 to never / 9.7 to never | 99 to 1297 / 0 to 1197
+sheet 95%          12        0.029/0.14/0.29 | 0.026 to never / 0.22 to never / 1.1 to never | 0.032 to never / 0.29 to never / 1.6 to never | 99 to 1330 / 0 to 1230
+sheet 99.7%         2          0.19/0.93/1.9 |  0.18 to never / 1.1 to never / 3.1 to never |   0.2 to never / 1.2 to never / 3.5 to never | 100 to 2400 / 0 to 2303
+sheet 99.7%        12        0.031/0.15/0.31 | 0.029 to never / 0.19 to never / 0.52 to never | 0.033 to never / 0.21 to never / 0.58 to never | 100 to 2727 / 0 to 2627
+sheet max           2          0.13/0.65/1.3 |               0.13 / 0.68 to 0.91 / 1.5 to 2 |      0.13 to 0.19 / 0.7 to 0.99 / 1.5 to 2.1 | 5589 to 6896 / 5498 to 6807
+sheet max          12        0.022/0.11/0.22 | 0.021 to 0.022 / 0.11 to 0.15 / 0.24 to 0.34 | 0.022 to 0.031 / 0.12 to 0.16 / 0.25 to 0.36 | 7807 to 10547 / 7707 to 10448
+sheath-day mean     2         0.01/0.052/0.1 |              0.0033 to 0.011 / never / never |                        never / never / never | 128 to 139 / 28 to 39
+sheath-day mean    12    0.0017/0.0087/0.017 |            0.00055 to 0.0018 / never / never |                        never / never / never | 128 to 139 / 28 to 39
+sheath-day 95%      2     0.0086/0.043/0.086 |             0.0034 to 0.0088 / never / never |                        never / never / never | 133 to 158 / 33 to 58
+sheath-day 95%     12    0.0014/0.0072/0.014 |            0.00057 to 0.0015 / never / never |                        never / never / never | 133 to 158 / 33 to 58
+sheath-day 99.7%    2           0.24/1.2/2.4 |         0.18 to never / 7.7 to never / never |                0.33 to never / never / never | 99 to 530 / 0 to 430
+sheath-day 99.7%   12         0.039/0.2/0.39 |        0.031 to never / 1.3 to never / never |               0.055 to never / never / never | 99 to 530 / 0 to 430
+sheath-day max      2           0.14/0.7/1.4 |         0.14 to 0.15 / 0.79 to 3.4 / 2 to 10 |       0.15 to 0.68 / 0.86 to 4.3 / 2.1 to 12 | 1536 to 3369 / 1438 to 3272
+sheath-day max     12        0.023/0.12/0.23 |  0.023 to 0.024 / 0.13 to 0.56 / 0.33 to 1.7 |   0.024 to 0.11 / 0.14 to 0.71 / 0.35 to 2.1 | 1783 to 3908 / 1683 to 3808
+sheath-wake mean    2              0.3/1.5/3 |                 0.16 to 0.31 / never / never |                 1.2 to never / never / never | 150 to 241 / 50 to 141
+sheath-wake mean   12        0.049/0.25/0.49 |               0.026 to 0.052 / never / never |                 0.2 to never / never / never | 150 to 241 / 50 to 141
+sheath-wake 95%     2           0.84/4.2/8.4 |                0.56 to never / never / never |                 1.6 to never / never / never | 99 to 324 / 0 to 225
+sheath-wake 95%    12           0.14/0.7/1.4 |               0.093 to never / never / never |                0.27 to never / never / never | 99 to 326 / 0 to 226
+sheath-wake 99.7%   2                0.4/2/4 |   0.37 to never / 2.9 to never / 12 to never |   0.45 to never / 3.5 to never / 15 to never | 99 to 1336 / 0 to 1240
+sheath-wake 99.7%  12        0.067/0.33/0.67 | 0.061 to never / 0.48 to never / 1.9 to never | 0.074 to never / 0.59 to never / 2.5 to never | 99 to 1621 / 0 to 1521
+sheath-wake max     2           0.32/1.6/3.2 |     0.3 to never / 2 to never / 5.7 to never |  0.34 to never / 2.2 to never / 6.6 to never | 100 to 1959 / 0 to 1865
+sheath-wake max    12        0.053/0.26/0.53 | 0.05 to never / 0.33 to never / 0.96 to never | 0.056 to never / 0.37 to never / 1.1 to never | 100 to 2504 / 0 to 2404
+sw-day mean         2        0.023/0.12/0.23 |              0.0052 to 0.023 / never / never |                        never / never / never | 114 to 118 / 14 to 18
+sw-day mean        12     0.0039/0.019/0.039 |            0.00086 to 0.0039 / never / never |                        never / never / never | 114 to 118 / 14 to 18
+sw-day 95%          2      0.0079/0.04/0.079 |              0.0022 to 0.008 / never / never |                        never / never / never | 115 to 124 / 15 to 24
+sw-day 95%         12    0.0013/0.0066/0.013 |            0.00037 to 0.0013 / never / never |                        never / never / never | 115 to 124 / 15 to 24
+sw-day 99.7%        2    0.0019/0.0097/0.019 |             0.00075 to 0.002 / never / never |                        never / never / never | 124 to 149 / 24 to 49
+sw-day 99.7%       12  0.00032/0.0016/0.0032 |           0.00012 to 0.00033 / never / never |                        never / never / never | 124 to 149 / 24 to 49
+sw-day max          2  0.00056/0.0028/0.0056 |              0.0004 to never / never / never |             0.00093 to never / never / never | 99 to 383 / 0 to 283
+sw-day max         12 9.4e-05/0.00047/0.00094 |             6.7e-05 to never / never / never |             0.00015 to never / never / never | 99 to 383 / 0 to 283
+sw-term mean        2           0.23/1.2/2.3 |                0.052 to 0.23 / never / never |                        never / never / never | 114 to 118 / 14 to 18
+sw-term mean       12        0.039/0.19/0.39 |              0.0086 to 0.039 / never / never |                        never / never / never | 114 to 118 / 14 to 18
+sw-term 95%         2         0.079/0.4/0.79 |                0.022 to 0.08 / never / never |                        never / never / never | 115 to 124 / 15 to 24
+sw-term 95%        12       0.013/0.066/0.13 |              0.0037 to 0.013 / never / never |                        never / never / never | 115 to 124 / 15 to 24
+sw-term 99.7%       2       0.019/0.097/0.19 |               0.0075 to 0.02 / never / never |                        never / never / never | 124 to 149 / 24 to 49
+sw-term 99.7%      12     0.0032/0.016/0.032 |             0.0012 to 0.0033 / never / never |                        never / never / never | 124 to 149 / 24 to 49
+sw-term max         2     0.0056/0.028/0.056 |               0.004 to never / never / never |              0.0093 to never / never / never | 99 to 383 / 0 to 283
+sw-term max        12  0.00094/0.0047/0.0094 |             0.00067 to never / never / never |              0.0015 to never / never / never | 99 to 383 / 0 to 283
+sw-wake mean        2              0.7/3.5/7 |                   0.43 to 81 / never / never |                 2.2 to never / never / never | 41 to 327 / 1.9 to 227
+sw-wake mean       12          0.12/0.58/1.2 |                  0.071 to 14 / never / never |                0.36 to never / never / never | 106 to 341 / 8.9 to 241
+sw-wake 95%         2             1.1/5.7/11 |                0.84 to never / never / never |                 2.3 to never / never / never | 25 to 401 / 0 to 304
+sw-wake 95%        12          0.19/0.95/1.9 |                0.14 to never / never / never |                0.38 to never / never / never | 99 to 462 / 0 to 362
+sw-wake 99.7%       2             0.59/3/5.9 |         0.51 to never / 9.2 to never / never |          0.86 to never / 15 to never / never | 48 to 716 / 0 to 619
+sw-wake 99.7%      12        0.099/0.49/0.99 |        0.085 to never / 1.5 to never / never |         0.14 to never / 2.5 to never / never | 99 to 865 / 0 to 765
+sw-wake max         2           0.85/4.3/8.5 |   0.81 to never / 7.8 to never / 37 to never |     1.1 to never / 10 to never / 49 to never | 33 to 928 / 0 to 839
+sw-wake max        12          0.14/0.71/1.4 |  0.14 to never / 1.3 to never / 6.2 to never |  0.18 to never / 1.7 to never / 8.1 to never | 99 to 1430 / 0 to 1331
+
+Hand on the 0.6 gigaohm rail, shaded, lander +100 or 0: |V| (V); the first revision 5 text said 17 and 93
+  lobes        mean 5.1 to 129 | 95% -0.91 to 186 | 99.7% -0.93 to 221 | max -0.021 to 282
+  sheet        mean -0.78 to 215 | 95% -0.89 to 273 | 99.7% -0.006 to 307 | max 64 to 497
+  sheath-day   mean 26 to 137 | 95% 29 to 155 | 99.7% -1 to 182 | max 18 to 405
+  sheath-wake  mean 4.7 to 129 | 95% -0.54 to 93 | 99.7% -0.74 to 159 | max -0.2 to 200
+  sw-day       mean 13 to 117 | 95% 15 to 124 | 99.7% 24 to 149 | max -0.84 to 380
+  sw-term      mean 8.5 to 108 | 95% 12 to 119 | 99.7% 20 to 144 | max -0.84 to 356
+  sw-wake      mean 0.0079 to 99 | 95% -0.63 to 74 | 99.7% -1 to 108 | max -0.97 to 82
+
+Current needed to stop the green light is 200 nA, which the circuit holds at |V| = 557 V
+
+===== lander shed =====
+check, lander held: under 100 V at 4.03 s (entry 4.0), peak 45.8 uA
+check, charge sharing with no photoemission, lander shift from start (V): ['0.46 nF: model -33332, formula -33333', '1.2 nF: model -15714, formula -15714']
+
+TABLE 3. Photoelectron current escaping (uA) | sunlit metal at 4 / 20 uA per m2 (m2) | lander low (V, start 0) | suit-lander under 100 V (s) | lander back above -100 V (s) | peak path current (uA) | largest suit-lander V
+  CL 0.46 nF  Iph     0 |    0.0 /   0.0 |   -33333 |         2.9 | not in 40 s | 45.8 | 110 kV
+  CL 0.46 nF  Iph     2 |    0.5 /   0.1 |   -28312 |        12.7 |        10.8 | 45.8 | 110 kV
+  CL 0.46 nF  Iph     8 |    2.0 /   0.4 |   -19132 |         5.1 |         2.6 | 45.8 | 110 kV
+  CL 0.46 nF  Iph    10 |    2.5 /   0.5 |   -16795 |         4.7 |         2.0 | 45.8 | 110 kV
+  CL 0.46 nF  Iph    20 |    5.0 /   1.0 |    -8088 |         4.1 |         0.9 | 45.8 | 110 kV
+  CL 0.46 nF  Iph    40 |   10.0 /   2.0 |     -368 |         4.0 |         0.1 | 45.8 | 110 kV
+  CL 0.46 nF  Iph    45 |   11.3 /   2.2 |       -7 |         4.0 |         0.0 | 45.8 | 110 kV
+  CL 0.46 nF  Iph    46 |   11.5 /   2.3 |        0 |         4.0 |         0.0 | 45.8 | 110 kV
+  CL 0.46 nF  Iph    50 |   12.5 /   2.5 |        0 |         4.0 |         0.0 | 45.8 | 110 kV
+  CL 0.46 nF  Iph   100 |   25.0 /   5.0 |        0 |         4.0 |         0.0 | 45.8 | 110 kV
+  CL 0.46 nF  Iph   400 |  100.0 /  20.0 |        0 |         4.0 |         0.0 | 45.8 | 110 kV
+  CL 1.20 nF  Iph     0 |    0.0 /   0.0 |   -15714 |         3.5 | not in 40 s | 45.8 | 110 kV
+  CL 1.20 nF  Iph     2 |    0.5 /   0.1 |   -13082 |        12.7 |        10.9 | 45.8 | 110 kV
+  CL 1.20 nF  Iph     8 |    2.0 /   0.4 |    -8536 |         5.1 |         2.7 | 45.8 | 110 kV
+  CL 1.20 nF  Iph    10 |    2.5 /   0.5 |    -7421 |         4.5 |         2.1 | 45.8 | 110 kV
+  CL 1.20 nF  Iph    20 |    5.0 /   1.0 |    -3424 |         4.0 |         0.9 | 45.8 | 110 kV
+  CL 1.20 nF  Iph    40 |   10.0 /   2.0 |     -144 |         4.0 |         0.1 | 45.8 | 110 kV
+  CL 1.20 nF  Iph    45 |   11.3 /   2.2 |       -3 |         4.0 |         0.0 | 45.8 | 110 kV
+  CL 1.20 nF  Iph    46 |   11.5 /   2.3 |        0 |         4.0 |         0.0 | 45.8 | 110 kV
+  CL 1.20 nF  Iph    50 |   12.5 /   2.5 |        0 |         4.0 |         0.0 | 45.8 | 110 kV
+  CL 1.20 nF  Iph   100 |   25.0 /   5.0 |        0 |         4.0 |         0.0 | 45.8 | 110 kV
+  CL 1.20 nF  Iph   400 |  100.0 /  20.0 |        0 |         4.0 |         0.0 | 45.8 | 110 kV
+
+===== lander area =====
+
+Sunlit area from 0.5 to 20 m2, shift of lander (V) and drain time (s); lander starts at +100 V as given
+  A   0.5 m2,  4 uA/m2, 0.46 nF: low   -28215 V, moved   28315 V | under 100 V at 12.6 s
+  A   0.5 m2,  4 uA/m2, 1.20 nF: low   -12986 V, moved   13086 V | under 100 V at 12.5 s
+  A   0.5 m2, 20 uA/m2, 0.46 nF: low   -16711 V, moved   16811 V | under 100 V at 4.7 s
+  A   0.5 m2, 20 uA/m2, 1.20 nF: low    -7340 V, moved    7440 V | under 100 V at 4.4 s
+  A   2.0 m2,  4 uA/m2, 0.46 nF: low   -19044 V, moved   19144 V | under 100 V at 5.4 s
+  A   2.0 m2,  4 uA/m2, 1.20 nF: low    -8451 V, moved    8551 V | under 100 V at 5.0 s
+  A   2.0 m2, 20 uA/m2, 0.46 nF: low     -351 V, moved     451 V | under 100 V at 4.2 s
+  A   2.0 m2, 20 uA/m2, 1.20 nF: low     -129 V, moved     229 V | under 100 V at 4.0 s
+  A   5.0 m2,  4 uA/m2, 0.46 nF: low    -8023 V, moved    8123 V | under 100 V at 4.1 s
+  A   5.0 m2,  4 uA/m2, 1.20 nF: low    -3364 V, moved    3464 V | under 100 V at 4.0 s
+  A   5.0 m2, 20 uA/m2, 0.46 nF: low        0 V, moved     100 V | under 100 V at 4.0 s
+  A   5.0 m2, 20 uA/m2, 1.20 nF: low        0 V, moved     100 V | under 100 V at 4.0 s
+  A  11.5 m2,  4 uA/m2, 0.46 nF: low        0 V, moved     100 V | under 100 V at 4.0 s
+  A  11.5 m2,  4 uA/m2, 1.20 nF: low        0 V, moved     100 V | under 100 V at 4.0 s
+  A  11.5 m2, 20 uA/m2, 0.46 nF: low        0 V, moved     100 V | under 100 V at 4.0 s
+  A  11.5 m2, 20 uA/m2, 1.20 nF: low        0 V, moved     100 V | under 100 V at 4.0 s
+  A  20.0 m2,  4 uA/m2, 0.46 nF: low        0 V, moved     100 V | under 100 V at 4.0 s
+  A  20.0 m2,  4 uA/m2, 1.20 nF: low        0 V, moved     100 V | under 100 V at 4.0 s
+  A  20.0 m2, 20 uA/m2, 0.46 nF: low        0 V, moved     100 V | under 100 V at 4.0 s
+  A  20.0 m2, 20 uA/m2, 1.20 nF: low        0 V, moved     100 V | under 100 V at 4.0 s
+
+Smallest escaping current that keeps the lander within 100 V of its start (0 V start), and that keeps suit-lander under 100 V by 4.05 s
+  0.46 nF, within 100 V: 42.7 uA = 2.1 m2 at 20, 10.7 m2 at 4
+  0.46 nF, 100 V by 4.05 s: 24.5 uA = 1.2 m2 at 20, 6.1 m2 at 4
+  1.2 nF, within 100 V: 40.9 uA = 2.0 m2 at 20, 10.2 m2 at 4
+  1.2 nF, 100 V by 4.05 s: 17.3 uA = 0.9 m2 at 20, 4.3 m2 at 4
+
+Other things that could return charge to a dark lander held at -20 kV
+  ions, lobes mean, 20 m2 collecting: 0.0506 (flat) to 2.34 (orbit, upper bound) uA; 22 uC takes 9.4 to 4.4e+02 s
+  ions, lobes mean, 100 m2 collecting: 0.253 (flat) to 11.7 (orbit, upper bound) uA; 22 uC takes 1.9 to 87 s
+  ions, sheet mean, 20 m2 collecting: 0.0721 (flat) to 1.78 (orbit, upper bound) uA; 22 uC takes 12 to 3.1e+02 s
+  ions, sheet mean, 100 m2 collecting: 0.36 (flat) to 8.91 (orbit, upper bound) uA; 22 uC takes 2.5 to 61 s
+  ions, sw-day mean, 20 m2 collecting: 2.03 (flat) to 45.7 (orbit, upper bound) uA; 22 uC takes 0.48 to 11 s
+  ions, sw-day mean, 100 m2 collecting: 10.1 (flat) to 229 (orbit, upper bound) uA; 22 uC takes 0.096 to 2.2 s
+  ions, sw-wake mean, 20 m2 collecting: 0.0181 (flat) to 1.15 (orbit, upper bound) uA; 22 uC takes 19 to 1.2e+03 s
+  ions, sw-wake mean, 100 m2 collecting: 0.0906 (flat) to 5.75 (orbit, upper bound) uA; 22 uC takes 3.8 to 2.4e+02 s
+  regolith at 100 K: conductivity 2e-16 S/m, four 0.45 m pads 6e+14 ohm, 0.0349 nA
+  regolith at 300 K: conductivity 4e-13 S/m, four 0.45 m pads 3e+11 ohm, 57.2 nA
+  regolith at 390 K: conductivity 1e-11 S/m, four 0.45 m pads 1e+10 ohm, 1.6e+03 nA
+
+===== lander2 =====
+CL nF | escaping uA | V at 4 s | V at 6 s | time to stay under 500 V (s)
+ 0.46 |   0.0 |     68 |     47 | 1.9
+ 0.46 |   0.3 |    293 |    297 | 2.1
+ 0.46 |   1.0 |    809 |    810 | 22.1
+ 0.46 |   2.0 |   1538 |   1538 | 11.5
+ 0.46 |   4.0 |   3000 |    835 | 6.3
+ 0.46 |  10.0 |    206 |     63 | 3.5
+ 0.46 |  20.0 |    108 |     57 | 2.8
+ 1.20 |   0.0 |     80 |     53 | 2.3
+ 1.20 |   0.3 |    183 |    168 | 2.4
+ 1.20 |   1.0 |    430 |    422 | 3.1
+ 1.20 |   2.0 |    771 |    765 | 11.2
+ 1.20 |   4.0 |   1461 |    496 | 6.0
+ 1.20 |  10.0 |    155 |     58 | 3.2
+ 1.20 |  20.0 |    102 |     54 | 2.8
+
+===== drain_time =====
+Drain from 110 kV with plasma current that depends on suit potential (shaded, 2 and 12 m2, secondary off/on, orbit/flat). Time to stay under 100 V, s
+  lobes        mean, lander   0: 2 m2: 3.8 to 4; 12 m2: 2.9 to 9.3
+  lobes        mean, lander 100: 2 m2: 7.4 to never; 12 m2: never
+  sheet        mean, lander   0: 2 m2: 3.5 to never; 12 m2: 2.7 to never
+  sheet        mean, lander 100: 2 m2: 3.4 to never; 12 m2: 2.7 to never
+  sheath-day   mean, lander   0: 2 m2: 1.5 to 2.5; 12 m2: 0.42 to 1.7
+  sheath-day   mean, lander 100: 2 m2: never; 12 m2: never
+  sheath-wake  mean, lander   0: 2 m2: 3.7 to 4.1; 12 m2: 2.9 to never
+  sheath-wake  mean, lander 100: 2 m2: 6.1 to never; 12 m2: never
+  sw-day       mean, lander   0: 2 m2: 1.8 to 2.6; 12 m2: 0.57 to 1.8
+  sw-day       mean, lander 100: 2 m2: never; 12 m2: never
+  sw-term      mean, lander   0: 2 m2: 3.3 to 3.5; 12 m2: 2.2 to 2.8
+  sw-term      mean, lander 100: 2 m2: never; 12 m2: never
+  sw-wake      mean, lander   0: 2 m2: 4 to 4.2; 12 m2: 3.5 to 13
+  sw-wake      mean, lander 100: 2 m2: 4 to 13; 12 m2: 4 to never
+  check against entry (19 s at a constant 28 nA in wake): curve gives 4.2 s at lander 0
+
+Drain time (suit-lander under 100 V) when little charge can leave the lander (dark, ions only, or a tiny sunlit patch)
+  CL 0.46 nF,  0.0 uA: 3 s; lander still at -33333 V at 130 s
+  CL 0.46 nF,  0.1 uA: over 130 s; lander still at -13605 V at 130 s
+  CL 0.46 nF,  0.2 uA: 110 s; lander still at 0 V at 130 s
+  CL 0.46 nF,  0.3 uA: 74 s; lander still at 0 V at 130 s
+  CL 0.46 nF,  0.5 uA: 45 s; lander still at 0 V at 130 s
+  CL 0.46 nF,  1.0 uA: 23 s; lander still at 0 V at 130 s
+  CL 0.46 nF,  2.0 uA: 13 s; lander still at 0 V at 130 s
+  CL 0.46 nF,  4.0 uA: 8 s; lander still at 0 V at 130 s
+  CL 1.2 nF,  0.0 uA: 3 s; lander still at -15714 V at 130 s
+  CL 1.2 nF,  0.1 uA: 5 s; lander still at -6422 V at 130 s
+  CL 1.2 nF,  0.2 uA: 21 s; lander still at 0 V at 130 s
+  CL 1.2 nF,  0.3 uA: 74 s; lander still at 0 V at 130 s
+  CL 1.2 nF,  0.5 uA: 45 s; lander still at 0 V at 130 s
+  CL 1.2 nF,  1.0 uA: 23 s; lander still at 0 V at 130 s
+  CL 1.2 nF,  2.0 uA: 12 s; lander still at 0 V at 130 s
+  CL 1.2 nF,  4.0 uA: 7 s; lander still at 0 V at 130 s
+
+===== extra rail =====
+
+Rail 0.6 gigaohm, shaded, 2 m2 only, |V| by lander potential
+  sw-wake mean, lander 0: 0.0079 to 12 V
+  sw-wake mean, lander 100: 0.16 to 35 V
+  lobes mean, lander 0: 5.1 to 24 V
+  lobes mean, lander 100: 42 to 70 V
+  sheet mean, lander 0: -0.76 to 56 V
+  sheet mean, lander 100: 82 to 89 V
+  sheet max, lander 0: 64 to 90 V
+  sheet max, lander 100: 91 to 93 V
+
+Sheet max with path drifted to 5.5 gigaohm (plus 1 of bleeds), shaded, 2 m2, |V| (V); the first revision 5 text said about 930
+  lander 0: 595 to 799
+  lander 100: 610 to 817
+
+===== extra crew =====
+
+Crew summary: fastest time out of the cup to exceed each level, over all rows, shaded, all variants (s)
+   2 m2 lander   0:  100 V in 0.00093 s (sw-day max)
+   2 m2 lander   0:  500 V in 0.7 s (sheet max)
+   2 m2 lander   0: 1000 V in 1.5 s (sheet max)
+     largest |V| after 30 s: 6493 V (sheet max)
+     largest |V| after 60 s: 7822 V (sheet max)
+   2 m2 lander 100:  100 V in 0.0004 s (sw-day max)
+   2 m2 lander 100:  500 V in 0.68 s (sheet max)
+   2 m2 lander 100: 1000 V in 1.5 s (sheet max)
+     largest |V| after 30 s: 6584 V (sheet max)
+     largest |V| after 60 s: 7919 V (sheet max)
+  12 m2 lander   0:  100 V in 0.00015 s (sw-day max)
+  12 m2 lander   0:  500 V in 0.12 s (sheet max)
+  12 m2 lander   0: 1000 V in 0.25 s (sheet max)
+     largest |V| after 30 s: 8720 V (sheet max)
+     largest |V| after 60 s: 8763 V (sheet max)
+  12 m2 lander 100:  100 V in 6.7e-05 s (sw-day max)
+  12 m2 lander 100:  500 V in 0.11 s (sheet max)
+  12 m2 lander 100: 1000 V in 0.24 s (sheet max)
+     largest |V| after 30 s: 8820 V (sheet max)
+     largest |V| after 60 s: 8863 V (sheet max)
+  most common case, mean rows (lobes, sheet, sw-wake): largest |V| after 30 s
+    2 m2 lander 0: lobes 129, sheet 449, sw-wake 227
+    2 m2 lander 100: lobes 229, sheet 549, sw-wake 327
+    12 m2 lander 0: lobes 129, sheet 450, sw-wake 241
+    12 m2 lander 100: lobes 229, sheet 550, sw-wake 341
+
+Sheet max, collecting area against the 557 V green light limit (|V| range, lander 0 and 100)
+     2 m2: 318 to 417
+   2.6 m2: 384 to 508
+     3 m2: 424 to 564
+     4 m2: 528 to 703
+     6 m2: 714 to 952
+     8 m2: 885 to 1171
+    12 m2: 1180 to 1547

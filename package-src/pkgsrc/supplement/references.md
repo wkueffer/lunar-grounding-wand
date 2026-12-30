@@ -73,7 +73,7 @@ What each source says, where to find it, and what it does not show. No copies ar
 ## Plasma and charging
 
 **R11. NASA SLS-SPEC-159 Rev I, Design specification for natural environments (DSNE), 2021.** https://ntrs.nasa.gov/citations/20210024522
-- Used for: Plasma currents of 28, 70, 137 and 155 nA; the 95 to 450 V floor. Where: Page 263, Table 3.4.3-1; page 261 (where rows apply); page 265 (ground potential). Read: full text.
+- Used for: Plasma currents of 28, 70, 137 and 155 nA; what a shaded suit settles at, up to 420 V. Where: Page 263, Table 3.4.3-1; page 261 (where rows apply); page 265 (ground potential). Read: full text.
 - Says: Gives densities and temperatures. The wake rows also apply to deep shadow. Ground just past the sunset line can be far stronger.
 - Does not show: A current on a suit. That is ours, with 2 square meters of area assumed. Shadowed ground is listed at -100 to -4,500 V, far under 100 kV.
 

@@ -1,0 +1,8 @@
+current into the palm, declared case (0.3 ns spark, foam 0.2 S/m), mA
+A_grid_0.25: no averaging 2.62 | 0.3 ns average 0.71 | 1 ns average 0.160 | 1 GHz Gaussian 0.35 | 350 MHz single pole 0.34, Gaussian 0.005 | time over 1 mA 0.73 ns | largest charge moved 0.16 pC | energy 5 to 95 percent from 1.9 to 6.0 GHz
+B_grid_0.25: no averaging 2.65 | 0.3 ns average 1.02 | 1 ns average 0.191 | 1 GHz Gaussian 0.44 | 350 MHz single pole 0.42, Gaussian 0.004 | time over 1 mA 0.88 ns | largest charge moved 0.19 pC | energy 5 to 95 percent from 1.9 to 5.2 GHz
+B_grid_0.35: no averaging 2.94 | 0.3 ns average 1.11 | 1 ns average 0.212 | 1 GHz Gaussian 0.49 | 350 MHz single pole 0.46, Gaussian 0.006 | time over 1 mA 0.98 ns | largest charge moved 0.21 pC | energy 5 to 95 percent from 1.9 to 5.1 GHz
+B_grid_0.5_outer_cells_3mm: no averaging 3.76 | 0.3 ns average 1.33 | 1 ns average 0.229 | 1 GHz Gaussian 0.57 | 350 MHz single pole 0.51, Gaussian 0.007 | time over 1 mA 1.03 ns | largest charge moved 0.23 pC | energy 5 to 95 percent from 1.9 to 5.2 GHz
+B_grid_0.5: no averaging 3.11 | 0.3 ns average 1.27 | 1 ns average 0.244 | 1 GHz Gaussian 0.57 | 350 MHz single pole 0.53, Gaussian 0.002 | time over 1 mA 1.11 ns | largest charge moved 0.24 pC | energy 5 to 95 percent from 1.9 to 5.3 GHz
+
+Grids in mm. B bins the current every 10 ps, A every step, so B's unaveraged peak is itself a 10 ps average.
