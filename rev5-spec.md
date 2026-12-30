@@ -1,16 +1,12 @@
 # Revision 5: an 850 mm wand, a one-rule procedure, and a way toward 30 seconds
 
-Started 2026-12-29. **This is a drawing and a proposal, not the current entry.** The entry in `submission/` is revision 4 (900 mm). Everything in `rev3-spec.md` and `rev4-spec.md` still holds unless this page says otherwise. Nothing has been built or measured. Every number is calculated, simulated or assumed.
+Started 2026-12-29. Everything in `rev3-spec.md` and `rev4-spec.md` still holds unless this page says otherwise. Nothing has been built or measured. Every number is calculated, simulated or assumed.
 
-Walter Kueffer decided on 2026-12-29 that the 850 mm wand becomes the entry, and that **the wand never stays in the cup: other astronauts need it.** The entry documents are not changed yet.
+Three parts:
 
-Three parts, and each can be taken without the others:
-
-1. **The wand**: 850 mm long with a 200 mm tip. Drawn and checked in CAD.
-2. **The crew rule**: one rule on the cup, a voltmeter in the wand's grip as a backup to the light, and a table read out over the radio.
-3. **The time**: with the wand taken out and stowed every time, the whole job is still over 30 s. What helps, and by how much.
-
-**Do not run `package-src/build.sh` on this branch.** It would mix the 850 mm drawings into the 900 mm entry.
+1. **The wand**: 850 mm long with a 200 mm tip.
+2. **The crew rule**: one rule on the cup, a voltmeter in the wand's grip as a backup to the light, and a table read out over the radio. **The wand never stays in the cup: other astronauts need it.**
+3. **The time**: with the wand taken out and stowed every time, the whole job averages over 30 s. What helps, and by how much.
 
 ## 1. The wand
 
@@ -41,13 +37,13 @@ Not changed: cup tube, foam, collar, petals, end plate, board, post tube, pad, a
 | **Peak into the palm, 0.3 ns spark, highest of 8 runs** | **0.29** (0.15 to 0.29) | **0.24** (0.12 to 0.24) |
 | Over the suit, same spark | 0.06 to 0.17 | 0.07 to 0.16 |
 | Into the palm, 0.17 ns spark | 0.41 to 0.66 | 0.32 to 0.56 |
-| Over the suit, 0.17 ns spark | 0.19 to 0.52 | 0.18 to 0.63 |
+| Over the suit, 0.17 ns spark | 0.19 to 0.52 | 0.16 to 0.63 |
 | Into the palm, 0.085 ns spark | 1.7 to 2.9: **over the limit** | 1.4 to 2.5: **over the limit** |
 | Into the palm, spark 2 mm in radius, 0.3 and 0.17 ns | 0.94 and 2.2 | 0.80 and **2.0: over the limit** |
 | Into the palm, tip and pad of permittivity 3 | 0.65 | 0.61 |
-| Published spark law, 1 mm gap, into the palm | 0.05 to 0.10 | 0.05 to 0.10 |
+| Published spark law, 1 mm gap, into the palm | 0.05 to 0.10 | 0.04 to 0.10 |
 
-**The shorter wand is about as good as the longer one, not clearly better.** The highest palm figure is a little lower in every assumed spark case, by 5 to 17 percent, but the spread between grids and programs is bigger than that. Over the suit at 0.17 ns it is a little higher. The same two spark cases still go over 1.0 mA. Runs: `runs_850.sh`, 31 runs, saved in `package-src/code/results/wand-850/`.
+**The shorter wand is about as good as the longer one, not clearly better.** The highest palm figure is a little lower in every assumed spark case, by 5 to 17 percent, but the spread between grids and programs is bigger than that. Over the suit at 0.17 ns it is a little higher. The same two spark cases still go over 1.0 mA. Runs: `runs_A.sh`, `runs_B.sh` and `runs_law.sh` in `package-src/code/first-jolt/`, saved in `package-src/code/results/`.
 
 ### What it costs
 
@@ -55,9 +51,9 @@ Not changed: cup tube, foam, collar, petals, end plate, board, post tube, pad, a
 |---|---|---|---|
 | One 53 mm length of post at first contact | 51 to 82 kV | **46 to 71 kV** | `nose_step.py` |
 | Post surface margin, clean | 2.2 (1.7 to 3.2) | **2.5 (2.0 to 3.6)** | `nose_step.py` |
-| Time the post is over its 20 kV rating | 1.3 to 4.3 ms | 1.3 to 4.1 ms | `overvoltage_time.py 850` |
+| Time the post is over its 20 kV rating | 1.3 to 4.3 ms | 1.3 to 4.1 ms | `overvoltage_time.py` |
 | One 53 mm rod part at first contact | 19 to 21 kV | **23 to 31 kV** | `nose_step.py` |
-| Time a rod part is over its 15.8 kV rating | about 0.01 ms | **up to 0.18 ms** | `overvoltage_time.py 850` |
+| Time a rod part is over its 15.8 kV rating | about 0.01 ms | **up to 0.18 ms** | `overvoltage_time.py` |
 | Rod surface margin, clean | 7.8 (7.1 to 8.8) | 5.5 (4.7 to 7.1) | `nose_step.py` |
 | Press left on the pad with the wand at 55 K | 0.8 to 1.1 of 3 | **1.4 to 1.8 of 4** | `cad/check.py` |
 | 10 N sideways at the tip | bends 36 | bends 31 | `cad/check.py` |
@@ -69,7 +65,7 @@ Not changed: cup tube, foam, collar, petals, end plate, board, post tube, pad, a
 
 ### The sleeve or a shorter cup: both run, the sleeve stays
 
-The pad comes 50 mm toward the mouth, so 50 mm of post has to be made up somehow. 24 matched pulse runs of the shorter cup are in `results/wand-850/first-pulse-short-cup/`; the odds are in `sleeve-or-short.txt`.
+The pad comes 50 mm toward the mouth, so 50 mm of post has to be made up somehow. 24 matched pulse runs of the shorter cup are in `results/short-cup/`; the odds are in `sleeve-or-short.txt`.
 
 | | With the pad sleeve (drawn) | Cut the cup tube 50 mm shorter |
 |---|---|---|
@@ -185,11 +181,3 @@ Each range is two shapes of curve through the same low, likely and high figures 
 **So: if the 30 s covers everything from first grip to stowed, this design does not meet it.** It does if the clock runs from the mark to the wand being out of the cup, and on the Moon only about half the time. The slit saves 3 to 4 s and is the only hardware change left. The rest is a question for the organizers: when does the clock start and stop?
 
 **A failed first try does not fit in 30 s.** The second try takes 45 to 54 s by itself. Its discharge is still 4 s.
-
-## To make this the entry
-
-Not done on purpose, so the entry stays consistent with itself:
-
-- the ten documents, the figures (`entry-src/canvas/`), `elec_work/`, `riskwork/`, the evidence register and `stale.py`
-- the bill of materials: `cad/partslist.py` writes it into the entry folder. The 850 mm version is kept as `cad/out/bill-of-materials-850.xlsx`
-- the website

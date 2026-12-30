@@ -1,7 +1,7 @@
 #!/bin/zsh
 # The 850 mm wand: 650 mm ahead of the grip, 200 mm tip, pad 370 mm inside the rim and 74 mm long, lander still 608 mm inside the rim. With a gloved hand unless marked nh.
 # Same names and settings as runs_law.sh. OUT = output folder, JOBS = runs at once, ONLY = pattern to pick lines. Longest runs last.
-cd ${0:a:h}; O=${OUT:-../results/wand-850-rerun}; mkdir -p $O; O=${O:a}; export OMP_NUM_THREADS=1; J=$(mktemp); P1=law:point:3e6:1
+cd ${0:a:h}; O=${OUT:-../results/short-cup-rerun}; mkdir -p $O; O=${O:a}; export OMP_NUM_THREADS=1; J=$(mktemp); P1=law:point:3e6:1
 b(){ echo "env WAND=.65 DEPTH=.37 POSTL=188 LEADR=16e3 TIPER=1.7 POSTN=${POSTN:-24} POSTNER=1.7 RODER=20 POSTER=20 TIPLEN=200 $4 SAVE=$O/B$3.npz python3 jolt_solver2.py $1 1 1 $2 fixed ${5:-0.5} 70 > $O/B$3.txt 2>&1" >> $J }
 a(){ echo "env WAND=.65 LEAD=1.1 TIPR=1e6 GRADE=20,420,20 ARCI=${5:-1} AFTER=7e-8 ARM=1.0 TIP=.2 TIPER=1.7 POSTN=${POSTN:-24} LEADRES=16e3 POST=.6e9 LOSSY=.2,19.1,90,-188,1.55 $4 OUTD=$O SAVE=1 TAG=$3 python3 jolt_solver1.py $1 0 1.2e9 .6e9 .37 188 $2 > $O/A$3.txt 2>&1" >> $J }
 H=HAND=1

@@ -1,5 +1,7 @@
 # Revision 4: the same wand with a longer tip
 
+> **Replaced by revision 5: an 850 mm wand with a 200 mm tip and a simpler crew rule. `rev5-spec.md` lists what changed.**
+
 Started 2026-12-29. Everything in `rev3-spec.md`, with the corrections at its top, still holds unless this page says otherwise. Nothing has been built or measured. Every number is calculated, simulated or assumed.
 
 **The change:** the hollow resistive tip grows from 40 to 160 mm. The wand stays 900 mm long, and the cup does not change.
