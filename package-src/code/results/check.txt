@@ -62,7 +62,7 @@
   ok    fingers still pushed aside
         tip at 373.5 (0.5 mm short): ridge into fingers 6.350 mm3, gap 0.000 mm
   ok    fingers still pushed aside
-        tip at 374.0 (pressed 3 mm): ridge into fingers 0.000 mm3, gap 0.000 mm
+        tip at 374.0 (pressed 4 mm): ridge into fingers 0.000 mm3, gap 0.000 mm
   ok    fingers have just sprung back behind the ridge and touch it
   ok    off-center wand cannot miss: ridge stands 1.00 past the bumps, the rod can only shift 0.56 inside them, so at least 0.44 still catches on the far side
   ok    seated ridge at z 159.5 to 165.5, between petals and cone; it passes the petals on the way in

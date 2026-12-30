@@ -1,2 +1,2 @@
-hand run, mA over 0.3 ns / 1 ns: net 0.0784/0.0223 palm 0.201/0.042 hand 0.402/0.071
-arm 1 grade 20x510/20 tip 160/1e6 postR 6e+08 bore 120.65 lossy .2,19.1,90,-188,1.55 sheets none grid 0.125 liner 0 wand 1.2G clip 0.6G depth 420 post 188 spark law:point:3e6:2: rise 0.23 ns peak 1.4 A | 0.00248/0.381 | 0.000769/0.0743 | 0.000248/0.0252 | 6.29e-05/0.00662
+hand run, mA over 0.3 ns / 1 ns: net 0.0685/0.019 palm 0.173/0.0353 hand 0.322/0.0573
+arm 1 grade 20x420/20 tip 200/1e6 postR 6e+08 bore 120.65 lossy .2,19.1,90,-238,1.55 sheets none grid 0.125 liner 0 wand 1.2G clip 0.6G depth 370 post 238 spark law:point:3e6:2: rise 0.23 ns peak 1.4 A | 0.00227/0.319 | 0.000736/0.0605 | 0.000163/0.019 | 5.19e-05/0.00501

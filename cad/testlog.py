@@ -43,7 +43,7 @@ w['A1'].font=Font(bold=True,size=14)
 sheet('Build checks','Build checks, no high voltage','Do these before any powered test. Limits assume 2 gigaohm at the base board, then 10 megohm, then 2 gigaohm in the lamp box.',['Check','Low limit','High limit','Reading','Result'],
  [[t,lo,hi,None,'=IF(D#="","",IF(AND(D#>=B#,D#<=C#),"PASS","FAIL"))'] for t,lo,hi in (
   ('Copper to shell, lamp box not yet wired, megohm',1900,2100),('Lead core, end to end, kilohm per meter',10,20),('Copper to shell with the lamp box wired, megohm',950,1070),
-  ('Angle clips to end plate and shell, ohm',0,1),('Lamp capacitor and clamp leak at 90 V, bleed lifted: volts on a 10 megohm meter in series (chosen)',0,.9),('Pad cap: presses in by 3 mm and springs back, mm',3,6))],[80,12,14,14,10],(4,))
+  ('Angle clips to end plate and shell, ohm',0,1),('Lamp capacitor and clamp leak at 90 V, bleed lifted: volts on a 10 megohm meter in series (chosen)',0,.9),('Pad cap: presses in by 4 mm and springs back, mm',3,6))],[80,12,14,14,10],(4,))
 
 sheet('Tip resistance','Resistive tip: end to end resistance','Ohmmeter, flat contact on the front face and on the back of the tip. Design range 1e5 to 1e7 ohm. No metal in the tip. Measure again after the dry ice test.',
  ['Tip','Reading before cold, ohm','Reading after cold, ohm','Result'],[[f'Tip {i}',None,None,'=IF(B#="","",IF(AND(B#>=100000,B#<=10000000,OR(C#="",AND(C#>=100000,C#<=10000000))),"PASS","FAIL"))'] for i in range(1,5)],[14,24,24,10],(2,3))
@@ -58,7 +58,7 @@ fmt(w,'J','0.0')
 sheet('1a Seating','Stage 1a: does it seat','20 tries per person. Seated means the click is heard or felt and the black band is hidden. Pass: 19 of 20 (chosen).',['Person','Tries','Times seated','Notes','Result'],
  [[None,20,None,None,'=IF(C#="","",IF(C#>=0.95*B#,"PASS","FAIL"))'] for _ in range(6)],[16,8,14,50,10],(1,3,4))
 
-sheet('1a Latch','Stage 1a: latch force and click','Spring gauge, mock-up with the real ridge and the six printed fingers. Calculated at room temperature: a straight push of about 15 N (13 to 18) clicks, a straight pull of about 33 N (26 to 44) releases, for friction 0.2 to 0.4. That is the latch alone, so leave the soft pad out; with it, expect about 7 N more push and 7 N less pull. Pass: a click on every try, the black band hidden, and a pull-out force of 26 to 44 N. Push force is record only. The fingers center the rod, so an off-center wand should still click: the off-center rows test that.',
+sheet('1a Latch','Stage 1a: latch force and click','Spring gauge, mock-up with the real ridge and the six printed fingers. Calculated at room temperature: a straight push of about 15 N (13 to 18) clicks, a straight pull of about 33 N (26 to 44) releases, for friction 0.2 to 0.4. That is the latch alone, so leave the soft pad out; with it, expect about 9 N more push and 9 N less pull. Pass: a click on every try, the black band hidden, and a pull-out force of 26 to 44 N. Push force is record only. The fingers center the rod, so an off-center wand should still click: the off-center rows test that.',
  ['How the wand is held','Tries','Clicks heard','Highest push force, N','Lowest pull-out force, N','Highest pull-out force, N','Band hidden (yes or no)','Result'],
  [[p,10,None,None,None,None,None,'=IF(OR(C#="",E#="",F#="",G#=""),"",IF(AND(C#>=B#,E#>=26,F#<=44,G#="yes"),"PASS","FAIL"))'] for p in ('Guided down the axis','Held hard left','Held hard right','Held hard up','Held hard down','With both dust petal layers fitted')],[34,8,12,16,16,16,14,10],range(3,8))
 

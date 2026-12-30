@@ -127,9 +127,9 @@ s = Sheet('Post, base board, contact pad, cone, socket', 'post tube and board G-
 s.at(46, 185, 1.0, 352)
 for n in ('base-board', 'post-socket', 'post-tube', 'contact-pad', 'pad-sleeve', 'aiming-cone', 'post-resistor-1', 'post-resistor-2', 'post-resistor-3'): s.sec(P[n][0].translate((0, 0, 0)), P[n][1])
 s.cl(357, 620)
-s.dh(PRESS+DEPTH, DEPTH+PAD_T, 36, 8, '21'); s.dh(DEPTH+PAD_T, DEPTH+PAD_T+PSL_L, 46, 8, f'{PSL_L:g} sleeve'); s.dh(DEPTH+PAD_T+PSL_L, BZ, 46, 8, f'{POST_TUBE_L:g} post tube'); s.dh(DEPTH, BZ, -76, -49, f'{POST_L:g} pad face (free) to board'); s.dh(BZ, CUP_L, -76, -49, '1.6')
+s.dh(PRESS+DEPTH, DEPTH+PAD_T, 36, 8, f'{PAD_T-PRESS:g}'); s.dh(DEPTH+PAD_T, DEPTH+PAD_T+PSL_L, 46, 8, f'{PSL_L:g} sleeve'); s.dh(DEPTH+PAD_T+PSL_L, BZ, 46, 8, f'{POST_TUBE_L:g} post tube'); s.dh(DEPTH, BZ, -76, -49, f'{POST_L:g} pad face (free) to board'); s.dh(BZ, CUP_L, -76, -49, '1.6')
 s.dh(DEPTH-2, DEPTH-2+CONE_L, -40, -25, f'{CONE_L:g}'); s.dh(BZ-SOCKET_H, BZ, 36, 20, '12'); s.dv(-25, 25, 354, 368, '50'); s.dv(-SOCKET_D/2, SOCKET_D/2, 621, 608, '40', right=True); s.dv(-49, 49, 640, 610, '98', right=True)
-s.note(DEPTH+4, 4, 16, 250, 'CONTACT PAD, hollow cap 16 dia x 24, drawn pressed 3.\nFace 2, side wall 1, rear web 1.5 with a 2.5 hole.\nFree face at z = 370. 1e5 to 1e7 ohm end to end.'); s.note(DEPTH+23, -4.7, 80, 130, 'Rear web bonded to the sleeve with\nresistive silicone. No spring, no copper.\nSoft silicone, about 7 N at 3 (estimate).'); s.note(530, 0, 262, 250, 'Three 200 megohm in series (0.6 gigaohm), 52.8 long x 8.6 tall.\nJoints crimped. Resistor 3 goes to the board copper.'); s.note(DEPTH+12, 11, 112, 250, 'AIMING CONE: mouth 2 ahead of the free pad\nface, 17 bore around the pad, 16.0 on the sleeve.\n1.5 rim, 21 OD hub from 15 back, 38 long')
+s.note(DEPTH+4, 4, 16, 250, 'CONTACT PAD, hollow cap 16 dia x 24, drawn pressed 4.\nFace 2, side wall 1, rear web 1.5 with a 2.5 hole.\nFree face at z = 370. 1e5 to 1e7 ohm end to end.'); s.note(DEPTH+23, -4.7, 80, 130, 'Rear web bonded to the sleeve with\nresistive silicone. No spring, no copper.\nSoft silicone, about 9 N at 4 (estimate).'); s.note(530, 0, 262, 250, 'Three 200 megohm in series (0.6 gigaohm), 52.8 long x 8.6 tall.\nJoints crimped. Resistor 3 goes to the board copper.'); s.note(DEPTH+12, 11, 112, 250, 'AIMING CONE: mouth 2 ahead of the free pad\nface, 17 bore around the pad, 16.0 on the sleeve.\n1.5 rim, 21 OD hub from 15 back, 38 long')
 s.note(DEPTH+PAD_T+40, -8.4, 146, 130, 'PAD SLEEVE: hollow, wall 1, resistive skin on\nthe front 50, bare 20 socket over the post tube.\nResistor 1 lead bonded to its rear shoulder.'); s.note(600, -14, 215, 130, 'POST SOCKET: 16.0 bore, 12 high.\n40 base 3 high, tapers to 24 dia.\nBonded to the board')
 s.txt(232, 66, 'Top: side cut through the axis, post tube 15.875 OD x 12.7 ID.\nBelow left: base board seen from behind the cup, the same view\nas the end plate. The copper is on the far face.')
 s.at(90, 58, .9); s.circ(0, 0, BOARD_D, 'g10')
@@ -156,7 +156,7 @@ s.txt(312, 126, 'DUST PETALS, 2 off, film 0.5 thick.\n12 slits from the hole to 
 s.at(92, 56, .34); s.circ(0, 0, PETAL_D, 'peek'); s.circ(0, 0, KEEPER_ID, 'white'); s.dh(-93.7, 93.7, 100, 0, '187.4')
 s.txt(128, 72, 'PETAL KEEPER, 1 off\n187.4 OD x 176 ID x 3.5 (mouth: 176 clear).\nHeld over the petals by three dabs of silicone,\nso the petals can be changed.')
 # ================= 5 latch
-s = Sheet('Latch fingers, latch ridge, seat band', 'PEEK (bench: print)', '2.6:1, 3:1, 1:2.5', notes=('A straight push clicks, a straight pull releases. Calculated with friction 0.3: push in 15 N, hold 33 N (26 to 44 N for friction 0.2 to 0.4). The pad adds 7 N to the push and takes 7 N off the pull. First design, not tested, and not calculated cold.',
+s = Sheet('Latch fingers, latch ridge, seat band', 'PEEK (bench: print)', '2.6:1, 3:1, 1:2.5', notes=('A straight push clicks, a straight pull releases. Calculated with friction 0.3: push in 15 N, hold 33 N (26 to 44 N for friction 0.2 to 0.4). The pad adds 9 N to the push and takes 9 N off the pull. First design, not tested, and not calculated cold.',
           'The six fingers ring the rod, so they also center it: the rod can shift 0.56 inside the bumps and the ridge stands 1.00 past them, so an off-center wand still clicks.',
           'One-sided tolerances keep that true: 17 bore +0/-0.3, 19 ridge +0.3/-0. At the tight limit both forces rise about 30 percent.'))
 s.at(80, 186, 2.6); s.circ(0, 0, 2*(THROAT_ID/2+FINGER_T), 'peek'); s.circ(0, 0, BUMP_ID, 'white')
@@ -170,7 +170,7 @@ gz = cq.Solid.makeBox(60, 60, 62, vec(-30, -30, THROAT_Z-41))
 for n in ('centering-guide', 'latch-ridge', 'rod-tube'): s.sec(P[n][0].intersect(gz), P[n][1])
 s.cl(THROAT_Z-50, THROAT_Z+16)
 s.dh(FINGER_Z0, THROAT_Z, 27, 20, '40 finger, 2 thick'); s.dh(BUMP_Z0, BUMP_Z1, -20, -14, '5'); s.dh(BUMP_RAMP0, BUMP_Z0, -20, -12, '8'); s.dv(-12, 12, THROAT_Z+22, THROAT_Z, '24 throat', right=True)
-s.txt(212, 128, 'SEATED (2.6:1), cut on the axis. Tip pressed 3 into the pad: the ridge has just\npassed the bumps and rests on them. z = 160 is 160 behind the metal rim.\nBump: inward to 17 bore, 8 long lead-in, 5 flat, square rear corner (break 0.1 only).')
+s.txt(212, 128, 'SEATED (2.6:1), cut on the axis. Tip pressed 4 into the pad: the ridge has just\npassed the bumps and rests on them. z = 160 is 160 behind the metal rim.\nBump: inward to 17 bore, 8 long lead-in, 5 flat, square rear corner (break 0.1 only).')
 s.at(48, 80, 3.0); L1 = RIDGE_DZ/math.tan(math.radians(RAMP_OUT)); L3 = RIDGE_DZ/math.tan(math.radians(RAMP_IN)); LT = L1+RIDGE_FLAT+L3
 for sg in (1, -1): s.poly([(0, sg*W_OD/2), (L1, sg*RIDGE_D/2), (L1+2, sg*RIDGE_D/2), (LT, sg*W_OD/2)], 'peek')
 s.cl(-4, 10); s.dh(0, LT, -13, -W_OD/2, f'{LT:.2f}'); s.dv(-W_OD/2, W_OD/2, -5, 0, '15.875'); s.dv(-RIDGE_D/2, RIDGE_D/2, 14, L1+2, '19 +0.3/-0', right=True)

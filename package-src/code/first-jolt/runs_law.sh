@@ -26,4 +26,4 @@ b 0.18 .1 h180t40_s3 $H 40; b 0.25 .1 h250t40_s3 $H 40; b 0.35 .1 h350t40_s3 $H 
 a .25 .06 h250_ref6 $H; a .18 .06 h180_ref6 $H; b 0.18 .06 h180_ref6 $H; b 0.25 .1 h250r2_s3 $H 200 2.0; b 0.25 .1 h250solid_s3 "$H TIPER=3 POSTNER=3"; b 0.35 .06 h350_ref6 $H; b 0.5 .06 h500_ref6 $H; b 0.25 .06 h250r2_ref6 $H 200 2.0
 # a shorter tip, 160 mm, on the same 850 mm wand
 b 0.25 .1 h250t160_s3 $H 160; b 0.25 .06 h250t160_ref6 $H 160; a .25 .1 h250t160_s3 $H .16; a .25 .06 h250t160_ref6 $H .16
-grep -E "${ONLY:-.}" $J > $J.run; seq $(wc -l < $J.run) | xargs -P ${JOBS:-3} -I{} sh -c "sed -n {}p $J.run | sh"   # one line per job; xargs on a Mac cannot pass lines this long
+while read -r l; do f=${${l##*> }%% *}; [[ -s $f ]] || echo "$l"; done < $J > $J.run; wc -l $J $J.run; seq $(wc -l < $J.run) | xargs -P ${JOBS:-3} -I{} sh -c "sed -n {}p $J.run | sh"   # one line per job; xargs on a Mac cannot pass lines this long

@@ -28,7 +28,7 @@ ol.refs li{margin-bottom:2pt;overflow-wrap:anywhere}
 <figcaption>Figure 1. Draining the suit at the foot of the ladder. One cup stands on each side.</figcaption>
 </figure>
 
-<p><strong>The result and its limit.</strong> Nothing has been built or tested: all figures here are calculated, estimated, assumed or published. The steady current is 0.046 mA, 4 times under the 0.2 mA target. The spark also sends a brief pulse through glove and suit. <strong>Our declared peak is 0.24 mA, into the palm of the glove: under the 1.0 mA limit, for a spark we had to assume.</strong> It is the highest of 8 model runs (0.12 to 0.24) for a spark that builds in 0.3 billionths of a second (0.3 ns), averaged over 1 ns, our choice (over 0.3 ns, 0.68 to 1.5). Over the suit the same spark gives 0.07 to 0.16 mA. A 0.17 ns spark gives up to 0.56 and 0.63. <strong>Some sparks would still break the limit:</strong> a 0.085 ns one gives up to 2.5 into the palm, and a 0.17 ns one that is also four times wider 2.0. A published spark law gives at most 0.10, but it is for bare metal. <strong>Only a vacuum test can show which is right.</strong></p>
+<p><strong>The result and its limit.</strong> Nothing has been built or tested: all figures here are calculated, estimated, assumed or published. The steady current is 0.046 mA, 4 times under the 0.2 mA target. The spark also sends a brief pulse through glove and suit. <strong>Our declared peak is 0.24 mA, into the palm of the glove: under the 1.0 mA limit, for a spark we had to assume.</strong> It is the highest of 8 model runs (0.12 to 0.24) for a spark that builds in 0.3 billionths of a second (0.3 ns), averaged over 1 ns, our choice (over 0.3 ns, 0.53 to 1.3). Over the suit the same spark gives 0.05 to 0.16 mA. A 0.17 ns spark gives up to 0.56 and 0.63. <strong>Some sparks would still break the limit:</strong> a 0.085 ns one gives up to 2.5 into the palm, and a 0.17 ns one that is also four times wider 2.0. A published spark law gives at most 0.10, but it is for bare metal. <strong>Only a vacuum test can show which is right.</strong></p>
 
 <h2>How it works, from contact to climb</h2>
 <p>Times are untried estimates. Indoors, beforehand, the crew member clips both leads to a bare metal eyelet at the hip and meters each wand.</p>
@@ -54,7 +54,7 @@ ol.refs li{margin-bottom:2pt;overflow-wrap:anywhere}
 <p>The wand is a glass-epoxy tube with nine resistors in series, 1.2 gigaohms, and a hollow resistive tip 200 mm long. It reaches 650 mm ahead of an insulating grip with a guard disc. A folding or sliding wand stows shorter, but adds a step, a gap for dust and a break in the insulation. Stowed, ours stands about 70 mm above the backpack in our drawing.</p>
 
 <h3>A foam-lined cup, not a bare one</h3>
-<p>The cup is a 127 mm aluminum tube, 610 mm long, bonded to the lander. Its metal wall surrounds the spark. A 19.1 mm lining of carbon-loaded foam, a radio-wave absorber, starts 90 mm behind the rim and soaks up the first pulse. In our models the lining cuts the current over the suit 32 to 59 times.</p>
+<p>The cup is a 127 mm aluminum tube, 610 mm long, bonded to the lander. Its metal wall surrounds the spark. A 19.1 mm lining of carbon-loaded foam, a radio-wave absorber, starts 90 mm behind the rim and soaks up the first pulse. In our models the lining cuts the current over the suit 37 to 59 times.</p>
 
 <h3>Flare, petals, guide and latch</h3>
 <p>A wide flare and a cone guide lead the tip from a 176 mm clear mouth to a 24 mm throat, allowing about 5 degrees of aim error either way. The rear of the guide is split into six spring fingers around the rod. A ridge on the rod snaps past them with a click, wherever the rod sits in the throat. A straight pull of about 24 N releases it (calculated, at room temperature). A black band on the wand hides about 2 mm before the click, so only the click means seated.</p>
@@ -97,7 +97,7 @@ ol.refs li{margin-bottom:2pt;overflow-wrap:anywhere}
 <tr><th scope="row">Electric field</th><td>Strongest at the tip, inside the cup. Suit and glove stay low</td><td>In MV/m (million volts per meter): suit 0.3, glove 0.7 to 0.9, tip 19</td><td>Static field model, clean parts</td></tr>
 <tr><th scope="row">Power, 40 W limit</th><td>Discharge needs none. Lander heaters keep cups at 233 K</td><td>All included: 33 W idle, 36 W active, capped at 40 W. Without heaters 0.5 and 3 W</td><td>Hand calculation, estimate</td></tr>
 <tr><th scope="row">Bonding</th><td>Jaw on bare eyelet. Wide foil from cup to lander</td><td>Suit side of the eyelet belongs to the suit</td><td>Jaw still to be designed</td></tr>
-<tr><th scope="row">Buildable parts</th><td>Stock tube and resistors, machined or printed parts</td><td>56 parts list lines: 84% have a material, 68% a tolerance, 61% both and a source (25% a named stock part)</td><td>Solid models, count</td></tr>
+<tr><th scope="row">Buildable parts</th><td>Stock tube and resistors, machined or printed parts</td><td>58 parts list lines: 83% have a material, 67% a tolerance, 60% both and a source (24% a named stock part)</td><td>Solid models, count</td></tr>
 <tr><th scope="row">Gloved use, low light</th><td>One hand, straight push. White flare, click, tone, light</td><td>About 5 degrees aim allowance</td><td>Geometry. Needs a suited trial</td></tr>
 <tr><th scope="row">Size carried and fitted</th><td>Wand at hip and backpack. Cup at ladder foot</td><td>Wand 850 mm. Cup about 675 mm long, 195 mm across</td><td>Solid models</td></tr>
 <tr><th scope="row">Wear</th><td>Tip, pad, fingers and petals rub</td><td>Needed life: 32 insertions. Pass: click force and contact unchanged</td><td>Test planned, not analyzed</td></tr>
@@ -125,9 +125,9 @@ ol.refs li{margin-bottom:2pt;overflow-wrap:anywhere}
 <h2>What is not yet proven, and what we do first</h2>
 <p>In order of how much each could change the design:</p>
 <ol>
-<li><strong>Spark speed and width in vacuum.</strong> If a measured spark is over the limit, we would lengthen the tip again, at the cost of more voltage on the post. A spark jumping early to bare metal gives 0.27 to 0.89 mA at 0.3 ns and 1.1 to 2.9 at 0.17 ns (stand-in model). The foam conducts too, so the pad may not spark first.</li>
+<li><strong>Spark speed and width in vacuum.</strong> If a measured spark is over the limit, we would lengthen the tip again, at the cost of more voltage on the post. A spark jumping early to bare metal gives 0.25 to 0.98 mA at 0.3 ns and 1.3 to 2.9 at 0.17 ns (stand-in model). The foam conducts too, so the pad may not spark first.</li>
 <li><strong>Momentary overvoltage on resistors.</strong> At contact the charge on the long tip lands on the post: one 53 mm resistor there can see 46 to 71 kV (rated 20) for up to about 4 ms. That is 2.3 to 3.6 times rating, the price of the long tip. In a published test in liquid argon the weakest of 100 smaller parts broke down at 3.2 times [3].</li>
-<li><strong>Dusty surfaces.</strong> We found no flashover data for silicate dust on insulators in vacuum. A flashover along the whole wand would put 1.4 to 3.5 amperes over the suit for about a nanosecond, then 0.092 mA.</li>
+<li><strong>Dusty surfaces.</strong> We found no flashover data for silicate dust on insulators in vacuum. A flashover along the whole wand would put 1.4 to 3.6 amperes over the suit for about a nanosecond, then 0.092 mA.</li>
 <li><strong>People.</strong> Carry position, aim, forces and times, in a suited mock-up.</li>
 <li><strong>Cold and materials.</strong> Lead bending, tip resistance, foam outgassing, latch and wear.</li>
 </ol>

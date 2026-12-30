@@ -46,7 +46,7 @@ print('Published spark law and gloved hand: the saved field model runs against t
 sys.path.insert(0, os.path.join(H, 'first-jolt')); import law_table as lt; LD = os.path.join(H, 'results/spark-law'); q = {f[:-4]: lt.read(os.path.join(LD, f)) for f in os.listdir(LD) if f.endswith('.txt')}
 P1 = [v for k, v in q.items() if re.fullmatch(r'[AB]h\d+_P1', k)]; S3 = [v for k, v in q.items() if re.fullmatch(r'(A|B)h\d+_s3', k) and k not in ('Ah350_s3', 'Ah500_s3')]   # those two model a wider spark
 T40 = [v for k, v in q.items() if k.endswith('t40_s3')]   # the earlier design
-for nm, R, k, v in (('law, 1 mm gap, over the suit', P1, 'net', .052), ('law, 1 mm gap, into the palm', P1, 'palm', .098), ('0.3 ns spark with a hand, over the suit', S3, 'net', .167), ('0.3 ns spark with a hand, into the palm (the declared peak)', S3, 'palm', .292), ('same with the earlier 40 mm tip, into the palm', T40, 'palm', 1.53), ('same with the earlier 40 mm tip, over the suit', T40, 'net', .84)):
+for nm, R, k, v in (('law, 1 mm gap, over the suit', P1, 'net', .057), ('law, 1 mm gap, into the palm', P1, 'palm', .100), ('0.3 ns spark with a hand, over the suit', S3, 'net', .162), ('0.3 ns spark with a hand, into the palm (the declared peak)', S3, 'palm', .244), ('same with a 40 mm tip, into the palm', T40, 'palm', 1.96), ('same with a 40 mm tip, over the suit', T40, 'net', 1.05)):
     check(f'{nm}, highest of {len(R)} runs, mA', max(x[k][1] for x in R), v, .006)
 print('Hardware')
 o = out('heater_cap.py', cwd='thermal'); check('heaters, average, W', float(re.search(r'233 K: petals ([\d.]+)', o)[1]), 33, .5); check('warm-up from 55 K, h', float(re.search(r'233 K:.*?warm up.*?: ([\d.]+) h', o, re.S)[1]), 11, .5)
@@ -58,11 +58,11 @@ for nm, m in (('beta (PERT) curves', lambda a,b,c: (a+4*b+c)/6), ('triangular cu
     w = [m(*r) for r in T]; hold = m(6,7,11); v = {'b': (35, 50), 't': (40, 58)}[nm[0]]
     check(f'crew time, average, {nm}, s', sum(w), v[0], .5); check('  same, all but the hold 1.55 times longer (middle of the Apollo range), s', hold + 1.55*(sum(w)-hold), v[1], .5)
 if '--slow' in sys.argv:
-    print('First jolt, declared case: 0.3 ns spark, resistors near catalog capacitance, 1 ns average.\nThese two runs have no hand on the grip and give the current over the suit, 0.06 to 0.16 mA in 10 runs. The program B run here is the highest. The declared peak, 0.29 mA into the palm, is checked above from the saved runs with a hand.')
+    print('First jolt, declared case: 0.3 ns spark, resistors near catalog capacitance, 1 ns average.\nThese two runs have no hand on the grip and give the current over the suit, 0.05 to 0.16 mA in 10 runs. The declared peak, 0.24 mA into the palm, is checked above from the saved runs with a hand.')
     e = {**os.environ, 'OMP_NUM_THREADS': '1'}; J = os.path.join(H, 'first-jolt')
     b = subprocess.Popen([sys.executable, 'jolt_solver2.py', '0.5', '1', '1', '.1', 'fixed', '0.5', '70'], cwd=J, stdout=subprocess.PIPE, text=True, env={**e, 'LEADR': '16e3', 'TIPER': '1.7', 'WAND': '.65', 'DEPTH': '.37', 'POSTL': '238', 'TIPLEN': '200', 'POSTN': '74', 'POSTNER': '1.7', 'RODER': '20', 'POSTER': '20', 'WX': '1.5'})
     a = subprocess.Popen([sys.executable, 'jolt_solver1.py', '.25', '0', '1.2e9', '.6e9', '.37', '238', '.1'], cwd=J, stdout=subprocess.PIPE, text=True, env={**e, 'WAND': '0.65', 'AFTER': '7e-8', 'LEAD': '1.1', 'TIPR': '1e6', 'ARCI': '1', 'GRADE': '20,420,20', 'TIP': '.2', 'TIPER': '1.7', 'POSTN': '74', 'LEADRES': '16e3', 'POST': '.6e9', 'LOSSY': '.2,19.1,90,-238,1.55', 'ARM': '1.0'})
     import json
-    check('program B, 0.5 mm grid, wider space, over the suit, mA', json.loads(b.communicate()[0].strip().split('\n')[-1])['out1'], .161, .002)
-    check('program A at its 0.25 setting, over the suit, mA', float(a.communicate()[0].strip().split('\n')[-1].split('|')[2].split('/')[1]), .0764, .001)
+    check('program B, 0.5 mm grid, wider space, over the suit, mA', json.loads(b.communicate()[0].strip().split('\n')[-1])['out1'], .141, .002)
+    check('program A at its 0.25 setting, over the suit, mA', float(a.communicate()[0].strip().split('\n')[-1].split('|')[2].split('/')[1]), .0726, .001)
 print('\nAll match.' if not bad else f'\n{bad} DIFFERENT'); sys.exit(bool(bad))
