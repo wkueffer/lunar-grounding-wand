@@ -146,7 +146,7 @@ Part numbers are examples that meet the need. Check stock and price before you o
 
 ### D. Shop supplies
 
-Solder, electrical tape, floor tape, hot glue, spray glue, 90 percent rubbing alcohol, clean gloves, 8 insulated clip leads, a switched power strip, a tape measure, a 3/16 inch drill bit.
+Solder, electrical tape, floor tape, hot glue, spray glue, 90 percent rubbing alcohol, clean gloves, 8 insulated clip leads, a switched power strip, a tape measure, a 3/16 inch drill bit. Tools: soldering iron, drill, pipe cutter, wire stripper, hot glue gun, wrench.
 
 ### E. Test 6 only
 
@@ -233,14 +233,14 @@ Seven short modules and one long one, the wand. Each short module is 600 megohms
 
 1. Cut 3 inches of 10-32 rod and screw a knob onto it. Slide the spring on.
 2. Push the rod through the hole in the back wall of the pad stand, so the spring sits in its pocket and the knob lies in the trough. Hold it from behind with two nuts and a ring terminal. The knob must spring back when pushed.
-3. Run a wire from the ring terminal to module 4, and from module 4 to the lamp box.
+3. Run a wire from the ring terminal to module 4, and from module 4 to the lamp box. Lay module 4 and both its wires on foam blocks 6 inches high.
 
 ### D. Dummy suit
 
 1. Cut foil 20 by 44 inches for each face of the foam board, corners rounded to about 2 inches. Glue one to each face, centered, with no wrinkles.
 2. Cover every foil edge with three layers of electrical tape, half on the foil and half on the foam.
 3. Fold the bare end of a wire flat and hold it on the bottom foil with foil tape. Do the same with a 3 inch wire on the top foil, at the end away from the dome. That one goes to module 1.
-4. Landing post: 10-32 rod inside a 5 inch piece of aluminum tube, a knob on top, a fender washer and nut below, 6 inches high in all. Stand it on the top foil near the corner closest to both the dome and the rig person, washer flat on bare foil. Slide a 4 inch square of foam board with a snug hole down over it and hot-glue the square to the foil. It holds the post up and the washer down. The link and both hooks touch the dummy only here.
+4. Landing post: 10-32 rod inside a 5 inch piece of aluminum tube. At the foot, a nut with a fender washer under it, the rod ending flush with the underside of the washer. Slide a 4 inch square of foam board with a snug hole down over the tube, then screw the knob on top, 6 inches high in all. Stand it on the top foil near the corner closest to both the dome and the rig person, washer flat on bare foil, and hot-glue the square to the foil. It holds the post up and the washer down. The link and both hooks touch the dummy only here.
 5. **Never put a screw through the foam.** It would reach the bottom foil.
 6. For test 6 only, build a second one.
 
@@ -374,7 +374,7 @@ Generator unplugged, nothing charged. Write every value down.
 | 8 | Both gaps | Slide in the gauges, then take them out | 10 mm and 15 mm |
 | 9 | Wand slide | Pull it in and out by its cords ten times | The tip lands on the pad every time, and the pad springs |
 | 10 | Light box, current | Motor unplugged, nothing charged. **Laptop on its own battery, charger and everything else unplugged from it:** a grounded laptop would ruin the converter. USB in, serial monitor at 115200. The second number on each line is nanoamps. 9 volt battery and the 10 megohm resistor in a row from IN to PLATE. Then the same with module 1 in place of the 10 megohms | About 890 and 15 nanoamps, either sign, with the relay at rest. Set `CAL` so the first one is right. The second is then within 2 |
-| 11 | Light box, good path | Rig wired for test 8, dummy not charged, chains off, holding string's link lifted. Wand in | Green within 4 seconds, five times out of five. The step on the serial monitor is 13 to 18 nanoamps |
+| 11 | Light box, good path | Rig wired for test 8, dummy not charged, chains off, link lifted. Wand in | Green within 4 seconds, five times out of five. The step on the serial monitor is 13 to 18 nanoamps |
 | 12 | Light box, no path | Wand parked for 30 seconds. Then wand in, with a clip lead across the sense resistor. **Then take the clip lead off, unplug the USB cable, and only after that plug the motor back in** | Amber and NO PATH both times, never green |
 
 ## 11. Run cards
@@ -392,13 +392,13 @@ Print these and tape them up at the line. The rig person reads each line aloud a
 7. **Wand in,** within 3 seconds. Say "contact". Leave it for the time the test asks.
 8. **Wand out,** all the way back.
 9. **Dump hook** on the landing knob for 2 seconds. Read meter 1 and meter 2 aloud.
-10. **Ground hook** on the landing knob, on the dome, then on the "out" screw of the lamp box, 2 seconds each.
+10. **Ground hook** on the landing knob, on the dome, on the knob of the dump hook, then on the "out" screw of the lamp box, 2 seconds each.
 11. **Ground chains** on the landing knob and on the dome. Then link down. It was still charged, so expect a small snap. Look: it rests on the dome and on the landing knob. If it does not, touch it with the ground hook before you go on.
 12. **Say "safe".** Only now may the rig person cross the line. First job there: clip the short across the lamp box, holding the clips by their insulation.
 
 **If anyone says "stop", at any line: motor off at once. Wait 10 seconds. Then do lines 8 to 12, every one of them, even if the wand never went in.**
 
-These lines empty the dummy, the dome, the lifted link and the lamp box. All four can hold a charge after the motor is off. After a stop for a meter that read zero, treat the dome as fully charged until line 10 is done.
+These lines empty the dummy, the dome, the lifted link, the dump hook and charge meter 1. All of them can hold a charge after the motor is off. The lamp box keeps a small charge of its own until the clip in line 12 goes on. After a stop for a meter that read zero, treat the dome as fully charged until line 10 is done.
 
 | Test | Change to the run card |
 |---|---|
@@ -425,13 +425,13 @@ These lines empty the dummy, the dome, the lifted link and the lamp box. All fou
 
 1. Lines 1 and 2 of the run card, with the third chain on the second landing knob as well.
 2. Camera on. All three chains off. Look: the link still rests on the dome and the first landing knob. Everyone behind the line. Everyone says "clear".
-3. Motor on. Wait until the voltage meter holds steady and read it aloud. At or above the stop reading, or still near zero after 5 seconds, say "stop".
+3. Motor on. Wait until the voltage meter holds steady and read it aloud. At or above the stop reading, or if it still reads zero, or less than half of what test 1 gave, after 5 seconds, say "stop".
 4. Link up. Motor off.
 5. Join them. *Wire runs:* lay the wire on pipe 3 across both landing knobs for 1 second. Lift it off, set the wire down on bare ground plate at least 12 inches from both dummies, and leave it there until line 10. It comes away charged, and this empties it. *Wand runs:* wand in for 3 seconds, then wand out, all the way back.
 6. Dump hook on the first landing knob for 2 seconds. Read meter 2 aloud.
 7. Read meter 2 aloud once more, then dump hook on the second landing knob for 2 seconds. Read it again. The rise between these two readings is the second dummy.
-8. Ground hook on both landing knobs, on the dome, then on the "out" screw of the lamp box, 2 seconds each.
-9. All three chains on. Link down. Look: it rests on the first landing knob and on the dome.
+8. Ground hook on both landing knobs, on the dome, on the knob of the dump hook, then on the "out" screw of the lamp box, 2 seconds each.
+9. All three chains on. Link down. Look: it rests on the first landing knob and on the dome. If it does not, touch it with the ground hook before you go on.
 10. Say "safe".
 
 Stand at the line near the dome end, so that no pipe or wire passes over the second dummy.
@@ -522,7 +522,7 @@ The brackets cover lamps that light at 65 to 95 volts. The last column is the ch
 2. Lay the dry nylon sheet on the foil, tie on a nylon cord long enough to reach past the line, and rub the sheet with wool.
 3. Everyone behind the line. Chain off with pipe 2. Dump hook on the landing knob: meter 2 should read about zero.
 4. Read meter 2 again. Pull the cloth off by its cord. Dump hook again, and read the rise.
-5. Ground hook, then chain, on the landing knob before anyone comes near. With the chain off, treat the foil as high voltage: cloth can charge it to thousands of volts. If anyone says "stop", go straight to this step. Three runs.
+5. Ground hook on the landing knob and on the knob of the dump hook, then chain on the landing knob, before anyone comes near. With the chain off, treat the foil as high voltage: cloth can charge it to thousands of volts. If anyone says "stop", go straight to this step. Three runs.
 
 - **Expect:** a reading that is not zero after the cloth is lifted. No pass line.
 

@@ -97,6 +97,12 @@ Those runs come from `package-src/code/first-jolt/runs_A.sh` and `runs_B.sh` (`O
 
 **Design plates (`entry-src/canvas/`).** Each of `hero.py`, `section.py`, `steps.py`, `length.py`, `lamp.py`, `options.py` and `specs.py` writes one board to `project/*.dc.html` and `*.preview.html`; `./shot2.sh Main 1800 1240` renders a PNG. The top-level `drawing/` folder (local) is an older copy of these scripts.
 
+**Van de Graaff test (`experiments/van-de-graaff/`).** `README.md` is the source. After an edit run `python3 make_log.py` (writes `data-log.xlsx` and checks it with made-up good and bad readings), then `python3 make_pdf.py`. The figures come from `fig/make.py`, the print files from `print/build.py` (needs the venv), the expected readings from `predict.py`. `zsh light-box/sim/run.sh` runs the Arduino code against a model of the rig (40 s, needs `clang++`).
+
+## Branch policy
+
+`main` is protected on GitHub: a pull request, the owner's approval and two checks (`contest-rules`, `reproduce`), with no force push and no deletion. The owner can bypass it, because GitHub does not let anyone approve their own pull request. An agent using the owner's account can bypass it too, so push to `main` only when the owner has asked for that change to be public. `CONTRIBUTING.md` says who may send a change under the contest's rules. The check in `.github/workflows/rules.yml` counts the seven boxes in `.github/pull_request_template.md`: change both together.
+
 ## Traps
 
 - The older studies in `analysis/` (local) still hold fixed paths. Everything in the public copy finds its files from its own location.
