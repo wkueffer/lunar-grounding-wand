@@ -50,7 +50,7 @@
   "evidence": "04 sheet 6; 05 row 62"
  },
  "risk:0": {
-  "attack": "The spark is assumed, not measured. The hand is a metal ring in the model, not a real glove. Over 0.3 ns it reads 0.53 to 1.3 mA. Two coarser runs of program A, which model a wider spark, read up to 0.36.",
+  "attack": "The spark is assumed, not measured. The hand is a metal ring in the model, not a real glove. Over 0.3 ns it reads 0.53 to 1.3 mA. Two coarser runs of program A, which model a wider spark, read up to 0.36. The voltmeter planned for the grip is not in these runs.",
   "claim": "Declared peak 0.24 mA into the palm for a 0.3 ns spark, 1 ns average, at 110 kV: under the 1.0 mA limit, the highest of 8 runs (0.12 to 0.24)",
   "evidence": "09 sheet hand and spark law, the assumed 0.3 ns rows; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
   "status": "supported with a caveat"
@@ -127,7 +127,7 @@
  "concept:0": {
   "evidence": "09 sheet hand and spark law, the assumed 0.3 ns rows; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
   "claim": "Declared first-pulse peak 0.24 mA into the palm of the glove, under the 1.0 mA limit for a 0.3 ns spark",
-  "attack": "The spark is assumed, not measured. The hand is a metal ring in the model, not a real glove. Two coarser runs of program A, which model a wider spark, read up to 0.36. A 0.085 ns spark is over."
+  "attack": "The spark is assumed, not measured. The hand is a metal ring in the model, not a real glove. Two coarser runs of program A, which model a wider spark, read up to 0.36. A 0.085 ns spark is over. The voltmeter planned for the grip is not in these runs."
  },
  "concept:1": {
   "claim": "0.24 mA is the highest of 8 model runs with a gloved hand on the grip, which read 0.12 to 0.24",
@@ -218,7 +218,7 @@
  },
  "jolt:0": {
   "claim": "Declared peak 0.24 mA into the palm for a 0.3 ns spark, 1 ns average, at 110 kV: under the 1.0 mA limit, the highest of 8 runs (0.12 to 0.24)",
-  "attack": "The spark is assumed, not measured. The hand is a metal ring in the model, not a real glove. Over 0.3 ns it reads 0.53 to 1.3 mA. Two coarser runs of program A, which model a wider spark, read up to 0.36.",
+  "attack": "The spark is assumed, not measured. The hand is a metal ring in the model, not a real glove. Over 0.3 ns it reads 0.53 to 1.3 mA. Two coarser runs of program A, which model a wider spark, read up to 0.36. The voltmeter planned for the grip is not in these runs.",
   "evidence": "09 sheet hand and spark law, the assumed 0.3 ns rows; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
   "status": "supported with a caveat"
  },
@@ -436,7 +436,7 @@
  "electrical:0": {
   "claim": "Declared peak 0.24 mA into the palm for a 0.3 ns spark, 1 ns average, at 110 kV: under the 1.0 mA limit, the highest of 8 runs (0.12 to 0.24)",
   "evidence": "09 sheet hand and spark law, the assumed 0.3 ns rows; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
-  "attack": "The spark is assumed, not measured. The hand is a metal ring in the model, not a real glove. Over 0.3 ns it reads 0.53 to 1.3 mA. Two coarser runs of program A, which model a wider spark, read up to 0.36.",
+  "attack": "The spark is assumed, not measured. The hand is a metal ring in the model, not a real glove. Over 0.3 ns it reads 0.53 to 1.3 mA. Two coarser runs of program A, which model a wider spark, read up to 0.36. The voltmeter planned for the grip is not in these runs.",
   "status": "supported with a caveat"
  },
  "risk:5": {
@@ -447,7 +447,8 @@
  },
  "concept:25": {
   "claim": "Each resistor runs well inside its rating once settled: 4.6 of 15.8 kV for the 100 megohm parts, 9.2 of 20 kV for the 200 megohm parts",
-  "attack": "True only with no fault. With the clip and post both bridged, a 200 megohm rod part sees 18.3 of 20 kV. 15.8 is a power limit."
+  "attack": "True only with no fault. With the clip and post both bridged, a 200 megohm rod part sees 18.3 of 20 kV. 15.8 is a power limit.",
+  "evidence": "09 sheet wand and post voltage rows 3-6; 09 sheet faults row 2"
  },
  "concept:26": {
   "claim": "At contact one 53 mm length of post sees 46 to 71 kV, 2.3 to 3.6 times its rating",
@@ -485,7 +486,8 @@
  },
  "operations:1": {
   "attack": "Steady current only. At contact a post part sees 2.3 to 3.6 times its rating.",
-  "evidence": "110 kV / 2.4 gigaohm = 0.046 mA; sqrt(2.5 W x 100 megohm) = 15.8 kV; 05 rows 13, 48, 49, 56"
+  "evidence": "110 kV / 2.4 gigaohm = 0.046 mA; sqrt(2.5 W x 100 megohm) = 15.8 kV; 05 rows 13, 48, 49, 56",
+  "where": "04 s6; 05 rows 13, 48, 49, 56"
  },
  "operations:6": {
   "claim": "System mass 14.71 kg, 17.65 kg with 20 percent growth, under 20 kg.",
@@ -673,11 +675,13 @@
  },
  "operations:15": {
   "claim": "Push about 24 N at the click, 9 N of it from the pad.",
-  "evidence": "supplement/code/results/check.txt friction lines, latch 15 N; 9 N pad on 04 sheet 3"
+  "evidence": "supplement/code/results/check.txt friction lines, latch 15 N; 9 N pad on 04 sheet 3",
+  "where": "06 Forces; 04 s5; 05 row 23"
  },
  "operations:16": {
   "claim": "Pull about 24 N releases the wand, 17 to 35 N for friction 0.2 to 0.4.",
-  "evidence": "supplement/code/results/check.txt, latch 26 to 44 N, less 9 N pad"
+  "evidence": "supplement/code/results/check.txt, latch 26 to 44 N, less 9 N pad",
+  "where": "06 Forces; 05 row 23; 11"
  },
  "operations:71": {
   "attack": "With the pad fitted expect 17 to 35 N at the hand. 11 V13 gives both."
@@ -693,7 +697,8 @@
   "attack": "Holds only if light and meter share no parts. Without a meter the same rule gives 6 bad pairs and 123 bad triples. Neither circuit is designed."
  },
  "operations:19": {
-  "evidence": "05 row 54"
+  "evidence": "05 row 54",
+  "where": "04 s8; 05 row 54; 07"
  },
  "operations:22": {
   "claim": "Step times: draw 7, push 6, count and verify 7, rail 1, pull 2, stow 4, margin 2 s.",
@@ -701,13 +706,15 @@
   "attack": "All are estimates that nobody has tried."
  },
  "operations:24": {
-  "evidence": "04 sheet 9; 05 row 45"
+  "evidence": "04 sheet 9; 05 row 45",
+  "where": "06 sees; 04 s9; 05 row 45"
  },
  "operations:27": {
   "evidence": "04 sheet 9; 05 row 45"
  },
  "operations:28": {
-  "evidence": "none in package"
+  "evidence": "none in package",
+  "where": "06 sees; 05 row 23"
  },
  "operations:29": {
   "evidence": "05 row 19; 04 sheet 4, 180 ID mouth"
@@ -716,7 +723,8 @@
   "attack": "Pure geometry for a glove about 0.75 m back. No suited trial."
  },
  "operations:32": {
-  "evidence": "05 row 64; 04 sheet 10"
+  "evidence": "05 row 64; 04 sheet 10",
+  "where": "06 Staying connected; 04 s10; 05 row 64"
  },
  "operations:36": {
   "attack": "With the light amber the meter in the grip has to settle it, and it is not designed."
@@ -762,7 +770,8 @@
   "claim": "Spark lands on a hollow resistive pad 370 mm inside the metal, with no metal near it."
  },
  "operations:66": {
-  "evidence": "05 rows 37 to 44"
+  "evidence": "05 rows 37 to 44",
+  "where": "05 rows 37 to 44"
  },
  "operations:68": {
   "evidence": "05 row 50; supplement/bench-test-log.xlsx sheet Tip resistance"
@@ -778,5 +787,20 @@
  },
  "risk:40": {
   "attack": "Lamp go-out voltage and dark start are not in the maker data. The grip meter is meant to settle it."
+ },
+ "concept:34": {
+  "evidence": "supplement/code/results/surface-margins.txt; 09 sheet wand and post voltage row 15"
+ },
+ "operations:14": {
+  "where": "06 sees; 05 row 24; 04 s5"
+ },
+ "operations:50": {
+  "where": "04 s6; 05 row 59"
+ },
+ "operations:65": {
+  "where": "04 s3; 05 row 13"
+ },
+ "risk:43": {
+  "evidence": "supplement/code/results/heaters.txt; 09-electrical-data.xlsx sheet heaters; 05-bill-of-materials.xlsx item 27-27 (4 x 20 W + 2 x 8 W = 96 W)"
  }
 }

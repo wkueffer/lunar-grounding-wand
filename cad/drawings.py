@@ -280,7 +280,7 @@ for x_ in (250, 420, 590): s.line([(x_, -200), (x_, 200)], lw=1.2, color='#777')
 for y_ in (-550, 550):
     s.rect(-250, y_-63.5, 360, y_+63.5, 'al'); s.poly([(-250, y_-64), (-310, y_-97), (-310, y_+97), (-250, y_+64)], 'white'); r_ = math.copysign(300, y_); s.line([(-400, r_), (150, math.copysign(200, y_))], lw=1.4, color='#777'); s.circ(-400, r_, 70, '#7a4fa3'); s.line([(-630, y_-190), (-630, y_+190)], lw=1.6, color='#c33')
 s.a.text(372, 66, 'each side of the ladder foot: a cup, a rail (dot)\nand a standing mark (red)', ha='center', fontsize=8)
-s.txt(16, 46, 'Rail and rung covers: resistive in bulk, 0.55 to 0.65 gigaohm to the lander. Never a backup\nfor a charged suit. The glove must pass 1e5 to 4e7 ohm for the rail to work as stated.\nThe tip travels 433 from flare mouth to pad: 300 is the step to the mark, the rest is the arm. The free\nhand can hold the rail at the mark and 300 behind it (shoulder to rail about 400 and 700). Wand in the\nouter hand, rail in the inner. All reaches are assumptions for the mock-up to check.')
+s.txt(16, 46, f'Rail and rung covers: resistive in bulk, 0.55 to 0.65 gigaohm to the lander. Never a backup\nfor a charged suit. The glove must pass 1e5 to 4e7 ohm for the rail to work as stated.\nThe tip travels {FLARE_L+DEPTH+PRESS:g} from flare mouth to pad: 300 is the step to the mark, the rest is the arm. The free\nhand can hold the rail at the mark and 300 behind it (shoulder to rail about 400 and 700). Wand in the\nouter hand, rail in the inner. All reaches are assumptions for the mock-up to check.')
 only = sys.argv[1:]
 with PdfPages('out/drawings.pdf', metadata={'Title': 'Resistive Wand and Shielded Cup, drawings', 'Creator': None, 'Producer': None, 'CreationDate': None}) as pdf:
     for sh in SHEETS:

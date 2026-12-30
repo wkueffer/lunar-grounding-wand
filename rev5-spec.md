@@ -18,7 +18,7 @@ Three parts:
 | resistive-tip | 160, 25 stem | 200, 25 stem | a longer tip lowers the first pulse, which makes up for the shorter wand |
 | rod-tube | 600 | 510 | |
 | rod resistors | eight 100 and two 200 megohm | six 100 and three 200 megohm, still 1.2 gigaohm | nine bodies fit behind the tip. The 200s sit second to fourth from the grip |
-| pad face, inside the rim | 420 | 370 | keeps the glove 280 mm outside the rim. With the pad left at 420 the field at the glove would be 1.02 MV/m, over our 1 MV/m line. At 370 it is 0.89, the same as today |
+| pad face, inside the rim | 420 | 370 | keeps the glove 280 mm outside the rim. With the pad left at 420 the field at the glove would be 1.02 MV/m, over our 1 MV/m line. At 370 it is 0.89, the same as revision 4 |
 | centering-guide | 180 to the throat | 140 to the throat | the latch ridge must sit on the rod, not on the tip. The wall leans 17 degrees from the axis (14 before) |
 | latch ridge, from the tip face | 223.5 | 214.5 | |
 | black band, from the tip face | 446 to 476 | 397 to 427 | |
@@ -61,7 +61,7 @@ Not changed: cup tube, foam, collar, petals, end plate, board, post tube, pad, a
 | Whole system with 20 percent growth | 17.8 kg | 17.7 kg | `cad/mass.py` |
 | Parts with a long lead time (SM108032006FE) | 14 | 18 | `cad/partslist.py` |
 
-**The cold press is fixed by pressing 4 mm instead of 3.** At 3 the 850 mm wand kept only 0.4 to 0.8 mm, and 5 percent of random draws fell under 0.5 with the cup heated (20 percent with the cup at 55 K too). At 4 almost none do (under 1 in 1,000): 2.1 in the middle and 1.3 for the worst 1 in 100 with the cup heated, 1.8 and 1.0 with it cold (`cold_press.py`, shrinkage and tolerances assumed). It needs no new part. The pad pushes back with about 9 N instead of 7 (estimate), still well under the 26 N that opens the latch. The revision 4 figure was first written as 1.8, which counted only the tip.
+**The cold press is fixed by pressing 4 mm instead of 3.** At 3 the 850 mm wand kept only 0.4 to 0.8 mm, and 5 percent of random draws fell under 0.5 with the cup heated (20 percent with the cup at 55 K too). At 4 almost none do (under 1 in 1,000): 2.1 in the middle and 1.3 for the worst 1 in 100 with the cup heated, 1.8 and 1.0 with it cold (`cold_press.py`, shrinkage and tolerances assumed). It needs no new part. The pad pushes back with about 9 N instead of 7 (estimate), well under the 24 N pull that opens the latch. The revision 4 figure was first written as 1.8, which counted only the tip.
 
 ### The sleeve or a shorter cup: both run, the sleeve stays
 
@@ -77,11 +77,11 @@ The pad comes 50 mm toward the mouth, so 50 mm of post has to be made up somehow
 | Rod, one 53 mm part | 23 to 31 kV, over its rating for up to 0.18 ms | 16 to 18 kV |
 | Press left in the cold, pressed 4 | 2.1 (1.3 at the low end) | 2.2 (1.4) |
 | New part | yes | no |
-| Cup | same tube, foam and mounts as today | 50 mm shorter and lighter |
+| Cup | same tube, foam and mounts as revision 4 | 50 mm shorter and lighter |
 
 **The pulse does not decide it.** The post does: it is the most stressed part, at up to 3.6 times its rating with the sleeve and 4.2 without. If a better post part is found, the shorter cup is the simpler choice.
 
-**Glove to spark is about 0.75 m, not 0.8.** The wand would stand about 70 mm above the backpack instead of 120.
+**Glove to spark is about 0.75 m, not 0.8.** The wand stands about 70 mm above the backpack, not 120.
 
 ## 2. The crew rule
 
@@ -133,35 +133,35 @@ The meter shows HIGH (over 1.1 kV) or LOW and the kilovolts, or NO PATH. It has 
 | Green, and the meter is blank | Green is enough. Climb, and report the meter. |
 | All four pairings tried, no green | Stay. Keep a wand in a cup. Flight control decides. |
 
-**No row lets anyone climb without green or a meter that was seen to fall.** That is the change from today's nine rows, which cannot serve as the backup as written: every charged climb in the model comes from a row that says "count 15, then go" or "most likely drained, so climb".
+**No row lets anyone climb without green or a meter that was seen to fall.** That is the change from the nine rows of revision 4, which cannot serve as the backup: every charged climb in the model comes from a row that says "count 15, then go" or "most likely drained, so climb".
 
 Every combination of faults **without the meter**, suit returning at 110 kV (`crew_rule.py`). The first block uses the published fault list. The second adds the light that turns green by itself, which that list leaves out.
 
 | Climbs while charged | 1 fault | 2 faults | 3 faults |
 |---|---|---|---|
 | **Published fault list**, cases | 22 | 216 | 1,248 |
-| Today's nine rows | 0 | 10 | 143 |
+| The nine rows of revision 4 | 0 | 10 | 143 |
 | The rule, with or without the backup table | **0** | **0** | **0** |
 | **With a light that turns green by itself**, cases | 24 | 255 | 1,582 |
-| Today's nine rows | 0 | 16 | 270 |
+| The nine rows of revision 4 | 0 | 16 | 270 |
 | The rule without the count of six | **1** | 27 | 244 |
 | **The rule with the count of six, with or without the backup table** | **0** | **6** | **123** |
 | Same, every resistor path drifted to 5.5 gigaohm | 0 | 7 | 143 |
 
 | Told to stay outside (published fault list) | 1 fault | 2 faults | 3 faults |
 |---|---|---|---|
-| Today's nine rows | 2 | 64 | 606 |
+| The nine rows of revision 4 | 2 | 64 | 606 |
 | The rule alone | 3 | 123 | 1,037 |
 | The rule, then the backup table | 3 | 99 | 929 |
 | Same, with a battery in each lamp box | 2 | 80 | 812 |
 
 The price is more people told to wait. The single faults that still strand someone are an open connection at the hip eyelet, no lander power, and plasma over 200 nA. A battery in each box removes the second, and the meter in the grip removes the second and third.
 
-**Better than today's table, but not zero.** The zeros on the published list follow from two things: nobody climbs without green, and that list has no false green after the push. So the whole rule rests on the green light. All six pairs that still go wrong are a false green together with a broken path. Green needs two separate circuits to agree (low current, and a contact check), and neither is designed. How people behave under stress is not modeled.
+**Better than the nine rows, but not zero.** The zeros on the published list follow from two things: nobody climbs without green, and that list has no false green after the push. So the whole rule rests on the green light. All six pairs that still go wrong are a false green together with a broken path. Green needs two separate circuits to agree (low current, and a contact check), and neither is designed. How people behave under stress is not modeled.
 
 ## 3. The time
 
-**The whole job averages 33 to 39 s today, and 35 to 40 s with the count of six.** With the Moon factor (1.4 to 1.7 times, as Apollo tasks ran) it is 50 to 58. Step times are our own estimates. Nobody has tried them. Reading the meter happens inside the count and is given no time of its own.
+**The whole job averages 35 to 40 s with the count of six. In revision 4 it was 33 to 39.** With the Moon factor (1.4 to 1.7 times, as Apollo tasks ran) it is 50 to 58. Step times are our own estimates. Nobody has tried them. Reading the meter happens inside the count and is given no time of its own.
 
 Three written answers from the organizers say the 30 s covers the discharge, which takes 4 s. **By that reading the entry is inside the limit.** A webinar speaker said it probably also covers connecting and disconnecting. This part is for that second reading.
 
@@ -169,7 +169,7 @@ Leaving the wand in the cup would have saved the most. It is out: the next astro
 
 | The wand is pulled out and stowed every time | Average, s | Nine in ten under | Tries within 30 s | Average with the Moon factor |
 |---|---|---|---|---|
-| Today, grip to stowed | 33 to 39 | 38 to 46 | 3 to 25% | 48 to 57 |
+| Revision 4, grip to stowed | 33 to 39 | 38 to 46 | 3 to 25% | 48 to 57 |
 | With the count of six | 35 to 40 | 40 to 47 | 1 to 12% | 50 to 58 |
 | A. And drawn through a slit, no flap | 31 to 37 | 37 to 44 | 8 to 38% | 45 to 53 |
 | B. A, clock starts with the wand in the hand at the mark | 27 to 32 | 32 to 38 | 40 to 81% | 37 to 45 |

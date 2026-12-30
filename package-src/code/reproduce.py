@@ -45,7 +45,7 @@ check('fastest rise by the published law, 2 mm gap, hand estimate (not in the en
 print('Published spark law and gloved hand: the saved field model runs against the entry (this does not rerun them)')
 sys.path.insert(0, os.path.join(H, 'first-jolt')); import law_table as lt; LD = os.path.join(H, 'results/spark-law'); q = {f[:-4]: lt.read(os.path.join(LD, f)) for f in os.listdir(LD) if f.endswith('.txt')}
 P1 = [v for k, v in q.items() if re.fullmatch(r'[AB]h\d+_P1', k)]; S3 = [v for k, v in q.items() if re.fullmatch(r'(A|B)h\d+_s3', k) and k not in ('Ah350_s3', 'Ah500_s3')]   # those two model a wider spark
-T40 = [v for k, v in q.items() if k.endswith('t40_s3')]   # the earlier design
+T40 = [v for k, v in q.items() if k.endswith('t40_s3')]   # a 40 mm tip on the same wand
 for nm, R, k, v in (('law, 1 mm gap, over the suit', P1, 'net', .057), ('law, 1 mm gap, into the palm', P1, 'palm', .100), ('0.3 ns spark with a hand, over the suit', S3, 'net', .162), ('0.3 ns spark with a hand, into the palm (the declared peak)', S3, 'palm', .244), ('same with a 40 mm tip, into the palm', T40, 'palm', 1.96), ('same with a 40 mm tip, over the suit', T40, 'net', 1.05)):
     check(f'{nm}, highest of {len(R)} runs, mA', max(x[k][1] for x in R), v, .006)
 print('Hardware')
