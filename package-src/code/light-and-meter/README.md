@@ -9,6 +9,7 @@ Two circuits, designed on paper with parts chosen, and simulated together. **Nei
 | `sim.py`, `common.py` | Both circuits running at once on one suit, wand and cup. `./run.sh` runs every case and writes `results.txt` (a few minutes). `python3 sim.py normal` runs one |
 | `design.md` | How each circuit was worked out: errors, times, and what each part failure does |
 | `loose_lead.py` | How much capacitance a broken-off lead can have (`../results/light-and-meter-loose-lead.txt`) |
+| `compare.py` | The meter listening to the cup, against using only its own check (`../results/light-and-meter-listening.txt`) |
 | `cap.py` | How much capacitance the meter adds near the hand (`../results/light-and-meter-capacitance.txt`) |
 | `../results/light-and-meter.txt` | The saved run |
 
@@ -25,12 +26,12 @@ Random draws of every part, the suit (180 to 260 pF), the start voltage (100 to 
 | Case | Green by 10 s | LOW by 10 s | Both by 10 s | Wrong: green, LOW, both together |
 |---|---|---|---|---|
 | Sound path, no plasma current | 100% | 99.5% | 99.5% | 0, 0, 0 |
-| Sound path, 155 nA of plasma current | 100% | 94.5% | 94.5% | 0, 0, 0 |
+| Sound path, 155 nA of plasma current | 100% | 94.4% | 94.4% | 0, 0, 0 |
 | Sound path, 190 nA | 99.4% | 69% | 68.9% | 0, 0, 0 |
 | Sound path, 210 nA | 0.3% | 0.1% | 0.1% | 0, 0, 0 |
-| Path drifted to 5.5 gigaohm | 99.4% | 77.2% | 76.7% | 0, 0, 0 |
+| Path drifted to 5.5 gigaohm | 99.4% | 76.7% | 76.2% | 0, 0, 0 |
 | Suit of 100 pF | 3.9% | 19.9% | 3.6% | 0, 0, 0 |
-| Cup box without power | 0% | 98.3% | 0% | 0, 0, 0 |
+| Cup box without power | 0% | 97.9% | 0% | 0, 0, 0 |
 | Meter without power | 100% | 0% | 0% | 0, 0, 0 |
 | Rod open from the start | 0% | 0% | 0% | 0, 0, 0 |
 | Eyelet open, 60 to 120 pF left on the wand side | 0% | 0% | 0% | 0, 0, 0 |
@@ -38,8 +39,8 @@ Random draws of every part, the suit (180 to 260 pF), the start voltage (100 to 
 | Wand lifted at 3 s | 0% | 0% | 0% | 0, 0, 0 |
 | Contact bounces | 99.9% | 99.7% | 99.6% | 0, 0, 0 |
 | Open path and a leak at the cup | 1.7% | 0% | 0% | 1.8%, 0, 0 |
-| Eyelet open, 120 to 150 pF | 0.6% | 2.7% | 0.5% | 0.7%, 3.7%, 0.6% |
-| Eyelet open, 150 to 200 pF | 91.6% | 94% | 90.9% | 92.3%, 94.3%, 91.6% |
+| Eyelet open, 120 to 150 pF | 0.6% | 3.2% | 0.5% | 1.1%, 5.2%, 0.9% |
+| Eyelet open, 150 to 200 pF | 91.5% | 94.1% | 90.8% | 93.6%, 95.4%, 92.9% |
 
 Zero in 1,000 draws means under 0.3 percent, zero in 2,000 under 0.15.
 

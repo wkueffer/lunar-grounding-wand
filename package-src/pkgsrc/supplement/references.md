@@ -62,7 +62,7 @@ What each source says, where to find it, and what it does not show. No copies ar
 
 **R09. Emerson and Cuming, Eccosorb LS, datasheet, 2002 (now Laird).** https://www.rf-microwave.com/resources/products_attachments/5a4387325f6e1.pdf
 - Used for: Foam conductivity 0.2 S/m and permittivity 1.55; use at 233 K. Where: PDF page 1 (temperature), page 3 (LS-18 plot). Read: datasheet.
-- Says: Plot reads about 0.19 to 0.28 S/m from 3 to 10 GHz, by eye. Service range -70 to 93 C. An optional coat stops carbon fallout.
+- Says: Plot reads about 0.19 to 0.28 S/m from 3 to 10 GHz, by eye. The 2016 Laird sheet (RFP-DS-LS 070116, page 1) prints attenuation and impedance instead: worked back at 3 GHz they give LS-16 0.11 S/m and permittivity 1.5, LS-18 0.26 and 1.4, LS-20 0.37 and 1.5. The plots put LS-20 near 0.23 and 3, so the two disagree. Service range -70 to 93 C. An optional coat stops carbon fallout.
 - Does not show: Anything below 2 GHz, where much of a 0.3 ns spark lies. Vacuum or outgassing. Newer sheets give no low limit.
 
 **R10. NASA Goddard, Outgassing database user guide.** https://etd.gsfc.nasa.gov/capabilities/outgassing-database/user-guide/

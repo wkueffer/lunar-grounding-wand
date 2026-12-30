@@ -11,7 +11,7 @@ MET_PAT = [((.20, .55), (.90, 1.25), 1.5), ((.30, 1.0), (1.50, 2.20), 2.6)]
 CUP_LINE, MET_LINE = 200e-9, 170e-9      # current under which each may say drained
 CUP_REST = 3.0                           # s: after two failed checks in a row the cup stops pulsing for this long
 
-def simulate(name, N=1000, T=14.0, over={}, fault=None, fluct=(0, .02), motion=0.3e-9, stray=(5, 60), emf_m=14.4, emf_c=40.0,
+def simulate(name, N=1000, T=22.0, over={}, fault=None, fluct=(0, .02), motion=0.3e-9, stray=(5, 60), emf_m=12.5, emf_c=40.0,
              cup_off=False, meter_off=False, polite=0.7, pickup=True, listen=True, quiet_s=1.2, own_wait=0.6, seed=1, emf_real=None):
     rg = np.random.default_rng([seed, zlib.crc32(name.encode())])
     p = draws(N, rg, **over)
@@ -126,26 +126,28 @@ def simulate(name, N=1000, T=14.0, over={}, fault=None, fluct=(0, .02), motion=0
             last_m = im
     g = ~np.isnan(green_t); lo = ~np.isnan(low_t)
     both = np.maximum(green_t, low_t)          # nan unless the crew gets both
-    return dict(n=N, green=(g.sum(), green_false.sum(), green_t[g], green_V[g], (green_t <= 6).sum(), (green_t <= 10).sum(), (green_t <= 15).sum()),
-                low=(lo.sum(), low_false.sum(), low_t[lo], low_V[lo], (low_t <= 6).sum(), (low_t <= 10).sum(), (low_t <= 15).sum()),
-                both=(both[g & lo], (both <= 6).sum(), (both <= 10).sum(), (both <= 15).sum(), (green_false & low_false).sum()), fall=seen_fall.sum())
+    return dict(n=N, green=(g.sum(), green_false.sum(), green_t[g], green_V[g], (green_t <= 6).sum(), (green_t <= 10).sum(), (green_t <= 15).sum(), (green_t <= 20).sum()),
+                low=(lo.sum(), low_false.sum(), low_t[lo], low_V[lo], (low_t <= 6).sum(), (low_t <= 10).sum(), (low_t <= 15).sum(), (low_t <= 20).sum()),
+                both=(both[g & lo], (both <= 6).sum(), (both <= 10).sum(), (both <= 15).sum(), (green_false & low_false).sum(), (both <= 20).sum()), fall=seen_fall.sum())
 
 G = lambda nA: dict(Ip=nA*1e-9)
 R55 = dict(Rc=1.375e9, Rr=4.125e9)
 LOWV = dict(V0=U(0, 500))
 CASES = {
  'normal': {}, 'plasma 28': dict(over=G(28)), 'plasma 70': dict(over=G(70)), 'plasma 137': dict(over=G(137)), 'plasma 155': dict(over=G(155)),
- 'path 5.5 G': dict(over=R55, T=20), 'path 5.5 G, plasma 155': dict(over=dict(R55, **G(155)), T=22),
+ 'path 5.5 G': dict(over=R55), 'path 5.5 G, plasma 155': dict(over=dict(R55, **G(155))),
  'lamp dead': dict(over=dict(lamp=False)), 'lamp dead, plasma 155': dict(over=dict(lamp=False, **G(155))),
- 'suit 100 pF': dict(over=dict(Cs=100e-12)), 'suit 150 pF': dict(over=dict(Cs=150e-12)), 'suit 400 pF, plasma 28': dict(over=dict(Cs=400e-12, **G(28)), T=18),
+ 'suit 100 pF': dict(over=dict(Cs=100e-12)), 'suit 150 pF': dict(over=dict(Cs=150e-12)), 'suit 400 pF, plasma 28': dict(over=dict(Cs=400e-12, **G(28))),
  'suit back at 0-500 V': dict(over=LOWV), 'suit back at 0-500 V, plasma 155': dict(over=dict(LOWV, **G(155))),
- 'suit back at 0-500 V, path 5.5 G': dict(over=dict(LOWV, **R55), T=20),
+ 'suit back at 0-500 V, path 5.5 G': dict(over=dict(LOWV, **R55)),
  'plasma 180': dict(over=G(180)), 'plasma 190': dict(over=G(190)), 'plasma 200': dict(over=G(200)), 'plasma 210': dict(over=G(210)), 'plasma 250': dict(over=G(250)),
  'fluct 2%, plasma 155': dict(over=G(155), fluct=(.02, .02)), 'fluct 5%, plasma 155': dict(over=G(155), fluct=(.05, .05)), 'fluct 10%, plasma 155': dict(over=G(155), fluct=(.10, .10)),
  'motion 1 nA rms': dict(motion=1e-9), 'motion 3 nA rms': dict(motion=3e-9),
  'cup pulses all the time (source ok, never green)': dict(over=LOWV, pickup=True),
  'cup box dead': dict(cup_off=True), 'cup box dead, suit back low': dict(cup_off=True, over=LOWV), 'cup pulse source dead': dict(fault='dead'),
  'meter dead': dict(meter_off=True),
+ 'cup pulses all the time, suit full': dict(stuck=True),
+ 'meter check voltage 11 V': dict(emf_m=11.0), 'meter check voltage 11 V, cup dead, path 5.5 G': dict(emf_m=11.0, cup_off=True, over=R55),
  'OPEN eyelet, stray 5-60 pF': dict(fault='eyelet', N=2000), 'OPEN eyelet, stray 60-120 pF': dict(fault='eyelet', stray=(60, 120), N=2000),
  'OPEN eyelet, stray 120-150 pF': dict(fault='eyelet', stray=(120, 150)), 'OPEN eyelet, stray 150-200 pF': dict(fault='eyelet', stray=(150, 200)),
  'OPEN eyelet 60-120 pF, plasma 155': dict(fault='eyelet', stray=(60, 120), over=G(155)),
@@ -181,9 +183,9 @@ def report(name, R):
     for word, key in (('green', 'green'), ('LOW', 'low')):
         c, tt, V = add(key, 0), cat(key, 2), cat(key, 3)
         ts = f"t med {np.median(tt):.2f} p99 {np.percentile(tt, 99):.2f} s, suit then max {V.max():.0f} V" if c else 'never shown'
-        out.append(f"   {word:5s} {c}/{n} | by 6 s {add(key, 4)}, 10 s {add(key, 5)}, 15 s {add(key, 6)} | FALSE {rate(add(key, 1), n)} | {ts}")
+        out.append(f"   {word:5s} {c}/{n} | by 6 s {add(key, 4)}, 10 s {add(key, 5)}, 15 s {add(key, 6)}, 20 s {add(key, 7)} | FALSE {rate(add(key, 1), n)} | {ts}")
     bt = cat('both', 0)
-    out.append(f"   BOTH  by 6 s {add('both', 1)}, 10 s {add('both', 2)}, 15 s {add('both', 3)} | FALSE {rate(add('both', 4), n)}" + (f" | t med {np.median(bt):.2f} p99 {np.percentile(bt, 99):.2f} s" if len(bt) else ''))
+    out.append(f"   BOTH  by 6 s {add('both', 1)}, 10 s {add('both', 2)}, 15 s {add('both', 3)}, 20 s {add('both', 5)} | FALSE {rate(add('both', 4), n)}" + (f" | t med {np.median(bt):.2f} p99 {np.percentile(bt, 99):.2f} s" if len(bt) else ''))
     return '\n'.join(out)
 
 if __name__ == '__main__':

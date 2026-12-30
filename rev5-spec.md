@@ -194,7 +194,18 @@ No size and no crew step changes. Five statements do.
 | 0.17 ns spark, B, mA | not run | 2.3 | 0.56 | 0.26 | 0.25 | 0.55 | 1.3 |
 | 0.085 ns spark, B, mA | not run | not run | 1.8 | 1.1 | 1.1 | 1.4 | 3.1 |
 
-The best foam is stronger than ours, 0.3 to 0.4 S/m, but a permittivity of 3 undoes the gain. So the heavier stock grades (LS-20, LS-22) are worse than LS-18 with a 0.17 ns spark: 1.8 mA. If a vacuum shot reads over 1.0 mA, foam of 0.3 to 0.4 S/m is now the first change, before a longer tip.
+The best foam is stronger than ours, 0.3 to 0.4 S/m, but a permittivity of 3 undoes the gain. So by the maker's older plots the heavier stock grades (LS-20, LS-22) are worse than LS-18 with a 0.17 ns spark: 1.8 mA. If a vacuum shot reads over 1.0 mA, foam of 0.3 to 0.4 S/m is now the first change, before a longer tip.
+
+**The maker's two data sheets disagree about LS-20.** The 2002 plots put it near 0.23 S/m with a permittivity of 3, outside our limits. The printed table in the newer sheet, worked back at 3 GHz, puts it at 0.37 S/m and 1.5, which would beat LS-18:
+
+| Foam at 3 GHz, by the printed table | S/m | Permittivity | Palm, 0.3 ns, mA | Palm, 0.17 ns | Palm, 0.085 ns |
+|---|---|---|---|---|---|
+| LS-18 | 0.26 | 1.41 | 0.15 | 0.38 | not run |
+| LS-20 | 0.37 | 1.50 | 0.08 | 0.23 | 1.09 |
+
+Program B, 0.5 mm grid. The declared figures keep the plots' LS-18, which is the worse of the two readings. Only a measured sheet settles it, so ask for samples of both grades.
+
+A thin, strong sheet is no substitute. A 3.2 mm layer of LS-24 (about 2.3 S/m, permittivity 7.9) gives 4.9 mA lying on the cup wall and 0.9 held 16 mm off it. The home radio test uses that difference to check the program.
 
 **An option, not adopted: squeeze the same foam.** Press a 1 inch LS-18 sheet into the 3/4 inch space and its density rises by a third. If conductivity follows density, that gives about 0.27 S/m at a permittivity of about 1.73. The wand, the cup and the crew steps stay as they are; the cup gains a thin plastic sleeve that holds the foam. Into the palm, same grids in both columns (`results/foam/squeezed/`):
 
@@ -214,4 +225,4 @@ Nobody has measured what squeezing does to this foam. The radio test in the home
 
 **4. A new risk, R23: the lander may not be able to shed the drained charge.** It needs 2.1 square meters of bare metal facing the Sun at 20 microamps per square meter, or 11 at 4. With a tenth of that the drain takes 7 to 8 s, with a hundredth over 30 s. In full shade the drain still takes 3 to 4 s, but suit and lander are both left 16 to 33 kV from their surroundings, a danger to anyone not joined to them.
 
-**5. The green light and the voltmeter in the grip are designed on paper and simulated together, not built** (`package-src/code/light-and-meter/`). With a sound path and up to 190 nA of plasma current, green came by ten seconds in at least 99 percent of 1,000 draws a case (half of them by 4.1 to 5.9 s). The meter is slower: LOW by ten seconds in 99.5 percent with no plasma, 94.5 at 155 nA, 77 on a drifted path. Neither was wrong in any break or early lift if what stayed on the wand held under 120 pF. **At 150 pF or more a break fools both together, in 92 percent of draws.** A broken-off lead stays under that by formula. A tear in the suit's own conducting layer might not. A suit under 150 pF seldom gets a green light.
+**5. The green light and the voltmeter in the grip are designed on paper and simulated together, not built** (`package-src/code/light-and-meter/`). With a sound path and up to 190 nA of plasma current, green came by ten seconds in at least 99 percent of 1,000 draws a case (half of them by 4.1 to 5.9 s). The meter is slower: LOW by ten seconds in 99.5 percent with no plasma, 94 at 155 nA, 77 on a drifted path. From about 170 to 200 nA the light can be green while the meter still says HIGH: the rule is not to climb. Neither was wrong in any break or early lift if what stayed on the wand held under 120 pF. **At 150 pF or more a break fools both together, in more than nine draws in ten.** A broken-off lead stays under that by formula. A tear in the suit's own conducting layer might not. A suit under 150 pF seldom gets a green light.

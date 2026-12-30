@@ -1,192 +1,204 @@
 normal
-   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.12 p99 4.88 s, suit then max 183 V
-   LOW   999/1000 | by 6 s 929, 10 s 995, 15 s 999 | FALSE 0/1000 (under 0.30%) | t med 4.13 p99 8.60 s, suit then max 183 V
-   BOTH  by 6 s 929, 10 s 995, 15 s 999 | FALSE 0/1000 (under 0.30%) | t med 4.15 p99 8.60 s
+   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.12 p99 4.88 s, suit then max 183 V
+   LOW   1000/1000 | by 6 s 929, 10 s 995, 15 s 999, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.13 p99 8.80 s, suit then max 183 V
+   BOTH  by 6 s 929, 10 s 995, 15 s 999, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.15 p99 8.80 s
 plasma 28
-   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.17 p99 4.85 s, suit then max 234 V
-   LOW   1000/1000 | by 6 s 930, 10 s 997, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.19 p99 8.89 s, suit then max 234 V
-   BOTH  by 6 s 930, 10 s 997, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.20 p99 8.89 s
+   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.17 p99 4.85 s, suit then max 234 V
+   LOW   1000/1000 | by 6 s 930, 10 s 997, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.19 p99 8.89 s, suit then max 234 V
+   BOTH  by 6 s 930, 10 s 997, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.20 p99 8.89 s
 plasma 70
-   green 1000/1000 | by 6 s 998, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.34 p99 5.04 s, suit then max 311 V
-   LOW   1000/1000 | by 6 s 908, 10 s 994, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.38 p99 9.23 s, suit then max 311 V
-   BOTH  by 6 s 907, 10 s 994, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.39 p99 9.23 s
+   green 1000/1000 | by 6 s 998, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.34 p99 5.04 s, suit then max 311 V
+   LOW   1000/1000 | by 6 s 908, 10 s 993, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.38 p99 9.25 s, suit then max 311 V
+   BOTH  by 6 s 907, 10 s 993, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.39 p99 9.25 s
 plasma 137
-   green 1000/1000 | by 6 s 999, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.75 p99 5.51 s, suit then max 435 V
-   LOW   991/1000 | by 6 s 820, 10 s 968, 15 s 991 | FALSE 0/1000 (under 0.30%) | t med 4.88 p99 10.52 s, suit then max 435 V
-   BOTH  by 6 s 819, 10 s 968, 15 s 991 | FALSE 0/1000 (under 0.30%) | t med 4.89 p99 10.52 s
+   green 1000/1000 | by 6 s 999, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.75 p99 5.51 s, suit then max 435 V
+   LOW   999/1000 | by 6 s 820, 10 s 966, 15 s 992, 20 s 999 | FALSE 0/1000 (under 0.30%) | t med 4.89 p99 13.88 s, suit then max 435 V
+   BOTH  by 6 s 819, 10 s 966, 15 s 992, 20 s 999 | FALSE 0/1000 (under 0.30%) | t med 4.90 p99 13.88 s
 plasma 155
-   green 1000/1000 | by 6 s 992, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.96 p99 5.87 s, suit then max 471 V
-   LOW   987/1000 | by 6 s 809, 10 s 945, 15 s 987 | FALSE 0/1000 (under 0.30%) | t med 5.12 p99 12.26 s, suit then max 471 V
-   BOTH  by 6 s 807, 10 s 945, 15 s 987 | FALSE 0/1000 (under 0.30%) | t med 5.12 p99 12.26 s
+   green 1000/1000 | by 6 s 992, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.96 p99 5.87 s, suit then max 471 V
+   LOW   996/1000 | by 6 s 809, 10 s 944, 15 s 990, 20 s 995 | FALSE 0/1000 (under 0.30%) | t med 5.12 p99 14.04 s, suit then max 471 V
+   BOTH  by 6 s 807, 10 s 944, 15 s 990, 20 s 995 | FALSE 0/1000 (under 0.30%) | t med 5.12 p99 14.04 s
 path 5.5 G
-   green 1000/1000 | by 6 s 42, 10 s 994, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 7.09 p99 9.84 s, suit then max 640 V
-   LOW   965/1000 | by 6 s 30, 10 s 772, 15 s 945 | FALSE 0/1000 (under 0.30%) | t med 7.70 p99 17.28 s, suit then max 642 V
-   BOTH  by 6 s 28, 10 s 767, 15 s 945 | FALSE 0/1000 (under 0.30%) | t med 7.91 p99 17.28 s
+   green 1000/1000 | by 6 s 42, 10 s 994, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 7.09 p99 9.84 s, suit then max 640 V
+   LOW   954/1000 | by 6 s 30, 10 s 767, 15 s 927, 20 s 945 | FALSE 0/1000 (under 0.30%) | t med 7.66 p99 19.61 s, suit then max 642 V
+   BOTH  by 6 s 28, 10 s 762, 15 s 927, 20 s 945 | FALSE 0/1000 (under 0.30%) | t med 7.88 p99 19.61 s
 path 5.5 G, plasma 155
-   green 993/1000 | by 6 s 0, 10 s 679, 15 s 977 | FALSE 0/1000 (under 0.30%) | t med 9.43 p99 16.45 s, suit then max 1066 V
-   LOW   730/1000 | by 6 s 0, 10 s 165, 15 s 505 | FALSE 0/1000 (under 0.30%) | t med 12.41 p99 21.69 s, suit then max 1055 V
-   BOTH  by 6 s 0, 10 s 119, 15 s 497 | FALSE 0/1000 (under 0.30%) | t med 12.55 p99 21.72 s
+   green 993/1000 | by 6 s 0, 10 s 679, 15 s 977, 20 s 991 | FALSE 0/1000 (under 0.30%) | t med 9.43 p99 16.45 s, suit then max 1066 V
+   LOW   691/1000 | by 6 s 0, 10 s 165, 15 s 468, 20 s 642 | FALSE 0/1000 (under 0.30%) | t med 12.58 p99 21.75 s, suit then max 1055 V
+   BOTH  by 6 s 0, 10 s 119, 15 s 460, 20 s 640 | FALSE 0/1000 (under 0.30%) | t med 12.68 p99 21.75 s
 lamp dead
-   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.11 p99 4.74 s, suit then max 383 V
-   LOW   1000/1000 | by 6 s 990, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.11 p99 4.81 s, suit then max 384 V
-   BOTH  by 6 s 990, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.12 p99 5.46 s
+   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.11 p99 4.74 s, suit then max 383 V
+   LOW   1000/1000 | by 6 s 990, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.11 p99 4.81 s, suit then max 384 V
+   BOTH  by 6 s 990, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.12 p99 5.46 s
 lamp dead, plasma 155
-   green 1000/1000 | by 6 s 996, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.01 p99 5.78 s, suit then max 664 V
-   LOW   998/1000 | by 6 s 987, 10 s 996, 15 s 998 | FALSE 0/1000 (under 0.30%) | t med 5.01 p99 6.01 s, suit then max 664 V
-   BOTH  by 6 s 984, 10 s 996, 15 s 998 | FALSE 0/1000 (under 0.30%) | t med 5.03 p99 6.16 s
+   green 1000/1000 | by 6 s 996, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.01 p99 5.78 s, suit then max 664 V
+   LOW   999/1000 | by 6 s 987, 10 s 996, 15 s 997, 20 s 999 | FALSE 0/1000 (under 0.30%) | t med 5.01 p99 6.15 s, suit then max 664 V
+   BOTH  by 6 s 984, 10 s 996, 15 s 997, 20 s 999 | FALSE 0/1000 (under 0.30%) | t med 5.03 p99 7.16 s
 suit 100 pF
-   green 54/1000 | by 6 s 34, 10 s 39, 15 s 54 | FALSE 0/1000 (under 0.30%) | t med 4.71 p99 13.70 s, suit then max 85 V
-   LOW   217/1000 | by 6 s 119, 10 s 199, 15 s 217 | FALSE 0/1000 (under 0.30%) | t med 4.51 p99 11.48 s, suit then max 85 V
-   BOTH  by 6 s 30, 10 s 36, 15 s 50 | FALSE 0/1000 (under 0.30%) | t med 4.71 p99 13.70 s
+   green 70/1000 | by 6 s 34, 10 s 39, 15 s 54, 20 s 70 | FALSE 0/1000 (under 0.30%) | t med 8.69 p99 18.71 s, suit then max 85 V
+   LOW   267/1000 | by 6 s 119, 10 s 199, 15 s 222, 20 s 264 | FALSE 0/1000 (under 0.30%) | t med 7.04 p99 19.06 s, suit then max 85 V
+   BOTH  by 6 s 30, 10 s 36, 15 s 51, 20 s 65 | FALSE 0/1000 (under 0.30%) | t med 9.66 p99 20.69 s
 suit 150 pF
-   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 3.20 p99 3.40 s, suit then max 117 V
-   LOW   1000/1000 | by 6 s 994, 10 s 999, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 3.20 p99 5.72 s, suit then max 118 V
-   BOTH  by 6 s 994, 10 s 999, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 3.20 p99 5.72 s
+   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 3.20 p99 3.40 s, suit then max 117 V
+   LOW   1000/1000 | by 6 s 994, 10 s 999, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 3.20 p99 5.72 s, suit then max 118 V
+   BOTH  by 6 s 994, 10 s 999, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 3.20 p99 5.72 s
 suit 400 pF, plasma 28
-   green 1000/1000 | by 6 s 0, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 6.61 p99 6.88 s, suit then max 299 V
-   LOW   1000/1000 | by 6 s 0, 10 s 989, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 6.62 p99 10.50 s, suit then max 303 V
-   BOTH  by 6 s 0, 10 s 989, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 6.62 p99 10.50 s
+   green 1000/1000 | by 6 s 0, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 6.61 p99 6.88 s, suit then max 299 V
+   LOW   1000/1000 | by 6 s 0, 10 s 988, 15 s 999, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 6.62 p99 10.66 s, suit then max 303 V
+   BOTH  by 6 s 0, 10 s 988, 15 s 999, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 6.62 p99 10.66 s
 suit back at 0-500 V
-   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 1.05 p99 1.05 s, suit then max 87 V
-   LOW   1000/1000 | by 6 s 915, 10 s 994, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 3.62 p99 8.94 s, suit then max 40 V
-   BOTH  by 6 s 915, 10 s 994, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 3.62 p99 8.94 s
+   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 1.05 p99 1.05 s, suit then max 87 V
+   LOW   1000/1000 | by 6 s 914, 10 s 993, 15 s 999, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 3.62 p99 9.08 s, suit then max 40 V
+   BOTH  by 6 s 914, 10 s 993, 15 s 999, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 3.62 p99 9.08 s
 suit back at 0-500 V, plasma 155
-   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 1.05 p99 3.05 s, suit then max 417 V
-   LOW   994/1000 | by 6 s 905, 10 s 979, 15 s 994 | FALSE 0/1000 (under 0.30%) | t med 3.62 p99 10.57 s, suit then max 457 V
-   BOTH  by 6 s 905, 10 s 979, 15 s 994 | FALSE 0/1000 (under 0.30%) | t med 3.62 p99 10.57 s
+   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 1.05 p99 3.05 s, suit then max 417 V
+   LOW   999/1000 | by 6 s 897, 10 s 973, 15 s 993, 20 s 998 | FALSE 0/1000 (under 0.30%) | t med 3.62 p99 13.12 s, suit then max 457 V
+   BOTH  by 6 s 897, 10 s 973, 15 s 993, 20 s 998 | FALSE 0/1000 (under 0.30%) | t med 3.62 p99 13.12 s
 suit back at 0-500 V, path 5.5 G
-   green 999/1000 | by 6 s 987, 10 s 995, 15 s 999 | FALSE 0/1000 (under 0.30%) | t med 3.05 p99 8.05 s, suit then max 210 V
-   LOW   954/1000 | by 6 s 869, 10 s 916, 15 s 936 | FALSE 0/1000 (under 0.30%) | t med 2.88 p99 18.14 s, suit then max 107 V
-   BOTH  by 6 s 861, 10 s 911, 15 s 935 | FALSE 0/1000 (under 0.30%) | t med 3.05 p99 18.15 s
+   green 999/1000 | by 6 s 987, 10 s 995, 15 s 999, 20 s 999 | FALSE 0/1000 (under 0.30%) | t med 3.05 p99 8.05 s, suit then max 210 V
+   LOW   938/1000 | by 6 s 858, 10 s 892, 15 s 914, 20 s 934 | FALSE 0/1000 (under 0.30%) | t med 2.88 p99 18.93 s, suit then max 107 V
+   BOTH  by 6 s 850, 10 s 887, 15 s 913, 20 s 933 | FALSE 0/1000 (under 0.30%) | t med 3.05 p99 18.94 s
 plasma 180
-   green 1000/1000 | by 6 s 867, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.43 p99 6.47 s, suit then max 519 V
-   LOW   722/1000 | by 6 s 627, 10 s 722, 15 s 722 | FALSE 0/1000 (under 0.30%) | t med 5.42 p99 6.53 s, suit then max 519 V
-   BOTH  by 6 s 621, 10 s 722, 15 s 722 | FALSE 0/1000 (under 0.30%) | t med 5.43 p99 6.54 s
+   green 1000/1000 | by 6 s 867, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.43 p99 6.47 s, suit then max 519 V
+   LOW   722/1000 | by 6 s 627, 10 s 722, 15 s 722, 20 s 722 | FALSE 0/1000 (under 0.30%) | t med 5.42 p99 6.53 s, suit then max 519 V
+   BOTH  by 6 s 621, 10 s 722, 15 s 722, 20 s 722 | FALSE 0/1000 (under 0.30%) | t med 5.43 p99 6.54 s
 plasma 190
-   green 1000/1000 | by 6 s 563, 10 s 994, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.90 p99 9.01 s, suit then max 539 V
-   LOW   694/1000 | by 6 s 391, 10 s 690, 15 s 694 | FALSE 0/1000 (under 0.30%) | t med 5.90 p99 8.43 s, suit then max 539 V
-   BOTH  by 6 s 379, 10 s 689, 15 s 694 | FALSE 0/1000 (under 0.30%) | t med 5.92 p99 9.13 s
+   green 1000/1000 | by 6 s 563, 10 s 994, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.90 p99 9.01 s, suit then max 539 V
+   LOW   694/1000 | by 6 s 391, 10 s 690, 15 s 694, 20 s 694 | FALSE 0/1000 (under 0.30%) | t med 5.90 p99 8.43 s, suit then max 539 V
+   BOTH  by 6 s 379, 10 s 689, 15 s 694, 20 s 694 | FALSE 0/1000 (under 0.30%) | t med 5.92 p99 9.13 s
 plasma 200
-   green 993/1000 | by 6 s 84, 10 s 895, 15 s 993 | FALSE 0/1000 (under 0.30%) | t med 7.11 p99 12.71 s, suit then max 556 V
-   LOW   354/1000 | by 6 s 53, 10 s 318, 15 s 354 | FALSE 0/1000 (under 0.30%) | t med 6.92 p99 12.80 s, suit then max 555 V
-   BOTH  by 6 s 49, 10 s 314, 15 s 352 | FALSE 0/1000 (under 0.30%) | t med 7.01 p99 13.01 s
+   green 1000/1000 | by 6 s 84, 10 s 895, 15 s 994, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 7.11 p99 13.18 s, suit then max 556 V
+   LOW   356/1000 | by 6 s 53, 10 s 318, 15 s 354, 20 s 356 | FALSE 0/1000 (under 0.30%) | t med 6.93 p99 13.17 s, suit then max 555 V
+   BOTH  by 6 s 49, 10 s 314, 15 s 353, 20 s 356 | FALSE 0/1000 (under 0.30%) | t med 7.03 p99 14.08 s
 plasma 210
-   green 7/1000 | by 6 s 0, 10 s 3, 15 s 7 | FALSE 0/1000 (under 0.30%) | t med 10.76 p99 12.21 s, suit then max 553 V
-   LOW   1/1000 | by 6 s 0, 10 s 1, 15 s 1 | FALSE 0/1000 (under 0.30%) | t med 7.85 p99 7.85 s, suit then max 536 V
-   BOTH  by 6 s 0, 10 s 1, 15 s 1 | FALSE 0/1000 (under 0.30%) | t med 7.86 p99 7.86 s
+   green 12/1000 | by 6 s 0, 10 s 3, 15 s 7, 20 s 11 | FALSE 0/1000 (under 0.30%) | t med 12.07 p99 21.00 s, suit then max 558 V
+   LOW   2/1000 | by 6 s 0, 10 s 1, 15 s 1, 20 s 2 | FALSE 0/1000 (under 0.30%) | t med 12.49 p99 17.04 s, suit then max 539 V
+   BOTH  by 6 s 0, 10 s 1, 15 s 1, 20 s 2 | FALSE 0/1000 (under 0.30%) | t med 12.50 p99 17.05 s
 plasma 250
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 fluct 2%, plasma 155
-   green 1000/1000 | by 6 s 997, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.01 p99 5.79 s, suit then max 478 V
-   LOW   969/1000 | by 6 s 762, 10 s 911, 15 s 969 | FALSE 0/1000 (under 0.30%) | t med 5.15 p99 12.88 s, suit then max 478 V
-   BOTH  by 6 s 762, 10 s 911, 15 s 969 | FALSE 0/1000 (under 0.30%) | t med 5.16 p99 12.88 s
+   green 1000/1000 | by 6 s 997, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.01 p99 5.79 s, suit then max 478 V
+   LOW   986/1000 | by 6 s 762, 10 s 898, 15 s 963, 20 s 981 | FALSE 0/1000 (under 0.30%) | t med 5.16 p99 18.73 s, suit then max 478 V
+   BOTH  by 6 s 762, 10 s 898, 15 s 963, 20 s 981 | FALSE 0/1000 (under 0.30%) | t med 5.17 p99 18.73 s
 fluct 5%, plasma 155
-   green 997/1000 | by 6 s 957, 10 s 982, 15 s 997 | FALSE 0/1000 (under 0.30%) | t med 5.00 p99 11.64 s, suit then max 490 V
-   LOW   885/1000 | by 6 s 765, 10 s 854, 15 s 885 | FALSE 0/1000 (under 0.30%) | t med 5.08 p99 11.31 s, suit then max 490 V
-   BOTH  by 6 s 732, 10 s 838, 15 s 882 | FALSE 0/1000 (under 0.30%) | t med 5.12 p99 12.40 s
+   green 999/1000 | by 6 s 957, 10 s 982, 15 s 998, 20 s 999 | FALSE 0/1000 (under 0.30%) | t med 5.00 p99 11.79 s, suit then max 490 V
+   LOW   891/1000 | by 6 s 765, 10 s 845, 15 s 871, 20 s 886 | FALSE 0/1000 (under 0.30%) | t med 5.08 p99 18.27 s, suit then max 490 V
+   BOTH  by 6 s 732, 10 s 829, 15 s 869, 20 s 885 | FALSE 0/1000 (under 0.30%) | t med 5.12 p99 18.39 s
 fluct 10%, plasma 155
-   green 874/1000 | by 6 s 758, 10 s 832, 15 s 874 | FALSE 0/1000 (under 0.30%) | t med 5.11 p99 13.61 s, suit then max 534 V
-   LOW   732/1000 | by 6 s 614, 10 s 689, 15 s 732 | FALSE 0/1000 (under 0.30%) | t med 5.10 p99 13.46 s, suit then max 514 V
-   BOTH  by 6 s 515, 10 s 595, 15 s 644 | FALSE 0/1000 (under 0.30%) | t med 5.11 p99 13.72 s
+   green 927/1000 | by 6 s 758, 10 s 832, 15 s 891, 20 s 905 | FALSE 0/1000 (under 0.30%) | t med 5.16 p99 21.13 s, suit then max 534 V
+   LOW   748/1000 | by 6 s 614, 10 s 683, 15 s 733, 20 s 743 | FALSE 0/1000 (under 0.30%) | t med 5.12 p99 19.16 s, suit then max 514 V
+   BOTH  by 6 s 515, 10 s 591, 15 s 657, 20 s 673 | FALSE 0/1000 (under 0.30%) | t med 5.19 p99 21.16 s
 motion 1 nA rms
-   green 1000/1000 | by 6 s 998, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.10 p99 4.80 s, suit then max 182 V
-   LOW   988/1000 | by 6 s 936, 10 s 981, 15 s 988 | FALSE 0/1000 (under 0.30%) | t med 4.10 p99 9.20 s, suit then max 182 V
-   BOTH  by 6 s 934, 10 s 981, 15 s 988 | FALSE 0/1000 (under 0.30%) | t med 4.11 p99 9.20 s
+   green 1000/1000 | by 6 s 998, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.10 p99 4.80 s, suit then max 182 V
+   LOW   988/1000 | by 6 s 936, 10 s 974, 15 s 986, 20 s 988 | FALSE 0/1000 (under 0.30%) | t med 4.10 p99 11.33 s, suit then max 182 V
+   BOTH  by 6 s 934, 10 s 974, 15 s 986, 20 s 988 | FALSE 0/1000 (under 0.30%) | t med 4.11 p99 11.33 s
 motion 3 nA rms
-   green 925/1000 | by 6 s 880, 10 s 916, 15 s 925 | FALSE 0/1000 (under 0.30%) | t med 4.15 p99 8.37 s, suit then max 181 V
-   LOW   893/1000 | by 6 s 883, 10 s 891, 15 s 893 | FALSE 0/1000 (under 0.30%) | t med 4.14 p99 6.13 s, suit then max 182 V
-   BOTH  by 6 s 768, 10 s 811, 15 s 821 | FALSE 0/1000 (under 0.30%) | t med 4.16 p99 11.09 s
+   green 936/1000 | by 6 s 880, 10 s 916, 15 s 926, 20 s 934 | FALSE 0/1000 (under 0.30%) | t med 4.15 p99 16.17 s, suit then max 181 V
+   LOW   889/1000 | by 6 s 883, 10 s 887, 15 s 887, 20 s 887 | FALSE 0/1000 (under 0.30%) | t med 4.14 p99 5.58 s, suit then max 182 V
+   BOTH  by 6 s 768, 10 s 807, 15 s 816, 20 s 824 | FALSE 0/1000 (under 0.30%) | t med 4.17 p99 18.70 s
 cup pulses all the time (source ok, never green)
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 1.98 p99 1.98 s, suit then max 17 V
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 1.98 p99 1.98 s, suit then max 17 V
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 cup box dead
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   1000/1000 | by 6 s 729, 10 s 983, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.54 p99 10.61 s, suit then max 98 V
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   1000/1000 | by 6 s 729, 10 s 979, 15 s 999, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.54 p99 10.81 s, suit then max 99 V
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 cup box dead, suit back low
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   1000/1000 | by 6 s 962, 10 s 998, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 2.10 p99 7.48 s, suit then max 29 V
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   1000/1000 | by 6 s 960, 10 s 998, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 2.10 p99 7.50 s, suit then max 30 V
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 cup pulse source dead
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   1000/1000 | by 6 s 705, 10 s 985, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.55 p99 10.24 s, suit then max 97 V
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   1000/1000 | by 6 s 705, 10 s 985, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 5.55 p99 10.24 s, suit then max 97 V
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 meter dead
-   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.11 p99 4.75 s, suit then max 188 V
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.11 p99 4.75 s, suit then max 188 V
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
+cup pulses all the time, suit full
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.14 p99 5.51 s, suit then max 184 V
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
+meter check voltage 11 V
+   green 1000/1000 | by 6 s 1000, 10 s 1000, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.12 p99 4.76 s, suit then max 182 V
+   LOW   1000/1000 | by 6 s 924, 10 s 996, 15 s 999, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.14 p99 8.24 s, suit then max 183 V
+   BOTH  by 6 s 924, 10 s 996, 15 s 999, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.15 p99 8.24 s
+meter check voltage 11 V, cup dead, path 5.5 G
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   946/1000 | by 6 s 0, 10 s 759, 15 s 920, 20 s 941 | FALSE 0/1000 (under 0.30%) | t med 8.72 p99 18.25 s, suit then max 326 V
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 OPEN eyelet, stray 5-60 pF
-   green 0/2000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%) | never shown
-   LOW   0/2000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%)
+   green 0/2000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%) | never shown
+   LOW   0/2000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%)
 OPEN eyelet, stray 60-120 pF
-   green 0/2000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%) | never shown
-   LOW   0/2000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%)
+   green 0/2000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%) | never shown
+   LOW   0/2000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%)
 OPEN eyelet, stray 120-150 pF
-   green 7/1000 | by 6 s 5, 10 s 6, 15 s 7 | FALSE 7/1000 (0.70%, 95% 0.15 to 1.25) | t med 1.05 p99 9.93 s, suit then max 115779 V
-   LOW   37/1000 | by 6 s 24, 10 s 27, 15 s 37 | FALSE 37/1000 (3.70%, 95% 2.51 to 4.89) | t med 5.45 p99 13.66 s, suit then max 118030 V
-   BOTH  by 6 s 4, 10 s 5, 15 s 6 | FALSE 6/1000 (0.60%, 95% 0.08 to 1.12) | t med 2.05 p99 10.10 s
+   green 11/1000 | by 6 s 5, 10 s 6, 15 s 7, 20 s 11 | FALSE 11/1000 (1.10%, 95% 0.42 to 1.78) | t med 8.05 p99 17.05 s, suit then max 116163 V
+   LOW   52/1000 | by 6 s 28, 10 s 32, 15 s 44, 20 s 46 | FALSE 52/1000 (5.20%, 95% 3.81 to 6.59) | t med 5.66 p99 20.55 s, suit then max 118030 V
+   BOTH  by 6 s 4, 10 s 5, 15 s 6, 20 s 8 | FALSE 9/1000 (0.90%, 95% 0.28 to 1.52) | t med 8.05 p99 20.27 s
 OPEN eyelet, stray 150-200 pF
-   green 923/1000 | by 6 s 908, 10 s 916, 15 s 923 | FALSE 923/1000 (92.30%, 95% 90.64 to 93.96) | t med 1.05 p99 8.05 s, suit then max 119962 V
-   LOW   943/1000 | by 6 s 926, 10 s 940, 15 s 943 | FALSE 943/1000 (94.30%, 95% 92.85 to 95.75) | t med 1.04 p99 8.51 s, suit then max 119962 V
-   BOTH  by 6 s 899, 10 s 909, 15 s 916 | FALSE 916/1000 (91.60%, 95% 89.87 to 93.33) | t med 1.05 p99 8.05 s
+   green 936/1000 | by 6 s 908, 10 s 915, 15 s 923, 20 s 936 | FALSE 936/1000 (93.60%, 95% 92.07 to 95.13) | t med 1.05 p99 15.04 s, suit then max 119962 V
+   LOW   954/1000 | by 6 s 924, 10 s 941, 15 s 945, 20 s 951 | FALSE 954/1000 (95.40%, 95% 94.09 to 96.71) | t med 1.04 p99 13.98 s, suit then max 119962 V
+   BOTH  by 6 s 898, 10 s 908, 15 s 916, 20 s 927 | FALSE 929/1000 (92.90%, 95% 91.30 to 94.50) | t med 1.05 p99 15.04 s
 OPEN eyelet 60-120 pF, plasma 155
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 OPEN rod
-   green 0/2000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%) | never shown
-   LOW   0/2000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%)
+   green 0/2000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%) | never shown
+   LOW   0/2000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%)
 OPEN at pad
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 open path + leak to shell 1-20 G
-   green 36/2000 | by 6 s 32, 10 s 34, 15 s 36 | FALSE 36/2000 (1.80%, 95% 1.21 to 2.39) | t med 3.05 p99 10.05 s, suit then max 110849 V
-   LOW   0/2000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/2000 (under 0.15%)
+   green 36/2000 | by 6 s 32, 10 s 34, 15 s 36, 20 s 36 | FALSE 36/2000 (1.80%, 95% 1.21 to 2.39) | t med 3.05 p99 10.05 s, suit then max 110849 V
+   LOW   0/2000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/2000 (under 0.15%)
 sense resistors shorted
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 wand lifted at 1 s
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 wand lifted at 2 s
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 wand lifted at 3 s
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 rod or cup breaks 0.5-2.5 s
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 eyelet breaks 0.5-2.5 s, stray 5-60 pF
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 eyelet breaks 0.5-2.5 s, stray 60-120 pF
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)
 eyelet breaks 0.5-2.5 s, stray 150-200 pF
-   green 936/1000 | by 6 s 918, 10 s 920, 15 s 936 | FALSE 936/1000 (93.60%, 95% 92.07 to 95.13) | t med 3.56 p99 10.64 s, suit then max 43826 V
-   LOW   961/1000 | by 6 s 928, 10 s 949, 15 s 961 | FALSE 961/1000 (96.10%, 95% 94.88 to 97.32) | t med 3.56 p99 10.47 s, suit then max 43826 V
-   BOTH  by 6 s 900, 10 s 914, 15 s 930 | FALSE 930/1000 (93.00%, 95% 91.41 to 94.59) | t med 3.57 p99 10.64 s
+   green 953/1000 | by 6 s 918, 10 s 920, 15 s 939, 20 s 951 | FALSE 953/1000 (95.30%, 95% 93.97 to 96.63) | t med 3.57 p99 17.49 s, suit then max 43826 V
+   LOW   976/1000 | by 6 s 928, 10 s 948, 15 s 964, 20 s 972 | FALSE 976/1000 (97.60%, 95% 96.63 to 98.57) | t med 3.58 p99 16.10 s, suit then max 43826 V
+   BOTH  by 6 s 900, 10 s 914, 15 s 932, 20 s 946 | FALSE 950/1000 (95.00%, 95% 93.64 to 96.36) | t med 3.60 p99 18.47 s
 contact bounce 5-300 ms
-   green 1000/1000 | by 6 s 886, 10 s 999, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.30 p99 8.41 s, suit then max 184 V
-   LOW   1000/1000 | by 6 s 936, 10 s 997, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.24 p99 8.48 s, suit then max 194 V
-   BOTH  by 6 s 827, 10 s 996, 15 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.34 p99 9.07 s
+   green 1000/1000 | by 6 s 886, 10 s 999, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.30 p99 8.36 s, suit then max 184 V
+   LOW   1000/1000 | by 6 s 936, 10 s 997, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.24 p99 9.06 s, suit then max 194 V
+   BOTH  by 6 s 827, 10 s 996, 15 s 1000, 20 s 1000 | FALSE 0/1000 (under 0.30%) | t med 4.34 p99 9.07 s
 TWO FAULTS: cup source gives 60 V, OPEN eyelet 60-120 pF
-   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%) | never shown
-   BOTH  by 6 s 0, 10 s 0, 15 s 0 | FALSE 0/1000 (under 0.30%)
+   green 0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   LOW   0/1000 | by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%) | never shown
+   BOTH  by 6 s 0, 10 s 0, 15 s 0, 20 s 0 | FALSE 0/1000 (under 0.30%)

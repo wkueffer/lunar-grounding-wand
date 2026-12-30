@@ -8,7 +8,7 @@ def rect(x, y, w, h, fill='#fff'): W.append(f'<rect x="{x}" y="{y}" width="{w}" 
 def Rh(x, y, w=44): rect(x-w/2, y-7, w, 14)
 def Rv(x, y, h=36): rect(x-7, y-h/2, 14, h)
 def Cv(x, y):                     # capacitor on a vertical wire centred at y
-    rect(x-13, y-4, 26, 8, '#fff'); W.append(f'<path d="M{x-13} {y-4}H{x+13}M{x-13} {y+4}H{x+13}" fill="none"/>')
+    W.append(f'<rect x="{x-13}" y="{y-4}" width="26" height="8" fill="#fff" stroke="none"/>'); W.append(f'<path d="M{x-13} {y-4}H{x+13}M{x-13} {y+4}H{x+13}" fill="none"/>')
 def dot(x, y): W.append(f'<circle cx="{x}" cy="{y}" r="3" fill="#111"/>')
 def gnd(x, y): L((x-12, y), (x+12, y)); L((x-7, y+5), (x+7, y+5)); L((x-3, y+10), (x+3, y+10))
 def ic(x, y, w, h, *lines):
@@ -37,7 +37,7 @@ Rh(330, y); T(330, y-14, '10 M'); T(150, y-14, 'pad node')
 for x, a, b in ((110, '0.94 nF', ''), (190, '2 G', 'bleed'), (270, '1000 V', 'gas tube')):
     L((x, y), (x, 215)); (Cv(x, 155) if a.endswith('nF') else Rv(x, 155)); T(x-18, 152, a, 'end'); T(x-18, 168, b, 'end'); dot(x, 215)
 for x, a, b in ((430, 'neon lamp', '+ 4.7 k'), (540, '4.7 nF', ''), (620, '2 G', 'bleed'), (700, '300 V', 'gas tube')):
-    L((x, y), (x, 215)); (Cv(x, 155) if a.endswith('nF') else Rv(x, 155)); T(x+13, 152, a, 'start'); T(x+13, 168, b, 'start'); dot(x, 215)
+    L((x, y), (x, 215)); (Cv(x, 155) if a.endswith('nF') else Rv(x, 155)); T(x+17, 152, a, 'start'); T(x+13, 168, b, 'start'); dot(x, 215)
 L((430, y), (700, y)); dot(430, y); dot(540, y); dot(620, y); T(430, y-14, 'lamp node')
 L((110, 215), (900, 215)); dot(900, 215); T(900, 203, 'SENSE POINT', b=True)
 ic(770, 85, 170, 62, 'flash pickup', 'photodiode at the neon', 'light only, no wire'); T(0, 0, '')
@@ -60,18 +60,19 @@ for x, d in ((1028, 1), (1055, -1)):
     L((1040, 448), (x, 448), (x, 492), (1040, 492))
     W.append(f'<path d="M{x-7} {470-7*d}L{x} {470+7*d}L{x+7} {470-7*d}Z" fill="#fff"/>'); L((x-7, 470+7*d), (x+7, 470+7*d))
 T(1040, 540, 'BAS416 pair')
+L((1040, 438), (1115, 438), (1115, 473)); Cv(1115, 477); L((1115, 481), (1115, 520), (1040, 520)); T(1125, 500, '100 nF', 'start')
 # readout chain
-dot(900, 438); L((900, 438), (800, 438)); Rh(775, 438, 30); L((760, 438), (740, 438)); T(775, 424, '10 k'); arrow(740, 438, 'l')
+dot(900, 438); L((900, 438), (790, 438)); Rh(775, 438, 30); L((760, 438), (740, 438)); T(775, 424, '10 k'); arrow(740, 438, 'l')
 ic(620, 410, 120, 56, 'OPA189', 'gain 50'); L((620, 438), (580, 438)); arrow(580, 438, 'l')
 ic(470, 410, 110, 56, 'ADS1220', '175 per s'); L((470, 438), (430, 438)); arrow(430, 438, 'l')
 ic(250, 390, 180, 112, 'MSP430FR5969-SP', 'times the pulses,', 'fits each 1 s record,', 'drives the lights')
-L((340, 390), (340, 376), (765, 376), (765, 328)); arrow(765, 328, 'r') if False else None; T(520, 372, 'pulse on / off (to AQY212EH input)')
+L((340, 390), (340, 376), (765, 376), (765, 328)); arrow(765, 328, 'r') if False else None; T(536, 390, 'pulse on / off (to AQY212EH input)')
 L((840, 310), (840, 510), (600, 510)); dot(840, 310); Rh(720, 510); T(720, 498, '40 V readback divider'); L((600, 510), (430, 495)) if False else L((600, 510), (445, 510), (445, 490), (430, 490))
 L((330, 502), (330, 530), (460, 530)); Rh(500, 530, 80); L((540, 530), (870, 530), (870, 438), (900, 438)); T(500, 548, 'self-test: 200 M from a logic pin')
 ic(40, 388, 150, 56, 'two switches', 'in series per light'); L((250, 416), (190, 416)); arrow(190, 416, 'l')
 T(40, 468, 'green, amber (LEDs),', 'start'); T(40, 484, 'tone line to suit audio.', 'start'); T(40, 500, 'One switch from a pin,', 'start'); T(40, 516, 'one from an AC-coupled', 'start'); T(40, 532, 'heartbeat.', 'start')
 T(20, 585, 'Power in: lander 28 V to regulators and to isolated converters (+/-5 V and +/-2.5 V analog rails, 3.3 V logic). Nothing built; values calculated.', 'start')
-save('circuit1-green-light.svg', 1100, 600)
+save('circuit1-green-light.svg', 1180, 600)
 
 # ------------------------------------------------ circuit 2
 start()
@@ -86,7 +87,7 @@ T(262, 80, 'CD4053B (20 V, -55 C)', b=True)
 L((294, 158), (600, 158), (600, y)); T(640, 176, 'off: L joined to G', 'start')
 L((294, 102), (380, 102), (380, 190)); T(300, 93, 'check: L raised to +14.4 V', 'start')
 # cells
-ic(345, 190, 180, 48, 'voltage doubler', 'two diodes + CD4053B')
+ic(345, 190, 180, 48, 'voltage doubler', 'diodes + CD4053B, read back')
 L((380, 238), (380, 262))
 for i in range(2):
     yy = 262 + 30*i; L((368, yy), (392, yy)); L((374, yy+9), (386, yy+9)); L((380, yy+9), (380, yy+30 if i < 1 else yy+28))
@@ -106,7 +107,7 @@ ic(690, 215, 140, 56, 'OPA2333A-EP', 'x1 and x50')
 L((760, 271), (760, 300)); W.append('<path d="M760 300l-5 -9h10z" fill="#111"/>')
 ic(660, 300, 200, 96, 'MSP430FR5969-SP', 'ADC12, 200 per s', 'reads the cup pulses,', 'or makes its own')
 L((660, 320), (630, 320), (630, 150), (300, 150)) if False else None
-L((660, 345), (550, 345), (550, 120), (300, 120)); W.append('<path d="M300 120l9 -5v10z" fill="#111"/>'); T(545, 362, 'selects G or +14.4', 'end')
+L((660, 345), (550, 345), (550, 120), (300, 120)); W.append('<path d="M300 120l9 -5v10z" fill="#111"/>'); T(545, 362, 'select, level-shifted', 'end')
 ic(420, 390, 190, 56, 'TPS7A4001-EP', '3.0 V for logic'); L((380, 330), (380, 418), (420, 418)); dot(380, 330); L((610, 418), (660, 380)) if False else L((610, 418), (640, 418), (640, 370), (660, 370))
 ic(150, 380, 190, 80, 'heater + sensor', 'holds 233 K', 'from the same cells'); L((340, 418), (380, 418)); dot(380, 418)
 L((760, 396), (760, 425)); W.append('<path d="M760 425l-5 -9h10z" fill="#111"/>')
