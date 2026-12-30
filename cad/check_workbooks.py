@@ -53,7 +53,7 @@ class Book:
                     a.append(cmp_()); 
                     if peek()==',': p[0]+=1
                 p[0]+=1; fl=lambda:[x for g in a for x in (g() if isinstance(g(),list) else [g()]) if isinstance(x,(int,float))]
-                return {'IF':lambda:a[1]() if a[0]() else a[2](),'OR':lambda:any(g() for g in a),'AND':lambda:all(g() for g in a),'ABS':lambda:abs(a[0]()),'MAX':lambda:max(fl()),'SUM':lambda:sum(fl()),'COUNT':lambda:len(fl()),'COUNTA':lambda:sum(x not in (None,'') for x in a[0]()),'COUNTIF':lambda:sum(x==a[1]() for x in a[0]()),'N':lambda:a[0]() if isinstance(a[0](),(int,float)) else 0,'ROUND':lambda:round(a[0]()+1e-9,int(a[1]())),
+                return {'IF':lambda:a[1]() if a[0]() else a[2](),'OR':lambda:any(g() for g in a),'AND':lambda:all(g() for g in a),'ABS':lambda:abs(a[0]()),'MAX':lambda:max(fl()),'MIN':lambda:min(fl()),'SUM':lambda:sum(fl()),'COUNT':lambda:len(fl()),'COUNTA':lambda:sum(x not in (None,'') for x in a[0]()),'COUNTIF':lambda:sum(x==a[1]() for x in a[0]()),'N':lambda:a[0]() if isinstance(a[0](),(int,float)) else 0,'ROUND':lambda:round(a[0]()+1e-9,int(a[1]())),
                     'SUMIF':lambda:sum(v for c,v in zip(a[0](),a[2]()) if c==a[1]()),'SUMIFS':lambda:sum(v for v,c,d in zip(a[0](),a[1](),a[3]()) if c==a[2]() and d==a[4]())}[fn]
             if o=='(' : g=cmp_(); p[0]+=1; return g
             if o=='-': g=atom(); return lambda:-g()

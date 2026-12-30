@@ -99,6 +99,8 @@ Those runs come from `package-src/code/first-jolt/runs_A.sh` and `runs_B.sh` (`O
 
 **Van de Graaff test (`experiments/van-de-graaff/`).** `README.md` is the source. After an edit run `python3 make_log.py` (writes `data-log.xlsx` and checks it with made-up good and bad readings), then `python3 make_pdf.py`. The figures come from `fig/make.py`, the print files from `print/build.py` (needs the venv), the expected readings from `predict.py`. `zsh light-box/sim/run.sh` runs the Arduino code against a model of the rig (40 s, needs `clang++`).
 
+**Home tests (`experiments/home-tests/`).** Same pattern: `README.md` is the source, then `python3 make_log.py`, then `python3 make_pdf.py`. `radio_model.py` works out one radio case (2 to 5 minutes). `predict.py` runs all eight and writes `predictions.txt`, which the log and the README table quote.
+
 ## Branch policy
 
 `main` is protected on GitHub: a pull request, the owner's approval and two checks (`contest-rules`, `reproduce`), with no force push and no deletion. The owner can bypass it, because GitHub does not let anyone approve their own pull request. An agent using the owner's account can bypass it too, so push to `main` only when the owner has asked for that change to be public. `CONTRIBUTING.md` says who may send a change under the contest's rules. The check in `.github/workflows/rules.yml` counts the seven boxes in `.github/pull_request_template.md`: change both together.
