@@ -40,6 +40,7 @@ It recalculates the drain, lamp, plasma, fault and heater figures and prints eac
 | [`rev3-spec.md`](rev3-spec.md) | The rest of the design in one file: values, sources, and the claims we never make |
 | [`USES.md`](USES.md) | Other jobs the wand might do |
 | [`experiments/van-de-graaff/`](experiments/van-de-graaff) | A test to build and run: parts, print files, wiring, code, steps, data log. Not run yet |
+| [`experiments/home-tests/`](experiments/home-tests) | Four tests with no high voltage: handling, dust, dry ice cold, radio. Parts, steps, expected readings, data log. Not run yet |
 
 ## Run more analysis
 
