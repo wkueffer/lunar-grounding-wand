@@ -1,0 +1,21 @@
+good path, 6 kV                              green in 200 of 200, 5.1 to 5.2 s after contact, at most 70 V left, meter off by at most 69 V | step 13.8 to 16.0 nA | 7 flashes | ends on GREEN       6 V 
+good path, 12 kV                             green in 200 of 200, 5.4 to 5.6 s after contact, at most 65 V left, meter off by at most 194 V | step 13.7 to 16.0 nA | 17 flashes | ends on GREEN       6 V 
+good path, 18 kV                             green in 200 of 200, 5.7 to 5.8 s after contact, at most 60 V left, meter off by at most 330 V | step 13.7 to 16.0 nA | 27 flashes | ends on GREEN       6 V 
+good path, 24 kV                             green in 200 of 200, 5.8 to 5.9 s after contact, at most 54 V left, meter off by at most 465 V | step 13.3 to 16.0 nA | 37 flashes | ends on GREEN       6 V 
+good path, 24 kV, dome positive              green in 200 of 200, 5.8 to 5.9 s after contact, at most 77 V left, meter off by at most 470 V | step 15.9 to 17.8 nA | 37 flashes | ends on GREEN       6 V 
+good path, dummy not charged                 green in 200 of 200, 1.9 to 3.2 s after contact, at most 11 V left | step 15.5 to 16.0 nA | 0 flashes | ends on GREEN       6 V 
+good path, 24 kV, counting lamp dead         green in 200 of 200, 5.8 to 5.9 s after contact, at most 141 V left, meter off by at most 369 V | step 13.3 to 16.0 nA | 0 flashes | ends on GREEN       6 V 
+24 kV, 250 pF, resistors 5 percent high      green in 200 of 200, 6.3 to 6.4 s after contact, at most 68 V left, meter off by at most 277 V | step 13.2 to 16.0 nA | 44 flashes | ends on GREEN       7 V 
+24 kV, 180 pF, resistors 5 percent low       green in 200 of 200, 5.5 to 5.6 s after contact, at most 72 V left, meter off by at most 1091 V | step 14.3 to 15.9 nA | 32 flashes | ends on GREEN       6 V 
+24 kV, ten times the mains pickup            green in 200 of 200, 5.8 to 5.9 s after contact, at most 54 V left, meter off by at most 467 V | step 13.3 to 16.0 nA | 37 flashes | ends on GREEN       6 V 
+24 kV, wand lead stores three times as much  green in 200 of 200, 6.1 to 6.2 s after contact, at most 76 V left, meter off by at most 932 V | step 15.0 to 17.3 nA | 43 flashes | ends on GREEN       7 V 
+The rest must never turn green:
+wand parked, dummy at 24 kV                  never green in 20 runs of 30 s
+path open at the dummy, 12 kV                green in  0 of 200 | step 0.5 to 0.5 nA | 0 flashes | ends on NO PATH         
+same, wand lead stores three times as much   green in  0 of 200 | step 5.7 to 5.7 nA | 0 flashes | ends on NO PATH         
+wand pulled out after 1 s, 12 kV             green in  0 of 200, meter off by at most 194 V, volts left outside the last two readings by at most 379 V | step -0.0 to 0.0 nA | 14 flashes | ends on NO PATH         
+wand pulled out after 1 s, 24 kV             green in  0 of 200, meter off by at most 468 V, volts left outside the last two readings by at most 723 V | step -0.0 to 0.0 nA | 31 flashes | ends on NO PATH         
+sense resistor shorted, 12 kV                green in  0 of 200 | step -0.0 to 0.0 nA | 17 flashes | ends on NO PATH         
+sense resistor shorted, not charged          green in  0 of 200 | step -0.0 to 0.0 nA | 0 flashes | ends on NO PATH         
+sense resistor open, 12 kV                   green in  0 of 200, meter off by at most 38339 V | 17 flashes | ends on WAIT            
+motor left on, 5 microamps                   green in  0 of 200, meter off by at most 47988 V | 696 flashes | ends on DRAINING12.00 kV

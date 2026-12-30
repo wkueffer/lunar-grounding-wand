@@ -1,0 +1,22 @@
+Dummy suit, two foils of 20 x 44 inches on 1 inch foam, pF: 204 (206 with the edges) | time constant 0.49 s
+
+Tests 4 and 5. Start kV | first current uA | charge uC, mV on meter 1 | flashes (lamps lighting at 65 to 95 V) | volts left after 0.5 1 1.5 2 3 4 5 s
+   6 |  2.5 |  1.22,  24.4 | 6 (6 to 13) | 2225 856 358 176 91 81 79
+  12 |  5.0 |  2.46,  49.2 | 15 (15 to 31) | 4411 1653 647 286 97 74 71
+  18 |  7.5 |  3.70,  73.9 | 24 (23 to 48) | 6594 2446 938 388 127 74 63
+  24 | 10.0 |  4.93,  98.6 | 32 (32 to 65) | 8777 3240 1228 495 131 87 81
+Fastest flashes, per second, from 24 kV: 71 (lamp 90/60 V), 142 (lamp 65/50 V)
+Volts after 1 and 2 s from 24 kV with C and R each 5 percent low, then high: (2618, 344) (3895, 684)
+
+Test 2. Dump charge on meter 2, mV, no wait: 526 from 12 kV 1052 from 24 kV
+Test 3. Motor on, wand beside the full holding string. Belt uA | dome kV | wand uA | flashes per s | meter 1 V per s
+  5 | 6 | 2.5 | 18 | 0.05
+  10 | 12 | 5.0 | 35 | 0.10
+Test 6. Two dummies from 12 kV: each ends at 6 kV, each dump adds 263 mV
+
+What 55 to 91 V left on the dummy reads on meter 2, mV: 2.6 to 3.9
+Meter 2 loses in 5 s, percent: 10. Meter 1: 1
+9.00 V through one module, 570 to 630 megohms, into 10 megohms: 0.141 to 0.155 V. Through the wand pipe, 1,140 to 1,260: 0.0709 to 0.0783 V
+Voltage meter: 24.2 kV per volt with four modules, 6.06 with one
+Light box: the 45 V step through 2.4 gigaohms is 18.8 nA. 100 V on the dummy is 42 nA
+Energy at 26 kV in dummy and dome, 221 pF: 0.075 J
