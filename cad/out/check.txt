@@ -1,6 +1,6 @@
 1. Overlaps over 0.5 mm3 (dust petals against the wand are left out: they bend round it)
-  ok    cup: 25 solids, overlaps none
-  ok    wand: 23 solids, overlaps none
+  ok    cup: 26 solids, overlaps none
+  ok    wand: 22 solids, overlaps none
   ok    wand seated in cup: 48 solids, overlaps none
 2. Mating parts, gap in mm (limit)
   ok    cup-shell to end-plate: 0.000 (0.001)
@@ -12,9 +12,10 @@
   ok    post-socket to base-board: 0.000 (0.001)
   ok    post-tube to post-socket: 0.060 (0.07)
   ok    post-tube to base-board: 0.000 (0.001)
-  ok    aiming-cone to post-tube: 0.080 (0.1)
-  ok    contact-pad to post-tube: 0.000 (0.001)
-  ok    post-resistor-1 to contact-pad: 3.000 (3.01)
+  ok    aiming-cone to pad-sleeve: 0.080 (0.1)
+  ok    contact-pad to pad-sleeve: 0.000 (0.001)
+  ok    pad-sleeve to post-tube: 0.000 (0.001)
+  ok    post-resistor-1 to pad-sleeve: 3.634 (3.7)
   ok    foam-lining to cup-shell: 0.000 (0.01)
   ok    foam-lining to base-board: 0.000 (0.001)
   ok    collar to cup-shell: 0.000 (0.5)
@@ -49,29 +50,31 @@
   ok    lamp box foot to end plate, M4 at x -28
   ok    lamp box foot to end plate, M4 at x 28
 4. Centering guide, foam and rod
-  ok    guide clears the foam lining by 4.08 mm (closest at the front of the lining, z 90)
+  ok    guide clears the foam lining by 10.00 mm (closest at the front of the lining, z 90)
+        guide wall leans 17.4 degrees from the axis; the tip then runs 208 on its own to the aiming cone, which takes a lean of 4.3 degrees
   ok    the finger bumps (17 bore) ring the rod with 0.56 mm radial play; the 24 throat lets the 19 ridge through
 5. Resistor bodies (52.8 long, 8.6 across, modeled as round, the worst case)
-  ok    rod: 10 bodies = 528.0 long in 573.0 of space, 2.05 mm radial room
+  ok    rod: 9 bodies = 475.2 long in 483.0 of space, 2.05 mm radial room
   ok    clip sleeve: 6 bodies = 316.8 long in 350.0 of space, 3.64 mm radial room
   ok    post tube: 3 bodies = 158.4 long in 161.0 of space, 2.05 mm radial room
 6. Latch: ridge and fingers
-        tip at 420.0 (tip just touches the pad): ridge into fingers 114.097 mm3, gap 0.000 mm
+        tip at 370.0 (tip just touches the pad): ridge into fingers 140.977 mm3, gap 0.000 mm
   ok    fingers still pushed aside
-        tip at 422.5 (0.5 mm short): ridge into fingers 6.350 mm3, gap 0.000 mm
+        tip at 373.5 (0.5 mm short): ridge into fingers 6.350 mm3, gap 0.000 mm
   ok    fingers still pushed aside
-        tip at 423.0 (pressed 3 mm): ridge into fingers 0.000 mm3, gap 0.000 mm
+        tip at 374.0 (pressed 4 mm): ridge into fingers 0.000 mm3, gap 0.000 mm
   ok    fingers have just sprung back behind the ridge and touch it
   ok    off-center wand cannot miss: ridge stands 1.00 past the bumps, the rod can only shift 0.56 inside them, so at least 0.44 still catches on the far side
-  ok    seated ridge at z 199.5 to 205.5, between petals and cone; it passes the petals on the way in
-        ridge runs from 223.5 to 217.5 behind the tip face; black band from 476 to 446 behind the tip face
+  ok    seated ridge at z 159.5 to 165.5, between petals and cone; it passes the petals on the way in
+        ridge runs from 214.5 to 208.5 behind the tip face; black band from 427 to 397 behind the tip face
   ok    black band starts 2.5 mm behind the outside of the petals when seated (hidden) and shows once the wand backs out 2.5 mm or more
         calc, friction 0.2: six fingers open 1.00 mm with 14 N in all; push in 13 N, pull out 26 N
         calc, friction 0.3: six fingers open 1.00 mm with 14 N in all; push in 15 N, pull out 33 N
         calc, friction 0.4: six fingers open 1.00 mm with 14 N in all; push in 18 N, pull out 44 N
         calc: finger 37.5 long, 11.6 wide, 2 thick; stress at the root about 16 MPa (PEEK yields near 90 at room temperature; stiffer when cold, not calculated)
 7. Cold fit at 55 K (6061 shrinks 0.405 percent, PEEK about 1.0, G-10 about 0.25 assumed)
-        the tip shrinks 1.2 mm more than the same length of rod, so a latched wand still presses the pad by 1.8 mm of 3
+  ok    wand at 55 K, cup at 55 K too: ridge to tip shrinks 2.0 mm, latch to pad grows 0.5, so a latched wand still presses the pad by 1.4 mm of 4
+  ok    wand at 55 K, cup heated to 233 K: ridge to tip shrinks 2.0 mm, latch to pad grows 0.2, so a latched wand still presses the pad by 1.8 mm of 4
         collar bore on shell with PEEK 1.0 percent: +0.135 mm on diameter (+0.068 radial)
         collar bore on shell with PEEK 1.1 percent: +0.007 mm on diameter (+0.004 radial)
         collar bore on shell with PEEK 1.2 percent: -0.120 mm on diameter (-0.060 radial)
@@ -80,19 +83,20 @@
 8. Surface path, rod to metal rim
   ok    behind the petals and down the flare: 147.01 mm (need 147); corners lie on the collar solid within 0.000
 9. Uncut 609.6 tube
-  ok    shell 609.6 long; rearmost inside part ends at z 609.6; stack 420 + 188 + 1.6 = 609.6
+  ok    shell 609.6 long; rearmost inside part ends at z 609.6; stack 370 + 238 + 1.6 = 609.6
   ok    end plate sits on the tube end, outside it
-  ok    guide ends at z 200.008, cone starts at 417.851
+  ok    guide ends at z 160.008, cone starts at 367.851
         mouth 176 clear; aim room for the tip from a glove 0.8 to 0.9 m back: 5.1 to 5.7 degrees either way
-        wand: tip to rear of grip 900.0; tip to front of grip tube 700.0; tip to guard front 698.0; rear of grip to clip end 1100
+        wand: tip to rear of grip 850.0; tip to front of grip tube 650.0; tip to guard front 648.0; rear of grip to clip end 1100
 10. Wand strength, rough hand calculation (E 18.6 GPa and 260 MPa assumed for G-10, not from a maker sheet)
         I 1841 mm4; tube 132 g/m + resistors 76 g/m (4 g each assumed)
         tip I 1298 mm4, 65 g/m
-        own-weight tip sag, Moon: 0.20 mm
-        own-weight tip sag, Earth: 1.21 mm
-        10 N sideways at the tip: bends 36 mm, stress 30 MPa in the rod, 8.6 times under the assumed strength, and 10 MPa in the tip, 9.2 times under yield
-        force on the grip from that: 117 N couple across the 60 mm held inside the grip; 96 N couple across the 25 mm tip stem
-        buckling, tip free 151 N; tip held in the guide 615 N
-        first bending frequency, grip held solid: 19.2 Hz (a gloved hand will be softer)
+        own-weight tip sag, Moon: 0.13 mm
+        own-weight tip sag, Earth: 0.80 mm
+        10 N sideways on the pad: 4.5 MPa in the pad sleeve at the post tube
+        10 N sideways at the tip: bends 31 mm, stress 28 MPa in the rod, 9.3 times under the assumed strength, and 12 MPa in the tip, 7.4 times under yield
+        force on the grip from that: 108 N couple across the 60 mm held inside the grip; 120 N couple across the 25 mm tip stem
+        buckling, tip free 148 N; tip held in the guide 540 N
+        first bending frequency, grip held solid: 23.9 Hz (a gloved hand will be softer)
 
 0 failed checks

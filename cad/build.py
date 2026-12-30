@@ -37,15 +37,18 @@ for a in CLIP_ANG: board = board.cut(turn(box(CLIP_RO-CLIP_LEG-.5, 70, -CLIP_W/2
 save('base-board', board, 'g10', 'FR4 or G-10CR copper clad front, 3 notches for the angle clips')
 socket = rev([(POST_OD/2+.06, BZ), (SOCKET_D/2, BZ), (SOCKET_D/2, BZ-3), (12, BZ-SOCKET_H), (POST_OD/2+.06, BZ-SOCKET_H)])
 save('post-socket', socket, 'peek', 'print', stl=True)
-PT0 = DEPTH + PAD_T
+PE0 = DEPTH + PAD_T; PT0 = PE0 + PSL_L                           # rear of the pad cap; front end of the post tube
 post = save('post-tube', tube(POST_OD, POST_ID, PT0, BZ), 'g10', 'cut tube')
-def pad_cap(z0): return disc(PAD_D, z0, PT0).cut(disc(PAD_D-2*PAD_WALL, z0+PAD_FACE, PT0-PAD_WEB)).cut(disc(2.5, PT0-PAD_WEB-1, PT0+1))   # hollow, rear web has a hole for the resistor lead
+def pad_cap(z0): return disc(PAD_D, z0, PE0).cut(disc(PAD_D-2*PAD_WALL, z0+PAD_FACE, PE0-PAD_WEB)).cut(disc(2.5, PE0-PAD_WEB-1, PE0+1))   # hollow, rear web has a hole for the resistor lead
 padf = save('contact-pad', pad_cap(DEPTH), 'silicone', 'molded resistive silicone cap (bench: thin printed flexible cap, brushed carbon coat)', stl=True)
 padp = pad_cap(DEPTH+PRESS)
-RES_P0 = DEPTH + 27
+ri_, ro_ = POST_OD/2-PSL_WALL, POST_OD/2                         # resistive skin runs from the front web to the post tube; the socket behind it stays bare
+psl = rev([(1.25, PE0), (ro_, PE0), (ro_, PT0-4), (PSL_OD/2, PT0), (PSL_OD/2, PT0+PSL_SOCK), (ro_+.04, PT0+PSL_SOCK), (ro_+.04, PT0), (POST_ID/2, PT0), (POST_ID/2, PT0-1.5), (ri_, PT0-1.5), (ri_, PE0+1.5), (1.25, PE0+1.5)])
+save('pad-sleeve', psl, 'cfpeek', 'thin PEEK sleeve, resistive skin on the front 50 only (bench: thin print, brushed carbon coat), bonded over the post tube', stl=True)
+RES_P0 = PT0 + 3
 post_res = [disc(RES_H, RES_P0+i*RES_L, RES_P0+(i+1)*RES_L) for i in range(N_POST)]
 c0 = DEPTH - 2                                                    # cone mouth 2 ahead of the pad face
-cone = rev([(CONE_D/2-1.5, c0), (CONE_D/2, c0), (10.5, c0+15), (10.5, c0+CONE_L), (POST_OD/2+.08, c0+CONE_L), (POST_OD/2+.08, PT0), (PAD_D/2+.5, PT0), (PAD_D/2+.5, c0+12)])   # 0.5 clear of the pad cap, bonded on the post tube
+cone = rev([(CONE_D/2-1.5, c0), (CONE_D/2, c0), (10.5, c0+15), (10.5, c0+CONE_L), (POST_OD/2+.08, c0+CONE_L), (POST_OD/2+.08, PE0), (PAD_D/2+.5, PE0), (PAD_D/2+.5, c0+12)])   # 0.5 clear of the pad cap, bonded on the pad sleeve
 save('aiming-cone', cone, 'peek', 'print', stl=True)
 foam = tube(CUP_ID, FOAM_ID, FOAM_Z0, FOAM_Z1)
 for a in CLIP_ANG: foam = foam.cut(turn(box(FOAM_ID/2-2, 70, -CLIP_W/2-.5, CLIP_W/2+.5, BE-CLIP_LEG-4, BZ+1), a))
@@ -135,7 +138,7 @@ lead_s = curve_lead(False)[0]; save('lead', lead_s, 'lead', 'silicone insulated 
 C = dict(al=(.75, .78, .82), g10=(.82, .78, .5), peek=(.9, .85, .7), white=(.95, .95, .95), black=(.12, .12, .14), cu=(.8, .5, .3), foam=(.25, .25, .28), res=(.3, .6, .35), film=(.9, .65, .2))
 def cup_items(pressed=False):
     I = [('cup-shell', shell, 'al'), ('end-plate', plate, 'al'), ('base-board', board, 'g10'), ('post-socket', socket, 'peek'), ('post-tube', post, 'g10'),
-         ('contact-pad', padp if pressed else padf, 'black'), ('aiming-cone', cone, 'peek'),
+         ('contact-pad', padp if pressed else padf, 'black'), ('pad-sleeve', psl, 'black'), ('aiming-cone', cone, 'peek'),
          ('foam-lining', foam, 'foam'), ('collar', collar, 'white'), ('centering-guide', guide, 'white'),
          ('dust-petals-1', petals.translate((0, 0, zs-2*PETAL_T)), 'film'), ('dust-petals-2', turn(petals.translate((0, 0, zs-PETAL_T)), 15), 'film'),
          ('petal-keeper', keeper, 'white'), ('lamp-box', lb, 'peek'), ('lamp-hood', hood, 'black')]

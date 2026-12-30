@@ -1,0 +1,110 @@
+Fault list of procedure_check.py. Suit comes back at 110 kV
+  old nine-row table             1 fault     22 cases:    0 climb charged,    2 told to stay (1 still charged) held [({'eyelet': 'open'}, 112800), ({'plasma': 320}, 850)]
+  old nine-row table             2 faults   216 cases:   10 climb charged,   64 told to stay (46 still charged) 
+  old nine-row table             3 faults  1248 cases:  143 climb charged,  606 told to stay (494 still charged) 
+  rule, leave when green shows   1 fault     22 cases:    0 climb charged,    3 told to stay (2 still charged) held [({'eyelet': 'open'}, 112800), ({'power': 'out'}, 110000), ({'plasma': 320}, 850)]
+  rule, leave when green shows   2 faults   216 cases:    0 climb charged,  123 told to stay (98 still charged) 
+  rule, leave when green shows   3 faults  1248 cases:    0 climb charged, 1037 told to stay (905 still charged) 
+  rule, count six first          1 fault     22 cases:    0 climb charged,    3 told to stay (2 still charged) held [({'eyelet': 'open'}, 112800), ({'power': 'out'}, 110000), ({'plasma': 320}, 850)]
+  rule, count six first          2 faults   216 cases:    0 climb charged,  123 told to stay (98 still charged) 
+  rule, count six first          3 faults  1248 cases:    0 climb charged, 1037 told to stay (905 still charged) 
+  count six, then backup         1 fault     22 cases:    0 climb charged,    3 told to stay (1 still charged) held [({'eyelet': 'open'}, 118400), ({'power': 'out'}, 95), ({'plasma': 320}, 850)]
+  count six, then backup         2 faults   216 cases:    0 climb charged,   99 told to stay (53 still charged) 
+  count six, then backup         3 faults  1248 cases:    0 climb charged,  929 told to stay (640 still charged) 
+  same, battery in each box      1 fault     22 cases:    0 climb charged,    2 told to stay (1 still charged) held [({'eyelet': 'open'}, 118400), ({'plasma': 320}, 850)]
+  same, battery in each box      2 faults   216 cases:    0 climb charged,   80 told to stay (48 still charged) 
+  same, battery in each box      3 faults  1248 cases:    0 climb charged,  812 told to stay (587 still charged) 
+Fault list of procedure_check.py. Suit comes back at 10 kV
+  old nine-row table             1 fault     22 cases:    0 climb charged,    2 told to stay (1 still charged) 
+  old nine-row table             2 faults   216 cases:   10 climb charged,   64 told to stay (42 still charged) 
+  old nine-row table             3 faults  1248 cases:  123 climb charged,  606 told to stay (478 still charged) 
+  rule, leave when green shows   1 fault     22 cases:    0 climb charged,    3 told to stay (2 still charged) 
+  rule, leave when green shows   2 faults   216 cases:    0 climb charged,  123 told to stay (94 still charged) 
+  rule, leave when green shows   3 faults  1248 cases:    0 climb charged, 1037 told to stay (885 still charged) 
+  rule, count six first          1 fault     22 cases:    0 climb charged,    3 told to stay (2 still charged) 
+  rule, count six first          2 faults   216 cases:    0 climb charged,  123 told to stay (94 still charged) 
+  rule, count six first          3 faults  1248 cases:    0 climb charged, 1037 told to stay (885 still charged) 
+  count six, then backup         1 fault     22 cases:    0 climb charged,    3 told to stay (1 still charged) 
+  count six, then backup         2 faults   216 cases:    0 climb charged,   99 told to stay (53 still charged) 
+  count six, then backup         3 faults  1248 cases:    0 climb charged,  929 told to stay (639 still charged) 
+  same, battery in each box      1 fault     22 cases:    0 climb charged,    2 told to stay (1 still charged) 
+  same, battery in each box      2 faults   216 cases:    0 climb charged,   80 told to stay (48 still charged) 
+  same, battery in each box      3 faults  1248 cases:    0 climb charged,  812 told to stay (586 still charged) 
+Fault list of procedure_check.py. Suit comes back at 2 kV
+  old nine-row table             1 fault     22 cases:    0 climb charged,    3 told to stay (1 still charged) 
+  old nine-row table             2 faults   216 cases:    2 climb charged,   99 told to stay (45 still charged) 
+  old nine-row table             3 faults  1248 cases:   29 climb charged,  796 told to stay (512 still charged) 
+  rule, leave when green shows   1 fault     22 cases:    0 climb charged,    3 told to stay (2 still charged) 
+  rule, leave when green shows   2 faults   216 cases:    0 climb charged,  123 told to stay (80 still charged) 
+  rule, leave when green shows   3 faults  1248 cases:    0 climb charged, 1037 told to stay (764 still charged) 
+  rule, count six first          1 fault     22 cases:    0 climb charged,    3 told to stay (2 still charged) 
+  rule, count six first          2 faults   216 cases:    0 climb charged,  123 told to stay (80 still charged) 
+  rule, count six first          3 faults  1248 cases:    0 climb charged, 1037 told to stay (764 still charged) 
+  count six, then backup         1 fault     22 cases:    0 climb charged,    3 told to stay (1 still charged) 
+  count six, then backup         2 faults   216 cases:    0 climb charged,   99 told to stay (53 still charged) 
+  count six, then backup         3 faults  1248 cases:    0 climb charged,  929 told to stay (639 still charged) 
+  same, battery in each box      1 fault     22 cases:    0 climb charged,    2 told to stay (1 still charged) 
+  same, battery in each box      2 faults   216 cases:    0 climb charged,   80 told to stay (48 still charged) 
+  same, battery in each box      3 faults  1248 cases:    0 climb charged,  812 told to stay (586 still charged) 
+With a light that turns green by itself added. Suit comes back at 110 kV
+  old nine-row table             1 fault     24 cases:    0 climb charged,    2 told to stay (1 still charged) held [({'eyelet': 'open'}, 112800), ({'plasma': 320}, 850)]
+  old nine-row table             2 faults   255 cases:   16 climb charged,   64 told to stay (46 still charged) 
+  old nine-row table             3 faults  1582 cases:  270 climb charged,  626 told to stay (510 still charged) 
+  rule, leave when green shows   1 fault     24 cases:    1 climb charged,    3 told to stay (2 still charged) held [({'eyelet': 'open'}, 112800), ({'power': 'out'}, 110000), ({'plasma': 320}, 850)] CLIMBS CHARGED [({'light1': 'green at 1 s'}, 13780)]
+  rule, leave when green shows   2 faults   255 cases:   27 climb charged,  125 told to stay (100 still charged) 
+  rule, leave when green shows   3 faults  1582 cases:  244 climb charged, 1094 told to stay (960 still charged) 
+  rule, count six first          1 fault     24 cases:    0 climb charged,    3 told to stay (2 still charged) held [({'eyelet': 'open'}, 112800), ({'power': 'out'}, 110000), ({'plasma': 320}, 850)]
+  rule, count six first          2 faults   255 cases:    6 climb charged,  125 told to stay (100 still charged) 
+  rule, count six first          3 faults  1582 cases:  123 climb charged, 1094 told to stay (960 still charged) 
+  count six, then backup         1 fault     24 cases:    0 climb charged,    3 told to stay (1 still charged) held [({'eyelet': 'open'}, 118400), ({'power': 'out'}, 95), ({'plasma': 320}, 850)]
+  count six, then backup         2 faults   255 cases:    6 climb charged,  101 told to stay (53 still charged) 
+  count six, then backup         3 faults  1582 cases:  123 climb charged,  982 told to stay (664 still charged) 
+  same, battery in each box      1 fault     24 cases:    0 climb charged,    2 told to stay (1 still charged) held [({'eyelet': 'open'}, 118400), ({'plasma': 320}, 850)]
+  same, battery in each box      2 faults   255 cases:    6 climb charged,   80 told to stay (48 still charged) 
+  same, battery in each box      3 faults  1582 cases:  129 climb charged,  828 told to stay (599 still charged) 
+With a light that turns green by itself added. Suit comes back at 10 kV
+  old nine-row table             1 fault     24 cases:    0 climb charged,    2 told to stay (1 still charged) 
+  old nine-row table             2 faults   255 cases:   16 climb charged,   64 told to stay (42 still charged) 
+  old nine-row table             3 faults  1582 cases:  246 climb charged,  626 told to stay (494 still charged) 
+  rule, leave when green shows   1 fault     24 cases:    1 climb charged,    3 told to stay (2 still charged) 
+  rule, leave when green shows   2 faults   255 cases:   25 climb charged,  125 told to stay (96 still charged) 
+  rule, leave when green shows   3 faults  1582 cases:  233 climb charged, 1094 told to stay (940 still charged) 
+  rule, count six first          1 fault     24 cases:    0 climb charged,    3 told to stay (2 still charged) 
+  rule, count six first          2 faults   255 cases:    6 climb charged,  125 told to stay (96 still charged) 
+  rule, count six first          3 faults  1582 cases:  119 climb charged, 1094 told to stay (940 still charged) 
+  count six, then backup         1 fault     24 cases:    0 climb charged,    3 told to stay (1 still charged) 
+  count six, then backup         2 faults   255 cases:    6 climb charged,  101 told to stay (53 still charged) 
+  count six, then backup         3 faults  1582 cases:  119 climb charged,  982 told to stay (663 still charged) 
+  same, battery in each box      1 fault     24 cases:    0 climb charged,    2 told to stay (1 still charged) 
+  same, battery in each box      2 faults   255 cases:    6 climb charged,   80 told to stay (48 still charged) 
+  same, battery in each box      3 faults  1582 cases:  125 climb charged,  828 told to stay (598 still charged) 
+With a light that turns green by itself added. Suit comes back at 2 kV
+  old nine-row table             1 fault     24 cases:    0 climb charged,    3 told to stay (1 still charged) 
+  old nine-row table             2 faults   255 cases:    6 climb charged,  101 told to stay (45 still charged) 
+  old nine-row table             3 faults  1582 cases:  111 climb charged,  839 told to stay (532 still charged) 
+  rule, leave when green shows   1 fault     24 cases:    0 climb charged,    3 told to stay (2 still charged) 
+  rule, leave when green shows   2 faults   255 cases:    5 climb charged,  125 told to stay (82 still charged) 
+  rule, leave when green shows   3 faults  1582 cases:   96 climb charged, 1094 told to stay (817 still charged) 
+  rule, count six first          1 fault     24 cases:    0 climb charged,    3 told to stay (2 still charged) 
+  rule, count six first          2 faults   255 cases:    4 climb charged,  125 told to stay (82 still charged) 
+  rule, count six first          3 faults  1582 cases:   82 climb charged, 1094 told to stay (817 still charged) 
+  count six, then backup         1 fault     24 cases:    0 climb charged,    3 told to stay (1 still charged) 
+  count six, then backup         2 faults   255 cases:    4 climb charged,  101 told to stay (53 still charged) 
+  count six, then backup         3 faults  1582 cases:   82 climb charged,  982 told to stay (663 still charged) 
+  same, battery in each box      1 fault     24 cases:    0 climb charged,    2 told to stay (1 still charged) 
+  same, battery in each box      2 faults   255 cases:    4 climb charged,   80 told to stay (48 still charged) 
+  same, battery in each box      3 faults  1582 cases:   86 climb charged,  828 told to stay (598 still charged) 
+charged climbs, two faults, count six then backup, 110 kV: [({'eyelet': 'open', 'light1': 'green at 1 s'}, 110000), ({'eyelet': 'open', 'light2': 'green at 1 s'}, 112800), ({'wand1': 'open', 'light1': 'green at 1 s'}, 110000), ({'wand1': 'opens at 1 s', 'light1': 'green at 1 s'}, 13780), ({'cup1': 'open', 'light1': 'green at 1 s'}, 110000), ({'cup1': 'opens at 1 s', 'light1': 'green at 1 s'}, 13780)]
+Same with a drifted path of 5.5 gigaohm (time constant 1.1 s):
+  leave when green shows         1 fault     24 cases:    1 climb charged [({'light1': 'green at 1 s'}, 44375)]
+  leave when green shows         2 faults   255 cases:   28 climb charged 
+  leave when green shows         3 faults  1582 cases:  248 climb charged 
+  count five                     1 fault     24 cases:    1 climb charged [({'light1': 'green at 1 s'}, 1262)]
+  count five                     2 faults   255 cases:   25 climb charged 
+  count five                     3 faults  1582 cases:  236 climb charged 
+  count six                      1 fault     24 cases:    0 climb charged []
+  count six                      2 faults   255 cases:    7 climb charged 
+  count six                      3 faults  1582 cases:  143 climb charged 
+  count six, then backup         1 fault     24 cases:    0 climb charged []
+  count six, then backup         2 faults   255 cases:    7 climb charged 
+  count six, then backup         3 faults  1582 cases:  143 climb charged 

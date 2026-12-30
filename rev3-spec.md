@@ -1,21 +1,21 @@
 # The design in one file
 
-> **Revision 4 (2026-12-29) makes the tip 160 mm long. `rev4-spec.md` lists what that changes. The rest of this page still holds.**
+> **Revision 5 (2026-12-29) makes the wand 850 mm long with a 200 mm tip and replaces the crew steps. `rev5-spec.md` lists what that changes, and `rev4-spec.md` what changed before it. The rest of this page still holds.**
 
 > **Corrected since this was frozen on 2026-12-27. Where the two differ, `submission/` is right.**
 >
 > | | Below | Now |
 > |---|---|---|
-> | Declared first pulse | 0.43 mA over the suit | 1.5 mA into the palm of the glove, over the 1.0 mA limit: the highest of 8 runs with a hand on the grip. Over the suit, at most 0.84 mA |
-> | Same, 0.17 ns spark | 1.1 mA | 0.8 to 2.1 mA |
-> | Same, 0.3 ns, hand on the grip | not computed | 0.50 to 0.84 mA over the suit, 0.86 to 1.5 mA into the palm |
-> | Published spark law, 1 mm gap | not run | at most 0.27 mA over the suit, 0.46 mA into the palm |
+> | Declared first pulse | 0.43 mA over the suit | 0.24 mA into the palm of the glove, under the 1.0 mA limit for our assumed spark only: the highest of 8 runs with a hand on the grip. Over the suit, at most 0.16 mA |
+> | Same, 0.17 ns spark | 1.1 mA | 0.32 to 0.56 mA into the palm, 0.16 to 0.63 over the suit |
+> | Same, 0.3 ns, hand on the grip | not computed | 0.07 to 0.16 mA over the suit, 0.12 to 0.24 mA into the palm |
+> | Published spark law, 1 mm gap | not run | at most 0.06 mA over the suit, 0.10 mA into the palm |
 > | First pulse table in section 3 | runs stopped at 25 ns | read low, because the pulse peaks near 30 ns. Use `submission/09-electrical-data.xlsx` |
-> | Foam lowers the pulse | about 14 times | 11 to 18 times |
-> | Crew counts 15 | from the last blink | from the first blink |
-> | Latch, click and release | about 15 N and 33 N | about 22 N and 26 N |
+> | Foam lowers the pulse | about 14 times | 37 to 59 times |
+> | Crew steps and count | hold for green, or count 15 from the last blink | count six, then green and a meter that says LOW |
+> | Latch, click and release | about 15 N and 33 N | about 24 N and 24 N |
 > | Clean mouth margin | 2.5 | 2.5 to 1.0 |
-> | Faults walked | 21 single, 196 pairs | 22 single, 216 pairs |
+> | Faults walked | 21 single, 196 pairs | 30 single, 408 pairs, 3,328 triples, with the meter |
 
 This was the only source of numbers for the entry, drawings, parts list and plates.
 

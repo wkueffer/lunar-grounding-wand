@@ -18,11 +18,11 @@ The entry was corrected after the freeze and differs from the spec in places. Th
 
 | | Spec | Entry (newer) |
 |---|---|---|
-| Declared first-jolt peak | 0.43 mA, over the suit | 0.29 mA into the palm, the highest of 8 runs with a hand (revision 4, 160 mm tip). It was 1.5 with the 40 mm tip |
-| Tip and rod | 40 mm tip, 720 mm rod, twelve resistors | 160 mm tip, 600 mm rod, ten resistors: `rev4-spec.md` |
-| Crew count of 15 | from the last blink | from the first blink |
-| Latch, click and release force | about 15 N and 33 N | about 22 N and 26 N |
-| Fault walk (`procedure_check.py`) | 21 single faults, 196 pairs | 22 single faults, 216 pairs |
+| Declared first-jolt peak | 0.43 mA, over the suit | 0.24 mA into the palm, the highest of 8 runs with a hand (revision 5, 850 mm wand, 200 mm tip) |
+| Wand, tip and rod | 900 mm, 40 mm tip, 720 mm rod, twelve resistors | 850 mm, 200 mm tip, 510 mm rod, nine resistors, pad 370 mm deep: `rev5-spec.md` |
+| Crew rule | hold for green, or count 15 from the last blink | count six, then green and a meter in the grip that says LOW: `rev5-spec.md` section 2 |
+| Latch, click and release force | about 15 N and 33 N | about 24 N and 24 N |
+| Fault walk | 21 single faults, 196 pairs (`procedure_check.py`) | 30 single faults, 408 pairs, 3,328 triples, with the meter (`meter_backup.py`) |
 
 Section 7 of the spec has the writing rules and the list of claims never to make. Read it before editing any entry text.
 
@@ -50,7 +50,7 @@ Loading `build.py` re-exports every part file, and `check.py` and `drawings.py` 
 Analysis, run from `analysis/` (scripts import each other by name and use relative `out/` paths):
 
 ```sh
-python3 procedure_check.py              # (local, copy in package-src/code/circuit) walks the crew failure table through every fault pair (instant)
+python3 procedure_check.py              # (local, copy in package-src/code/circuit) walks the earlier nine-row failure table through every fault pair (instant). crew_rule.py and meter_backup.py there walk the current rule
 python3 green3.py                       # (local, copy in package-src/code/circuit) when the green light comes on, per case (15 s)
 python3 -c "from drain_split import sim; r=sim(); print(r['t100'], r['flashes'])"   # 4.0 s, 149 flashes
 ```

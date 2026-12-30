@@ -2,7 +2,7 @@
 # Every program B run behind the entry. Output goes to ../results/first-jolt-B-rerun/. Half an hour or so with six at once (JOBS=6); pick lines to rerun one case.
 # Arguments of jolt_solver2.py: grid step (mm), foam 1 or 0, arm 1 or 0, spark time constant (ns; rise time is about 3 times that), fixed, channel radius (mm), stop time (ns)
 # Spark names: .03 = 0.085 ns rise, .06 = 0.17, .1 = 0.3, .2 = 0.6; snap = jump to SNAPR0 ohm (100 kilohm if not set), then a 1 ns decay
-cd ${0:a:h}; O=${OUT:-../results/first-jolt-B-rerun}; mkdir -p $O; export TMPDIR=${TMPDIR:-/tmp} OMP_NUM_THREADS=1 LEADR=16e3 TIPER=1.7 TIPLEN=160 POSTN=24 POSTNER=1.7
+cd ${0:a:h}; O=${OUT:-../results/first-jolt-B-rerun}; mkdir -p $O; export TMPDIR=${TMPDIR:-/tmp} OMP_NUM_THREADS=1 LEADR=16e3 TIPER=1.7 TIPLEN=200 POSTN=74 POSTNER=1.7 WAND=.65 DEPTH=.37 POSTL=238   # 850 mm wand, 200 mm tip, pad 370 mm inside the rim
 J=$(mktemp); C="RODER=20 POSTER=20"      # C: resistors near catalog capacitance, the declared case
 j(){ echo "$8 SAVE=$O/$6_$4.npz python3 jolt_solver2.py $1 $2 $3 $4 fixed $5 $7 > $O/$6_$4.txt 2>&1" >> $J }
 for s in .1 .06; do for h in 0.125:er20h125 0.125:h125 0.18:er20h18 0.18:h18; do c=""; [[ $h == *er20* ]] && c="$C"; j ${h%:*} 1 1 $s 0.5 ${h#*:} 70 "$c"; done; done

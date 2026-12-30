@@ -2,6 +2,22 @@
 
 The newest version is what `submission/` holds and what [centradiant.space/lunar/grounding](https://centradiant.space/lunar/grounding) shows. The entry closes January 15, 2027, and may change until then.
 
+## 2026-12-29, revision 5
+
+A shorter wand, a simpler rule for the crew, and a second way to know the suit is drained. [`rev5-spec.md`](rev5-spec.md) lists every size.
+
+- **The wand is 850 mm long, not 900, and its hollow tip is 200 mm, not 160.** The rod is 510 mm and holds nine resistors, with the same total resistance. The contact pad sits 370 mm inside the rim, not 420. The slow drain does not change: about 4 s.
+- **Declared peak: 0.24 mA into the palm of the glove, under the 1.0 mA limit.** It was 0.29. The case is the same: our assumed 0.3 ns spark, averaged over 1 ns, the highest of 8 runs (0.12 to 0.24). A 0.17 ns spark gives up to 0.56.
+- **It is still not shown for every spark.** A 0.085 ns spark gives up to 2.5 mA into the palm, and a 0.17 ns spark 2 mm in radius 2.0. The spark is assumed, so only a vacuum test can settle it.
+- **One figure got worse.** With a 0.17 ns spark the current over the suit reads up to 0.63 mA. It was 0.52.
+- **The crew rule is now: push until it clicks, count six, then climb only with a green light and a meter that says LOW.** It replaces "hold for green, or count 15 from the last blink". In our fault program, two faults together could make the old nine-row table send a charged person up the ladder. A new table replaces it, read out over the radio when the light never comes.
+- **A voltmeter in the wand's grip backs up the green light,** with its own battery and its own check that the path is whole. In our fault program no single fault (of 30) and no pair (of 408) ends in a charged climb; 16 of 3,328 triples do. That holds only if light and meter share no part. **Neither is designed yet, and the meter is not in the first-pulse models.**
+- **The press on the pad is now 4 mm, not 3.** Counting every part that shrinks in the cold, the old press kept only 0.8 to 1.1 mm at 55 K. The new one keeps 1.4 to 1.8.
+- **The price is time.** The whole job averages 35 to 40 s, or 50 to 58 s at the pace of Apollo tasks on the Moon. It was 33 to 39 s. If the 30 s limit covers the whole job, this version misses it. The discharge itself takes about 4 s.
+- The wand always comes out of the cup, so the next astronaut can use it.
+- The post's resistors still run over their rating at contact: 2.3 to 3.6 times, for up to about 4 ms (it was 2.5 to 4).
+- 58 lines of parts, 351 claims, 34 sources, 89 saved runs with the hand or the spark law.
+
 ## 2026-12-29, revision 4
 
 The first design change since the entry went public: a longer tip on the same 900 mm wand.

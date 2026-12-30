@@ -1,13 +1,13 @@
 bound for the glove, and for the glove, lead and clip together: 0.065 mA
-hand to lead  5 pF, lead to suit   0 pF: glove peak 0.027 mA at 2.5 ms, all paths together 0.044 mA
-hand to lead  5 pF, lead to suit  20 pF: glove peak 0.011 mA at 3.2 ms, all paths together 0.052 mA
-hand to lead  5 pF, lead to suit  50 pF: glove peak 0.006 mA at 2.2 ms, all paths together 0.055 mA
-hand to lead  5 pF, lead to suit 100 pF: glove peak 0.005 mA at 1.4 ms, all paths together 0.057 mA
-hand to lead 10 pF, lead to suit   0 pF: glove peak 0.036 mA at 3.0 ms, all paths together 0.048 mA
-hand to lead 10 pF, lead to suit  20 pF: glove peak 0.019 mA at 3.4 ms, all paths together 0.053 mA
-hand to lead 10 pF, lead to suit  50 pF: glove peak 0.012 mA at 2.3 ms, all paths together 0.055 mA
-hand to lead 10 pF, lead to suit 100 pF: glove peak 0.009 mA at 1.6 ms, all paths together 0.057 mA
-hand to lead 30 pF, lead to suit   0 pF: glove peak 0.048 mA at 4.2 ms, all paths together 0.054 mA
-hand to lead 30 pF, lead to suit  20 pF: glove peak 0.035 mA at 3.9 ms, all paths together 0.055 mA
-hand to lead 30 pF, lead to suit  50 pF: glove peak 0.026 mA at 2.8 ms, all paths together 0.056 mA
-hand to lead 30 pF, lead to suit 100 pF: glove peak 0.022 mA at 2.2 ms, all paths together 0.057 mA
+hand to lead  5 pF, lead to suit   0 pF: glove peak 0.028 mA at 2.3 ms, all paths together 0.045 mA
+hand to lead  5 pF, lead to suit  20 pF: glove peak 0.011 mA at 2.9 ms, all paths together 0.052 mA
+hand to lead  5 pF, lead to suit  50 pF: glove peak 0.007 mA at 1.8 ms, all paths together 0.055 mA
+hand to lead  5 pF, lead to suit 100 pF: glove peak 0.005 mA at 1.2 ms, all paths together 0.057 mA
+hand to lead 10 pF, lead to suit   0 pF: glove peak 0.037 mA at 2.9 ms, all paths together 0.048 mA
+hand to lead 10 pF, lead to suit  20 pF: glove peak 0.019 mA at 3.1 ms, all paths together 0.053 mA
+hand to lead 10 pF, lead to suit  50 pF: glove peak 0.012 mA at 2.0 ms, all paths together 0.056 mA
+hand to lead 10 pF, lead to suit 100 pF: glove peak 0.010 mA at 1.4 ms, all paths together 0.057 mA
+hand to lead 30 pF, lead to suit   0 pF: glove peak 0.049 mA at 3.9 ms, all paths together 0.055 mA
+hand to lead 30 pF, lead to suit  20 pF: glove peak 0.036 mA at 3.5 ms, all paths together 0.056 mA
+hand to lead 30 pF, lead to suit  50 pF: glove peak 0.027 mA at 2.5 ms, all paths together 0.057 mA
+hand to lead 30 pF, lead to suit 100 pF: glove peak 0.022 mA at 2.0 ms, all paths together 0.058 mA
