@@ -196,7 +196,7 @@ No size and no crew step changes. Five statements do.
 
 The best foam is stronger than ours, 0.3 to 0.4 S/m, but a permittivity of 3 undoes the gain. So by the maker's older plots the heavier stock grades (LS-20, LS-22) are worse than LS-18 with a 0.17 ns spark: 1.8 mA. If a vacuum shot reads over 1.0 mA, foam of 0.3 to 0.4 S/m is now the first change, before a longer tip.
 
-**The maker's two data sheets disagree about LS-20.** The 2002 plots put it near 0.23 S/m with a permittivity of 3, outside our limits. The printed table in the newer sheet, worked back at 3 GHz, puts it at 0.37 S/m and 1.5, which would beat LS-18:
+**The maker's two data sheets disagree about LS-20.** The 2002 plots put it near 0.23 S/m with a permittivity of 3, outside our limits. The printed table in the newer sheet, worked back at 3 GHz, puts it at 0.37 S/m and 1.5, which would beat LS-18. The working is in `package-src/code/first-jolt/foam_maker.py`. It is our reading of two printed columns, and it is not safe: the same sum gives LS-22 a permittivity below zero, which is impossible.
 
 | Foam at 3 GHz, by the printed table | S/m | Permittivity | Palm, 0.3 ns, mA | Palm, 0.17 ns | Palm, 0.085 ns |
 |---|---|---|---|---|---|
@@ -205,7 +205,7 @@ The best foam is stronger than ours, 0.3 to 0.4 S/m, but a permittivity of 3 und
 
 Program B, 0.5 mm grid. The declared figures keep the plots' LS-18, which is the worse of the two readings. Only a measured sheet settles it, so ask for samples of both grades.
 
-A thin, strong sheet is no substitute. A 3.2 mm layer of LS-24 (about 2.3 S/m, permittivity 7.9) gives 4.9 mA lying on the cup wall and 0.9 held 16 mm off it. The home radio test uses that difference to check the program.
+A thin, strong sheet is no substitute. A 3.2 mm layer of LS-24 (about 2.3 S/m, permittivity 7.9) gives 4.9 mA lying on the cup wall and 0.9 held 16 mm off it. The home radio test looks for that difference.
 
 **An option, not adopted: squeeze the same foam.** Press a 1 inch LS-18 sheet into the 3/4 inch space and its density rises by a third. If conductivity follows density, that gives about 0.27 S/m at a permittivity of about 1.73. The wand, the cup and the crew steps stay as they are; the cup gains a thin plastic sleeve that holds the foam. Into the palm, same grids in both columns (`results/foam/squeezed/`):
 
