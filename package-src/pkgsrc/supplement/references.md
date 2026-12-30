@@ -62,7 +62,7 @@ What each source says, where to find it, and what it does not show. No copies ar
 
 **R09. Emerson and Cuming, Eccosorb LS, datasheet, 2002 (now Laird).** https://www.rf-microwave.com/resources/products_attachments/5a4387325f6e1.pdf
 - Used for: Foam conductivity 0.2 S/m and permittivity 1.55; use at 233 K. Where: PDF page 1 (temperature), page 3 (LS-18 plot). Read: datasheet.
-- Says: Plot reads about 0.19 to 0.28 S/m from 3 to 10 GHz, by eye. Service range -70 to 93 C. An optional coat stops carbon fallout.
+- Says: Plot reads about 0.19 to 0.28 S/m from 3 to 10 GHz, by eye. The newer Laird sheet (RFP-DS-LS 070116, page 1, https://www.laird.com/sites/default/files/2021-01/RFP-DS-LS%2018062020.pdf) prints attenuation and impedance instead. Worked back at 3 GHz with code/first-jolt/foam_maker.py they give LS-16 0.11 S/m and permittivity 1.5, LS-18 0.26 and 1.4, LS-20 0.37 and 1.5. The plots put LS-20 near 0.23 and 3, so the two disagree. This is our reading: the same sum gives an impossible permittivity for LS-22. Service range -70 to 93 C. An optional coat stops carbon fallout.
 - Does not show: Anything below 2 GHz, where much of a 0.3 ns spark lies. Vacuum or outgassing. Newer sheets give no low limit.
 
 **R10. NASA Goddard, Outgassing database user guide.** https://etd.gsfc.nasa.gov/capabilities/outgassing-database/user-guide/
@@ -73,7 +73,7 @@ What each source says, where to find it, and what it does not show. No copies ar
 ## Plasma and charging
 
 **R11. NASA SLS-SPEC-159 Rev I, Design specification for natural environments (DSNE), 2021.** https://ntrs.nasa.gov/citations/20210024522
-- Used for: Plasma currents of 28, 70, 137 and 155 nA; the 95 to 450 V floor. Where: Page 263, Table 3.4.3-1; page 261 (where rows apply); page 265 (ground potential). Read: full text.
+- Used for: Plasma currents of 28, 70, 137 and 155 nA; what a shaded suit settles at, up to 420 V. Where: Page 263, Table 3.4.3-1; page 261 (where rows apply); page 265 (ground potential). Read: full text.
 - Says: Gives densities and temperatures. The wake rows also apply to deep shadow. Ground just past the sunset line can be far stronger.
 - Does not show: A current on a suit. That is ours, with 2 square meters of area assumed. Shadowed ground is listed at -100 to -4,500 V, far under 100 kV.
 

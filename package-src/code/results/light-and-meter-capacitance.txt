@@ -1,0 +1,10 @@
+cell 1.0 mm: lead and joint alone: node 8.4 pF, to hand 2.64 pF
+  meter behind the hand, 21 dia, z 105 to 195    node 9.6 pF (+1.2), to hand 3.25 pF (+0.61)
+  meter 29 dia, z 105 to 195                     node 10.7 pF (+2.3), to hand 3.89 pF (+1.24)
+  meter under the hand, 21 dia, z 20 to 110      node 15.2 pF (+6.8), to hand 9.35 pF (+6.71)
+  meter 21 dia, z 110 to 190 (short)             node 9.4 pF (+1.0), to hand 3.10 pF (+0.45)
+cell 0.625 mm: lead and joint alone: node 8.8 pF, to hand 2.81 pF
+  meter behind the hand, 21 dia, z 105 to 195    node 10.1 pF (+1.4), to hand 3.54 pF (+0.73)
+  meter 29 dia, z 105 to 195                     node 11.4 pF (+2.6), to hand 4.31 pF (+1.50)
+  meter under the hand, 21 dia, z 20 to 110      node 17.5 pF (+8.8), to hand 11.44 pF (+8.63)
+  meter 21 dia, z 110 to 190 (short)             node 9.9 pF (+1.1), to hand 3.35 pF (+0.54)

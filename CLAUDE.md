@@ -22,6 +22,8 @@ The entry was corrected after the freeze and differs from the spec in places. Th
 | Wand, tip and rod | 900 mm, 40 mm tip, 720 mm rod, twelve resistors | 850 mm, 200 mm tip, 510 mm rod, nine resistors, pad 370 mm deep: `rev5-spec.md` |
 | Crew rule | hold for green, or count 15 from the last blink | count six, then green and a meter in the grip that says LOW: `rev5-spec.md` section 2 |
 | Latch, click and release force | about 15 N and 33 N | about 24 N and 24 N |
+| Foam | LS-18, no limits | accepted only at 0.2 to 0.6 S/m and a permittivity of 2 or less: `rev5-spec.md` section 4 |
+| Plasma | a floor of 95 to 450 V | up to 420 V for 2 square meters of shaded suit, 1,550 V for 12: `charge-balance/` |
 | Fault walk | 21 single faults, 196 pairs (`procedure_check.py`) | 30 single faults, 408 pairs, 3,328 triples, with the meter (`meter_backup.py`) |
 
 Section 7 of the spec has the writing rules and the list of claims never to make. Read it before editing any entry text.
@@ -73,6 +75,10 @@ The entry reads the final runs from `analysis/out/run3A/` and `run3B/`, one `<ta
 Those runs come from `package-src/code/first-jolt/runs_A.sh` and `runs_B.sh` (`OUT=<folder> JOBS=<n>`; copy the results into the two folders by hand). Use the solver copies beside them: the ones in `analysis/` lack options the final runs used (`AFTER` in A; `WX`, `CLIPER` and `SNAPR0` in B). Follow every run for at least 70 ns: the pulse peaks near 30 ns, and runs stopped at 25 ns read low.
 
 **Hand and spark law runs.** `package-src/code/first-jolt/runs_law.sh` puts a gloved hand on the grip and swaps the assumed spark for a published law. The results the entry uses are the `.txt` files in `package-src/code/results/spark-law/`; `law_table.py` reads them, and `elec_work/data.py` and `reproduce.py` import it. Program A's spark is three grid cells wide, so its two coarsest `s3` runs model a wider spark and are reported apart.
+
+**Light and meter.** `package-src/code/light-and-meter/` holds both circuits: schematics (`draw.py`), parts, and `sim.py`, which runs the two together (`run.sh`, about 3 minutes). Its figures are copied by hand into `elec_work/body.html` and `rev5-spec.md` section 4.
+
+**Foam and charge balance.** `runs_foam.sh` changes the foam (`FOAMSIG` and `FOAMER` in B, `LOSSY` in A); the saved runs are in `package-src/code/results/foam/`, read by `foam_table.py` for the workbook's `foam` sheet. `package-src/code/charge-balance/` solves the suit and the lander in plasma and writes `results/charge-balance.txt` (2 minutes); its figures are copied by hand into `elec_work/data.py` and the entry text.
 
 **Review package (`package-src/`).** `zsh package-src/build.sh` rebuilds the entry and writes the package (submission, supplement, review) to `package-src/pkg/`. The README, review files, evidence register and shipped code have their sources in that folder. It also copies the entry to `submission/`, the public current version. Add an entry to `CHANGELOG.md` for every new version: its newest heading dates the package and the website.
 

@@ -18,7 +18,7 @@ n = sim(T=8.); check('time to 100 V, s', n['t100'], 4.0, .05); check('last lamp 
 check('suit at last blink, V', sim(T=n['last'])['end'], 820, 15)
 for t, v in ((1, 13900), (2, 1800), (3, 290)): check(f'suit if contact is lost at {t} s, V', sim(T=float(t))['end'], v, .03*v)
 for nm, k, v in (('path at 5.5 gigaohm', dict(RW=5.5e9), 8.8), ('lamp never lights', dict(lamp=False), 8.7), ('10 megohm part or lamp wire open', dict(RP=None), 8.5),
-                 ('dead lamp, 5.5 gigaohm and one bleed open', dict(lamp=False, RW=5.5e9, RBb=None), 18.6), ('28 nA of plasma current', dict(Ip=28e-9), 19)):
+                 ('dead lamp, 5.5 gigaohm and one bleed open', dict(lamp=False, RW=5.5e9, RBb=None), 18.6), ('a constant 28 nA of plasma current (upper value, no longer quoted)', dict(Ip=28e-9), 19)):
     check(f'time to 100 V, {nm}, s', sim(T=30., **k)['t100'], v, .5 if v == 19 else .06)
 check('settled voltage, 28 nA, V', sim(T=40., Ip=28e-9)['end'], 95, 3); check('settled voltage, 155 nA, V', sim(T=40., Ip=155e-9)['end'], 450, 10)
 for i, v in ((70, 240), (137, 410)): check(f'settled voltage, {i} nA, V (lamp blinks ripple it by a few volts)', sim(T=40., Ip=i*1e-9)['end'], v, 10)
@@ -48,6 +48,15 @@ P1 = [v for k, v in q.items() if re.fullmatch(r'[AB]h\d+_P1', k)]; S3 = [v for k
 T40 = [v for k, v in q.items() if k.endswith('t40_s3')]   # a 40 mm tip on the same wand
 for nm, R, k, v in (('law, 1 mm gap, over the suit', P1, 'net', .057), ('law, 1 mm gap, into the palm', P1, 'palm', .100), ('0.3 ns spark with a hand, over the suit', S3, 'net', .162), ('0.3 ns spark with a hand, into the palm (the declared peak)', S3, 'palm', .244), ('same with a 40 mm tip, into the palm', T40, 'palm', 1.96), ('same with a 40 mm tip, over the suit', T40, 'net', 1.05)):
     check(f'{nm}, highest of {len(R)} runs, mA', max(x[k][1] for x in R), v, .006)
+print('Foam: the saved field model runs against the entry (this does not rerun them)')
+import foam_table as ft; o = ft.table()
+for p, g, v in (('B', .1, .97), ('B', .2, .24), ('B', .4, .08), ('B', 1., .40), ('A', .1, .73), ('A', .2, .16), ('A', .4, .09), ('A', 1., .52)): check(f'program {p}, foam of {g:g} S/m, 0.3 ns spark, into the palm, mA', o[p, '.1', g, 1.55], v, .006)
+print('Green light and grip meter, rerun together, 1,000 draws a case')
+o = out('sim.py', 'normal', 'plasma 190', 'eyelet breaks 0.5-2.5 s, stray 60-120 pF', cwd='light-and-meter'); r = re.findall(r'(green|LOW) +(\d+)/1000 .*?10 s (\d+).*?FALSE (\d+)', o)
+for i, nm, v in ((0, 'no plasma, green by 10 s', 1000), (1, 'no plasma, LOW by 10 s', 995), (2, '190 nA of plasma current, green by 10 s', 994)): check(nm, int(r[i][2]), v, 5)
+check('eyelet breaks during the drain, 60 to 120 pF left: wrong green or LOW', int(r[4][3]) + int(r[5][3]), 0, 0)
+print('Lander')
+for j, v in ((20, 2.3), (4, 11.5)): check(f'bare metal facing the Sun for the 46 microamp peak at {j} microamps per m2, m2 (the charge balance gives {"2.1" if j == 20 else "10.7"}), hand estimate', 46/j, v, .05)
 print('Hardware')
 o = out('heater_cap.py', cwd='thermal'); check('heaters, average, W', float(re.search(r'233 K: petals ([\d.]+)', o)[1]), 33, .5); check('warm-up from 55 K, h', float(re.search(r'233 K:.*?warm up.*?: ([\d.]+) h', o, re.S)[1]), 11, .5)
 for L, f, v in ((147, 1, 2.5), (147, .5, 1.3), (147, 1/3, .84)): check(f'mouth flashover margin, best published sample, dust factor {f:.2g}', 125*(L/30)**.5*f/110, v, .06)

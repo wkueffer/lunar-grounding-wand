@@ -61,7 +61,7 @@ def kernel():
 
 class G:
     static, edge_avg, pec_edges, nodes = cr.Geo.static, cr.Geo.edge_avg, cr.Geo.pec_edges, cr.Geo.nodes
-    def __init__(s, h, d, lined, arm, tip, bare=False, lin_sig=0.2):
+    def __init__(s, h, d, lined, arm, tip, bare=False, lin_sig=E_('FOAMSIG', 0.2)):   # foam conductivity, S/m
         sc = {0.5: 1.0, 0.35: 0.8, 0.25: 0.65, 0.18: 0.55, 0.125: 0.45}[round(h * 1e3, 3)]
         zt = d + HB; z1 = zt + .37; z2 = zt + 1.1; c = z2 + WA; e = c - E_('GAP',4)*1e-3; Z = zt + L
         zm = c - E_('DEPTH',.42); zl = zm + E_('FOAM0',.09)
@@ -70,15 +70,16 @@ class G:
             near = np.minimum(h + 0.2 * sc * np.maximum(0, x - 0.010), 0.004 * sc)
             out = np.minimum(0.004 * sc + 0.1 * np.maximum(0, x - 0.08), 0.05 * sc)
             out = np.minimum(out, 0.008 * sc + 0.1 * np.abs(x - RB))
-            return np.where(x < 0.08, near, out)
-        rb = [0, A] + ([.019] if E_('HAND',0) else []) + [.03, .05, CR - .0191, CR, CR + .004, RB, 1.8+E_("WX",0), 3.0+E_("WX",0)]
+            return np.minimum(np.where(x < 0.08, near, out), E_('OUTMAX', 1e3) * 1e-3)   # OUTMAX = largest cell, mm
+        off, th = E_('FOAMOFF', 0) * 1e-3, E_('FOAMTH', 19.1) * 1e-3      # foam held off the cup wall, foam thickness, mm
+        rb = ([CR - off, CR - off - th] if (off, th) != (0, .0191) else []) + [0, A] + ([.019] if E_('HAND',0) else []) + [.03, .05, CR - .0191, CR, CR + .004, RB, 1.8+E_("WX",0), 3.0+E_("WX",0)]
         fine = [(e, h, .15), (c, h, .15), (e - TL, h, .15), (z2, 2 * h, .15), (z1, 2 * h, .15), (zt, 2 * h, .15),
                 (zm, .002 * sc, .08), (zl, .002 * sc, .08), (Z, .004 * sc, .08), (d, .006 * sc, .1), (0, .008 * sc, .1), (zt + 1.0, 2 * h, .15)]
         def hz(x):
             v = np.full_like(x, .03 * sc)
             v = np.where((x > zt) & (x < Z), .006 * sc, v)
             for z0, h0, g in fine: v = np.minimum(v, h0 + g * np.abs(x - z0))
-            return v
+            return np.minimum(v, E_('OUTMAX', 1e3) * 1e-3)
         zbk = [0, d, zt, z1, z2, e - TL, e, c, zm, zl, zt + 1.0, Z] + ([zt + .97, zt + 1.08] if E_('HAND',0) else [])
         s.r = cr.graded(rb, hr); zbk=sorted(zbk+([c+max(E_('POSTN',0),E_('PADM',0))*1e-3] if max(E_('POSTN',0),E_('PADM',0)) else [])); s.z = cr.graded(zbk, hz)
         r, z = s.r, s.z
@@ -111,7 +112,7 @@ class G:
                 am_ = (R > .03) & (R < .05) & span(zt, zt + 1.0); metal |= am_; hot |= am_
                 if E_('HAND',0): hm = (R > .019) & (R < .05) & span(zt + .97, zt + 1.08); metal |= hm; hot |= hm; eps[hm] = EPS0; sig[hm] = 0   # gloved hand, 110 mm wide, closed on the 38 mm grip
             if lined:
-                lm = (R > CR - .0191) & (R < CR) & span(zl, Z); eps[lm] = 1.55 * EPS0; sig[lm] = lin_sig; gnd |= lm
+                lm = (R > CR - off - th) & (R < CR - off) & span(zl, Z); eps[lm] = E_('FOAMER', 1.55) * EPS0; sig[lm] = lin_sig; gnd |= lm
         s.metal, s.rod, s.lining = metal, hot, gnd
         xs = np.clip((R - 1.8-E_("WX",0)) / 1.2, 0, 1); s.sponge = 0.03 * xs ** 3
         s.epsc, s.sigc = eps, sig + s.sponge

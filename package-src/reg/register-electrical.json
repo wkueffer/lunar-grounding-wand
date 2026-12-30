@@ -754,5 +754,23 @@
   "reference": "R01",
   "status": "supported with a caveat",
   "attack": "With torn petals and active lights the margin is 0.2 W."
+ },
+ {
+  "where": "08 s4; 05 row 18; 11 R09",
+  "claim": "Foam is accepted only at 0.2 to 0.6 S/m with a permittivity of 2 or less; inside that range the declared spark stays at or under 0.24 mA into the palm",
+  "basis": "simulation",
+  "evidence": "09 sheet foam; supplement/code/results/foam; supplement/code/first-jolt/foam_table.py",
+  "reference": "R05",
+  "status": "supported with a caveat",
+  "attack": "A design choice from runs on one grid. A sample at 0.1 S/m gives 0.73 to 0.97 mA, and the maker states no tolerance."
+ },
+ {
+  "where": "08 s4",
+  "claim": "With no averaging the declared spark peaks at 2.6 to 3.8 mA into the palm, over 1 mA for about 1 ns in all, mostly 2 to 6 GHz",
+  "basis": "simulation",
+  "evidence": "supplement/code/results/instrument-readings.txt; supplement/code/first-jolt/instrument_reading.py",
+  "reference": "",
+  "status": "supported with a caveat",
+  "attack": "A judge who reads 1.0 mA as an instant peak would say the limit is broken. The grids are too coarse to settle a peak this short."
  }
 ]

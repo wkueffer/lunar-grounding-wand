@@ -1,0 +1,33 @@
+Part name,Part number,Manufacturer or source,Qty per system,Material (flight),Key size and tolerance,Assembly method,Status,Bench stand-in and note
+cup light: microcontroller,MSP430FR5969-SP,Texas Instruments,2,silicon in package,-55 to 105 C; 3.3 V,soldered,sourced,Datasheet opened. Space grade.
+cup light: sense amplifier,OPA189,Texas Instruments,2,silicon,"-40 to 125 C; offset 3 uV max; 0.1 uVpp; bias up to 10 nA over range (zeroed while idle)",soldered,sourced,Datasheet opened.
+cup light: converter ADC,ADS1220,Texas Instruments,2,silicon,-40 to 125 C; 24 bit; 175 samples/s,soldered,sourced,Datasheet opened.
+cup light: isolated converter for the 40 V step,TMA 2415D,Traco Power,4,plastic module,"24 V in, +/-15 V out, 1 W; two in series; 60 pF typ isolation; -40 to 85 C; 2.6 g",soldered,sourced,Datasheet opened. Commercial grade: at its cold limit at 233 K.
+cup light: isolated converter for analog rails,TMA 2405D,Traco Power,2,plastic module,"24 V in, +/-5 V, 1 W; -40 to 85 C",soldered,sourced,Datasheet opened.
+cup light: 40 V regulator and 24 V and 3.3 V supplies,TPS7A4001-EP,Texas Instruments,6,silicon,100 V in; 50 mA; -55 to 125 C,soldered,sourced,Datasheet opened.
+cup light: +/-2.5 V analog regulators,to select,to select,2,silicon,-40 C or lower,soldered,to select,
+cup light: pulse switch,AQY212EH,Panasonic,2,PhotoMOS,60 V; -40 to 85 C; off leakage 1 uA max,soldered,sourced,Series datasheet opened.
+cup light: sense resistor,"TNPW e3, 100 kilohm 0.1% (order code to build)",Vishay,2,thin film,100 kilohm +/-0.1%; 25 ppm/K; -55 to 175 C,soldered at the base board,sourced,Series datasheet opened.
+cup light: injection resistors,"TNPW e3, 200 kilohm (order code to build)",Vishay,4,thin film,two in parallel = 100 kilohm,soldered,sourced,Series datasheet opened.
+cup light: capacitor across the sense resistor,to select,to select,2,C0G or film,"100 nF, 25 V, -55 C",soldered,to select,Shunts converter noise at node M; not in the sim.
+cup light: clamp diodes,BAS416,Nexperia,4,silicon SOD323,"3 pA typ, 5 nA max at 75 V",soldered,sourced,Datasheet opened. No ambient range stated in it.
+cup light: flash pickup photodiode,to select,to select,2,silicon,-40 C or lower,beside the neon lamp; no wire to the path,to select,
+cup light: self-test and readback resistors,to select,to select,6,thick film,200 megohm and divider,soldered,to select,
+cup light: two series switches per light and tone line,to select,to select,12,silicon,-40 C or lower,soldered,to select,"One switch from a pin, one from an AC-coupled heartbeat."
+cup light: amber LED,HLMP-1450,Broadcom,2,LED,-55 to 100 C,in the lamp box face,sourced,Datasheet opened.
+cup light: green LED,WP710A10ZGC,Kingbright,2,LED InGaN,-40 to 85 C,in the lamp box face,sourced,Datasheet opened. At its cold limit at 233 K.
+cup light: board and passives,LGC-210 (existing),to select,2,G-10CR,100 x 60; about 40 g populated (estimate),screwed in the lamp box,to design,
+grip meter: microcontroller,MSP430FR5969-SP,Texas Instruments,4,silicon in package,-55 to 105 C; ADC12,soldered,sourced,Datasheet opened.
+grip meter: amplifier,OPA2333A-EP (OPA2333AMDREP),Texas Instruments,4,silicon,-55 to 125 C; 17 uA; bias +/-200 pA,soldered,sourced,Datasheet opened.
+grip meter: check switch,CD4053B,Texas Instruments,4,silicon,20 V max; -55 to 125 C,soldered,sourced,Datasheet opened.
+grip meter: regulator,TPS7A4001-EP,Texas Instruments,4,silicon,-55 to 125 C,soldered,sourced,Datasheet opened.
+grip meter: cells,LS 14250,Saft,8,Li-SOCl2,"3.6 V, 1.2 Ah at 20 C, about 0.65 Ah at -40 C; -60 to 85 C; MLB pack 16.8 dia x 28.6, 15 g; two per grip",welded leads; potted,sourced,"MLB datasheet opened; bare cell sheet not opened. 7.2 V, doubled to 14.4 V for the check."
+grip meter: doubler capacitors and diodes,to select,to select,16,ceramic and silicon,-55 C; 14.4 V; 2 capacitors and 2 diodes per grip,soldered,to select,
+grip meter: sense resistor,"TNPW e3, 100 kilohm 0.1% (order code to build)",Vishay,4,thin film,"one, with the diode pair across it",soldered,sourced,"Series datasheet opened. One part, not two in parallel: a lost parallel part would double the measured charge."
+grip meter: level shifter and check-voltage divider,to select,to select,4,small-signal transistor and resistors,3 V logic to the CD4053B at 14.4 V; -55 C,soldered,to select,The CD4053B needs 11 V for a high input at a 15 V supply.
+grip meter: clamp diodes,BAS416,Nexperia,16,silicon SOD323,4 per grip,soldered,sourced,Datasheet opened.
+grip meter: AC-coupled drive for the green LED,to select,to select,4,passives,-55 C,soldered,to select,A stuck controller pin then leaves LOW dark.
+grip meter: red and amber LEDs,HLMP-1350 and HLMP-1450,Broadcom,8,LED,-55 to 100 C,rear face of the cartridge,sourced,Datasheet opened.
+grip meter: green LED,WP710A10ZGC,Kingbright,4,LED InGaN,-40 to 85 C,rear face,sourced,Datasheet opened.
+grip meter: heater and sensor,to select,to select,4,film heater,about 0.1 to 0.2 W; holds 233 K,bonded round the cells,to select,Not designed.
+grip meter: cartridge,made to drawing,to select,4,"thin aluminum can, potted in silicone, low-emissivity wrap","21 dia metal or less x about 100; rounded ends; about 80 g (estimate)",behind the hand inside the grip,to design,The lead ends at its rear face.

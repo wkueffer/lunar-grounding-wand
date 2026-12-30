@@ -11,11 +11,15 @@
   "attack": "Over the suit is a charge rate on a cylinder, not fabric current. The palm of the glove gets more, up to 0.24 mA."
  },
  "concept:22": {
-  "attack": "No lander charge balance was solved. The area comes from R04 table values of 4 to 20 microamps per square meter."
+  "attack": "Not checked against any real lander. The model takes the lander at +100 V as given: it cannot produce it.",
+  "claim": "To hold its potential the lander needs 2 to 11 square meters of bare metal facing the Sun; with a tenth the drain takes 7 to 8 s, in full shade the lander swings 16 to 33 kV negative",
+  "evidence": "09 sheet charge balance; supplement/code/results/charge-balance.txt",
+  "basis": "calculation",
+  "status": "supported with a caveat"
  },
  "concept:46": {
   "claim": "Green light means suit under about 500 V, 1,000 V with a fault or drift, 1,500 V with both",
-  "attack": "The circuit that decides this is not designed."
+  "attack": "The circuit that decides this is simulated, not built."
  },
  "concept:62": {
   "attack": "Exposure time says nothing about adhesion, as the text admits."
@@ -43,7 +47,7 @@
   "attack": "Assumes the lamp strikes at once in the cold and dark."
  },
  "operations:26": {
-  "attack": "With a failed part and drift together it is up to 1,500 V, and the circuit is not designed."
+  "attack": "With a failed part and drift together it is up to 1,500 V, and the circuit is simulated, not built."
  },
  "operations:43": {
   "attack": "Clips not designed. Draw and stow untried.",
@@ -102,7 +106,9 @@
   "attack": "The two-failure rows are 09 sheet green light, last two rows. Circuit model only."
  },
  "electrical:55": {
-  "attack": "Circuit model only, see 09 sheet green light. The 2 square meter collecting area is assumed."
+  "attack": "Circuit model only, see 09 sheet green light. The 2 square meter collecting area is assumed.",
+  "claim": "70 nA of plasma current: green by 3.8 s, at 290 V or less",
+  "evidence": "09 sheet green light"
  },
  "electrical:73": {
   "claim": "Without the foam the first jolt is 1.8 to 5.1 mA over the suit at 0.3 ns and 5.0 to 19 mA at 0.17 ns",
@@ -115,7 +121,8 @@
   "evidence": "supplement/references.md R16 and R17; supplement/code/reproduce.py, crew time, average"
  },
  "operations:47": {
-  "status": "not shown"
+  "status": "not shown",
+  "attack": "Checks one wand at one cup. The backups are never tried. Check circuit simulated, not built."
  },
  "operations:67": {
   "claim": "Base board gas tube fires if the lamp circuit is open or part of the path is bridged.",
@@ -188,9 +195,9 @@
   "attack": "Assumes the same spark speed at every voltage."
  },
  "electrical:19": {
-  "claim": "If a measured spark is over the limit, try a longer tip still: going from 160 to 200 mm took the palm current from 0.28 and 0.29 mA down to 0.16 and 0.19 at 0.3 ns",
-  "evidence": "09 sheet hand and spark law; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
-  "attack": "One grid in each program, and nothing longer than 200 mm was run. More charge then lands on the post, which is already over its rating at contact. Not designed.",
+  "claim": "If a measured spark is over the limit, use foam of 0.3 to 0.4 S/m first: it cuts the palm current 1.6 to 3 times for sparks of 0.085 to 0.3 ns. Then a longer tip",
+  "evidence": "09 sheet foam; supplement/code/results/foam; supplement/code/first-jolt/foam_table.py",
+  "attack": "One grid in each program. No foam has been measured, and no stock grade is shown to have that conductivity with a permittivity of 2 or less.",
   "where": "08 s4 table, s9; 09 sheet first jolt; 10",
   "status": "supported with a caveat"
  },
@@ -279,9 +286,9 @@
   "where": "09 sheet first jolt"
  },
  "jolt:41": {
-  "claim": "If a measured spark is over the limit, try a longer tip still: going from 160 to 200 mm took the palm current from 0.28 and 0.29 mA down to 0.16 and 0.19 at 0.3 ns",
-  "evidence": "09 sheet hand and spark law; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
-  "attack": "One grid in each program, and nothing longer than 200 mm was run. More charge then lands on the post, which is already over its rating at contact. Not designed.",
+  "claim": "If a measured spark is over the limit, use foam of 0.3 to 0.4 S/m first: it cuts the palm current 1.6 to 3 times for sparks of 0.085 to 0.3 ns. Then a longer tip",
+  "evidence": "09 sheet foam; supplement/code/results/foam; supplement/code/first-jolt/foam_table.py",
+  "attack": "One grid in each program. No foam has been measured, and no stock grade is shown to have that conductivity with a permittivity of 2 or less.",
   "where": "08 s4 table, s9; 09 sheet first jolt; 10 test 1",
   "status": "supported with a caveat"
  },
@@ -322,9 +329,9 @@
   "where": "11 R16; 09 faults row 18; 08 s4"
  },
  "risk:33": {
-  "claim": "Pass: under 1.0 mA over the suit and into the palm, 1 ns average; fail: try a longer tip",
-  "evidence": "09 sheet hand and spark law; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
-  "attack": "A 200 mm tip is already used, and nothing longer was run. No stated way to measure current over the suit."
+  "claim": "Pass: under 1.0 mA over the suit and into the palm, 1 ns average; fail: foam of 0.3 to 0.4 S/m, then a longer tip",
+  "evidence": "09 sheet foam; supplement/code/results/foam; supplement/code/first-jolt/foam_table.py",
+  "attack": "No stated way to measure current over the suit."
  },
  "concept:59": {
   "attack": "None of the listed parts has been tested cold. Lead bend at 55 K is a real stopper.",
@@ -519,9 +526,9 @@
   "evidence": "supplement/code/results/rod-and-post-voltage.txt; 09-electrical-data.xlsx sheet wand and post voltage row 13"
  },
  "risk:67": {
-  "claim": "If a measured spark is over the limit, try a longer tip still: going from 160 to 200 mm took the palm current from 0.28 and 0.29 mA down to 0.16 and 0.19 at 0.3 ns",
-  "evidence": "09 sheet hand and spark law; supplement/code/results/spark-law; supplement/code/first-jolt/law_table.py",
-  "attack": "One grid in each program, and nothing longer than 200 mm was run. More charge then lands on the post, which is already over its rating at contact. Not designed.",
+  "claim": "If a measured spark is over the limit, use foam of 0.3 to 0.4 S/m first: it cuts the palm current 1.6 to 3 times for sparks of 0.085 to 0.3 ns. Then a longer tip",
+  "evidence": "09 sheet foam; supplement/code/results/foam; supplement/code/first-jolt/foam_table.py",
+  "attack": "One grid in each program. No foam has been measured, and no stock grade is shown to have that conductivity with a permittivity of 2 or less.",
   "status": "supported with a caveat"
  },
  "electrical:20": {
@@ -597,7 +604,7 @@
  "concept:42": {
   "claim": "Not green by ten: other wand, other cup. Still not green: treat the suit as charged and stay",
   "evidence": "06 When something fails; supplement/code/results/crew-rule.txt",
-  "attack": "A drained crew can be held outside if the light fails. The meter in the grip is there for that, and is not designed."
+  "attack": "A drained crew can be held outside if the light fails. The meter in the grip is there for that. It is designed on paper and simulated, not built."
  },
  "concept:43": {
   "claim": "If both tries fail, treat the suit as charged, touch no metal and call; a backup table is read out over the radio",
@@ -605,8 +612,8 @@
  },
  "concept:47": {
   "claim": "A 40 V test pulse and current rule give a trustworthy green light and tone, backed up by a voltmeter in the grip",
-  "evidence": "05 rows 45 and 63; 08 s5; supplement/code/results/meter-backup.txt",
-  "attack": "Neither circuit is designed. The pulse current of 17 nA is smaller than plasma currents, and a plain meter would read zero on a broken path."
+  "evidence": "05 rows 45 and 63; 08 s5; supplement/code/results/light-and-meter.txt; supplement/code/results/meter-backup.txt",
+  "attack": "Both circuits are simulated together, not built. A break that leaves over 120 pF on the loose end fools both at once."
  },
  "concept:50": {
   "evidence": "05 row 64; 08 s5"
@@ -689,12 +696,12 @@
  "operations:17": {
   "claim": "None of 30 single faults and none of 408 pairs ends in a charged climb; 16 of 3,328 triples do.",
   "evidence": "supplement/code/circuit/meter_backup.py; supplement/code/results/meter-backup.txt",
-  "attack": "Our own model of our own rule. It holds only if the light and the meter share no parts, and neither circuit is designed. How people behave is not modeled."
+  "attack": "Our own model of our own rule. It holds only if the light and the meter share no parts, and both circuits are simulated, not built. How people behave is not modeled."
  },
  "risk:55": {
   "claim": "In a program, none of 30 single faults and none of 408 pairs ends in a charged climb; 16 of 3,328 triples do",
   "evidence": "supplement/code/results/meter-backup.txt; supplement/code/circuit/meter_backup.py",
-  "attack": "Holds only if light and meter share no parts. Without a meter the same rule gives 6 bad pairs and 123 bad triples. Neither circuit is designed."
+  "attack": "Holds only if light and meter share no parts and a broken end holds under 120 pF: above that one break fools both. Without a meter the same rule gives 6 bad pairs and 123 bad triples. Circuits simulated, not built."
  },
  "operations:19": {
   "evidence": "05 row 54",
@@ -707,7 +714,8 @@
  },
  "operations:24": {
   "evidence": "04 sheet 9; 05 row 45",
-  "where": "06 sees; 04 s9; 05 row 45"
+  "where": "06 sees; 04 s9; 05 row 45",
+  "attack": "The light circuit is simulated, not built."
  },
  "operations:27": {
   "evidence": "04 sheet 9; 05 row 45"
@@ -727,12 +735,12 @@
   "where": "06 Staying connected; 04 s10; 05 row 64"
  },
  "operations:36": {
-  "attack": "With the light amber the meter in the grip has to settle it, and it is not designed."
+  "attack": "With the light amber the meter in the grip has to settle it, and it is simulated, not built."
  },
  "operations:37": {
   "claim": "If the light never comes but the meter fell from HIGH to LOW during a push, the suit is drained: climb.",
-  "evidence": "06 failure table; supplement/code/results/meter-backup.txt",
-  "attack": "Rests on a meter that is not designed and must test its own path."
+  "evidence": "06 failure table; supplement/code/results/light-and-meter.txt",
+  "attack": "Rests on a meter that is simulated, not built. It tests its own path, and is fooled if a break leaves over 120 pF on the loose end."
  },
  "operations:39": {
   "claim": "A meter that is LOW from the start, or says NO PATH, proves nothing: swap wands and cups.",
@@ -752,7 +760,8 @@
   "evidence": "05 rows 21 and 22; 04 sheet 4"
  },
  "operations:53": {
-  "evidence": "05 row 45"
+  "evidence": "05 row 45",
+  "attack": "The draw is an estimate for a circuit that is not built."
  },
  "operations:55": {
   "claim": "Models give 9.2 kg, allowances 5.5 kg."
@@ -783,10 +792,11 @@
  "risk:39": {
   "claim": "With no lander power, push a wand into each cup, hold for ten and read the meter",
   "evidence": "06 failure table; 11-risk-matrix.xlsx R07",
-  "attack": "Rests on the grip meter, which is not designed. Without it a drained crew stays outside."
+  "attack": "Rests on the grip meter, which is simulated, not built. Without it a drained crew stays outside."
  },
  "risk:40": {
-  "attack": "Lamp go-out voltage and dark start are not in the maker data. The grip meter is meant to settle it."
+  "attack": "Lamp go-out voltage and dark start are not in the maker data. The grip meter is meant to settle it.",
+  "evidence": "09 sheet cases row 23 (3.3 kV, 2.4 to 5.5)"
  },
  "concept:34": {
   "evidence": "supplement/code/results/surface-margins.txt; 09 sheet wand and post voltage row 15"
@@ -802,5 +812,121 @@
  },
  "risk:43": {
   "evidence": "supplement/code/results/heaters.txt; 09-electrical-data.xlsx sheet heaters; 05-bill-of-materials.xlsx item 27-27 (4 x 20 W + 2 x 8 W = 96 W)"
+ },
+ "concept:21": {
+  "claim": "In shade, plasma holds a seated suit of 2 square meters at up to 97 V in the average solar wind wake, 130 V in the lobes, 210 V in the average plasma sheet and 420 V in the worst; up to 1,550 V at 12 square meters",
+  "evidence": "09 sheet charge balance; supplement/code/results/charge-balance.txt",
+  "attack": "Collecting area is assumed, and the lander is set at 0 to +100 V. Charge on insulating fabric is not in the model.",
+  "basis": "calculation",
+  "status": "supported with a caveat"
+ },
+ "concept:41": {
+  "evidence": "supplement/code/results/drain.txt; 09 sheet cases rows 2-13; 09 sheet charge balance",
+  "attack": "Slowest modeled fault is 18.6 s. In shade, all but the thinnest plasma can hold the suit above 100 V. It also needs about 1 square meter or more of sunlit bare metal on the lander."
+ },
+ "concept:48": {
+  "attack": "At 12 square meters of suit the worst plasma sheet would do that and hold a drained crew."
+ },
+ "electrical:22": {
+  "claim": "Fabric that charges by itself is not in the plasma model",
+  "evidence": "08 s5; supplement/code/charge-balance/README.md",
+  "attack": "Charge there is not drained by the wand at all."
+ },
+ "electrical:24": {
+  "claim": "Plasma settles a shaded suit where electrons and ions balance, for NASA design environments, 2 and 12 square meters",
+  "evidence": "supplement/code/charge-balance/model.py; supplement/code/results/charge-balance.txt",
+  "attack": "Two ways of collecting electrons are run and the higher is quoted. The check against ground potentials agrees within 2.5 times in the lobes, sheet and wake, and not at the terminator.",
+  "basis": "calculation",
+  "status": "supported with a caveat"
+ },
+ "electrical:26": {
+  "claim": "The lander must shed the drained charge: 2.1 square meters of bare metal facing the Sun at 20 uA/m2, 11 at 4",
+  "evidence": "09 sheet charge balance; supplement/code/results/charge-balance.txt",
+  "attack": "Not checked for any lander. In the risk matrix as R23.",
+  "basis": "calculation",
+  "status": "supported with a caveat"
+ },
+ "electrical:52": {
+  "claim": "Average solar wind wake: a 2 square meter suit settles under 100 V, a 12 square meter one at up to 165 V",
+  "evidence": "09 sheet charge balance; supplement/code/results/charge-balance.txt",
+  "attack": "With the lander at +100 V it can take up to 13 s to reach 100 V, not 4.",
+  "basis": "calculation",
+  "status": "supported with a caveat"
+ },
+ "electrical:53": {
+  "claim": "Plasma can keep a shaded suit from reaching 100 V: up to 130 V in the lobes, 210 V in the average plasma sheet",
+  "evidence": "09 sheet charge balance; supplement/code/results/charge-balance.txt",
+  "attack": "The contest names 100 V as the example target. A sunlit suit ends near the plasma, about 100 V from a lander at +100 V.",
+  "basis": "calculation",
+  "status": "supported with a caveat"
+ },
+ "electrical:56": {
+  "claim": "137 and 155 nA of plasma current: green by 4.2 and 4.3 s, at 425 and 460 V or less",
+  "evidence": "09 sheet green light; supplement/code/results/plasma-and-lamp.txt",
+  "attack": "At 12 square meters of suit in the worst plasma sheet, green never comes."
+ },
+ "electrical:57": {
+  "claim": "Worst plasma sheet with the path drifted to 5.5 gigaohm: settles at up to 820 V, green by 7.7 s",
+  "evidence": "09 sheet charge balance; supplement/code/results/charge-balance.txt; 09 sheet green light",
+  "attack": "Two square meters only.",
+  "basis": "calculation",
+  "status": "supported with a caveat"
+ },
+ "electrical:58": {
+  "claim": "Green needs the path current under 200 nA, about 560 V, so in stronger plasma it never comes",
+  "evidence": "supplement/code/results/plasma-and-lamp.txt; 09 sheet cases row 22"
+ },
+ "electrical:60": {
+  "claim": "Rail needs a glove palm of 100,000 to 40 million ohm; plasma then leaves up to 35 V in the average wake and 93 V in the worst sheet; a grab draws 0.18 mA",
+  "evidence": "supplement/code/results/charge-balance.txt; 110 kV / 0.6e9 = 0.18 mA",
+  "attack": "Two square meters of suit. At 12 the worst sheet leaves about 500 V. Depends on a suit property we do not control and a rail cover not yet designed."
+ },
+ "operations:3": {
+  "claim": "In shade, plasma can hold the suit at up to 420 V (2 square meters of suit)",
+  "evidence": "09 sheet charge balance; supplement/code/results/charge-balance.txt",
+  "attack": "Up to 1,550 V at 12 square meters, and 820 V at 2 with a drifted path."
+ },
+ "operations:4": {
+  "claim": "Discharge meets 30 s: 4 s with no plasma, up to 13 s in average wake plasma, 18.6 s in the slowest fault modeled",
+  "evidence": "supplement/code/results/drain.txt; supplement/code/results/charge-balance.txt",
+  "attack": "In stronger plasma a shaded suit may never reach 100 V. The fault cases leave plasma out."
+ },
+ "operations:33": {
+  "claim": "A hand on the rail keeps the suit under 35 V in average wake plasma and 93 V in the strongest plasma sheet",
+  "evidence": "supplement/code/results/charge-balance.txt",
+  "attack": "Needs the glove path. Two square meters of suit assumed."
+ },
+ "operations:35": {
+  "claim": "With an insulating glove a shaded suit climbs back to 0.6 kV in average plasma, 10 kV in the worst",
+  "evidence": "09 sheet charge balance; supplement/code/results/charge-balance.txt",
+  "attack": "Shows the rail claim fails without a glove the suit does not yet have. The worst sheet passes 500 V in under a second."
+ },
+ "risk:11": {
+  "claim": "Insulating glove: a shaded suit recharges to 0.6 kV in average plasma and up to 10 kV in the worst within 30 s, no backup",
+  "evidence": "09 sheet charge balance; supplement/code/results/charge-balance.txt",
+  "attack": "Assumes nothing leaks. The glove is a requirement on a suit the entrant does not control."
+ },
+ "risk:45": {
+  "claim": "In shade, plasma holds a seated suit at up to 97 V (average wake) to 420 V (worst sheet) at 2 square meters, 1,550 V at 12",
+  "evidence": "09 sheet charge balance; supplement/code/results/charge-balance.txt",
+  "attack": "The 100 V figure is not met in most shaded plasma."
+ },
+ "risk:46": {
+  "claim": "Rail covers hold the suit under 35 V in average wake plasma and 93 V in the worst sheet; 107 V at cover and glove upper limits"
+ },
+ "risk:52": {
+  "attack": "Holds without strong plasma, or in sunlight against a lander near the plasma potential. In shade most plasma can hold the suit above 100 V."
+ },
+ "electrical:15": {
+  "attack": "The light circuit is simulated, not built. Rests on a circuit model and assumed plasma area."
+ },
+ "electrical:16": {
+  "attack": "Circuit simulated, not built. A suit under about 150 pF would not turn it green."
+ },
+ "operations:25": {
+  "attack": "6 to 8 s on a drifted path. No suit audio link is defined. Circuit simulated, not built."
+ },
+ "risk:49": {
+  "attack": "The light circuit is simulated, not built."
  }
 }

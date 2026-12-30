@@ -96,7 +96,7 @@ Green comes at 3.6 to 4.3 s, and 7.7 s in the worst drifted case, so ten covers 
 
 ### The voltmeter: in the grip, with its own contact check
 
-The meter shows HIGH (over 1.1 kV) or LOW and the kilovolts, or NO PATH. It has two jobs: it stops a climb on a green light that is wrong, and it stands in for a light that never comes. Random draws: every part fails with a chance between 1 in 10,000 and 1 in 100 per walk, and up to 20 percent of false greens also fool a meter in the same box. Those chances are guesses, so compare the rows with each other and do not quote the figures alone (`meter_backup.py`).
+The meter shows HIGH, LOW or NO PATH. It shows no kilovolts: on a drifted path they would read up to 2.3 times low. It has two jobs: it stops a climb on a green light that is wrong, and it stands in for a light that never comes. Random draws: every part fails with a chance between 1 in 10,000 and 1 in 100 per walk, and up to 20 percent of false greens also fool a meter in the same box. Those chances are guesses, so compare the rows with each other and do not quote the figures alone (`meter_backup.py`).
 
 | Where the meter is | Climbs while charged, 1, 2 and 3 faults | Climbs while charged, per million walks | Held outside, per million walks | Single faults that still hold someone outside |
 |---|---|---|---|---|
@@ -112,7 +112,7 @@ The meter shows HIGH (over 1.1 kV) or LOW and the kilovolts, or NO PATH. It has 
 - **The grip beats the cup** because it shares nothing with the light, runs on its own battery, works at both cups and when the lander is dark, and can be checked indoors before every walk.
 - **With the meter in the grip, a battery in each lamp box adds nothing.** Without a meter, it halves the number held outside.
 - A field sensor is the only kind that sees an open path without touching. It also sees charge on the suit's cloth, so it holds drained people outside.
-- Not designed: the meter, its cold rating on the backpack, and what it does to the first pulse at the grip.
+- Designed on paper since 2026-12-30 (`package-src/code/light-and-meter/`). Not yet known: its cold rating on the backpack, and what it does to the first pulse at the grip.
 - **One contact check is not enough, for the light or the meter.** In the bench model of the Van de Graaff light box, a single check gave a false green in 14 of 60 broken-path runs. Two in a row gave none in 200.
 
 **Backup, read out over the radio during that call. The crew does not memorize it.**
@@ -157,7 +157,7 @@ Every combination of faults **without the meter**, suit returning at 110 kV (`cr
 
 The price is more people told to wait. The single faults that still strand someone are an open connection at the hip eyelet, no lander power, and plasma over 200 nA. A battery in each box removes the second, and the meter in the grip removes the second and third.
 
-**Better than the nine rows, but not zero.** The zeros on the published list follow from two things: nobody climbs without green, and that list has no false green after the push. So the whole rule rests on the green light. All six pairs that still go wrong are a false green together with a broken path. Green needs two separate circuits to agree (low current, and a contact check), and neither is designed. How people behave under stress is not modeled.
+**Better than the nine rows, but not zero.** The zeros on the published list follow from two things: nobody climbs without green, and that list has no false green after the push. So the whole rule rests on the green light. All six pairs that still go wrong are a false green together with a broken path. Green needs two separate checks to agree (low current, and a contact check). They are simulated, not built (section 4). How people behave under stress is not modeled.
 
 ## 3. The time
 
@@ -181,3 +181,48 @@ Each range is two shapes of curve through the same low, likely and high figures 
 **So: if the 30 s covers everything from first grip to stowed, this design does not meet it.** It does if the clock runs from the mark to the wand being out of the cup, and on the Moon only about half the time. The slit saves 3 to 4 s and is the only hardware change left. The rest is a question for the organizers: when does the clock start and stop?
 
 **A failed first try does not fit in 30 s.** The second try takes 45 to 54 s by itself. Its discharge is still 4 s.
+
+## 4. Corrections, 2026-12-30
+
+No size and no crew step changes. Five statements do.
+
+**1. The foam now has limits: 0.2 to 0.6 S/m, with a permittivity of 2 or less.** A sample outside them is rejected. Current into the palm for the declared case with only the foam changed, one grid in each program (`foam_table.py`):
+
+| Foam, S/m (permittivity 1.55) | 0.05 | 0.1 | 0.2 (design) | 0.3 | 0.4 | 0.6 | 1.0 |
+|---|---|---|---|---|---|---|---|
+| 0.3 ns spark, B / A, mA | 2.4 / not run | 0.97 / 0.73 | 0.24 / 0.16 | 0.09 / 0.06 | 0.08 / 0.09 | 0.16 / 0.20 | 0.40 / 0.52 |
+| 0.17 ns spark, B, mA | not run | 2.3 | 0.56 | 0.26 | 0.25 | 0.55 | 1.3 |
+| 0.085 ns spark, B, mA | not run | not run | 1.8 | 1.1 | 1.1 | 1.4 | 3.1 |
+
+The best foam is stronger than ours, 0.3 to 0.4 S/m, but a permittivity of 3 undoes the gain. So by the maker's older plots the heavier stock grades (LS-20, LS-22) are worse than LS-18 with a 0.17 ns spark: 1.8 mA. If a vacuum shot reads over 1.0 mA, foam of 0.3 to 0.4 S/m is now the first change, before a longer tip.
+
+**The maker's two data sheets disagree about LS-20.** The 2002 plots put it near 0.23 S/m with a permittivity of 3, outside our limits. The printed table in the newer sheet, worked back at 3 GHz, puts it at 0.37 S/m and 1.5, which would beat LS-18. The working is in `package-src/code/first-jolt/foam_maker.py`. It is our reading of two printed columns, and it is not safe: the same sum gives LS-22 a permittivity below zero, which is impossible.
+
+| Foam at 3 GHz, by the printed table | S/m | Permittivity | Palm, 0.3 ns, mA | Palm, 0.17 ns | Palm, 0.085 ns |
+|---|---|---|---|---|---|
+| LS-18 | 0.26 | 1.41 | 0.15 | 0.38 | not run |
+| LS-20 | 0.37 | 1.50 | 0.08 | 0.23 | 1.09 |
+
+Program B, 0.5 mm grid. The declared figures keep the plots' LS-18, which is the worse of the two readings. Only a measured sheet settles it, so ask for samples of both grades.
+
+A thin, strong sheet is no substitute. A 3.2 mm layer of LS-24 (about 2.3 S/m, permittivity 7.9) gives 4.9 mA lying on the cup wall and 0.9 held 16 mm off it. The home radio test looks for that difference.
+
+**An option, not adopted: squeeze the same foam.** Press a 1 inch LS-18 sheet into the 3/4 inch space and its density rises by a third. If conductivity follows density, that gives about 0.27 S/m at a permittivity of about 1.73. The wand, the cup and the crew steps stay as they are; the cup gains a thin plastic sleeve that holds the foam. Into the palm, same grids in both columns (`results/foam/squeezed/`):
+
+| Spark | Program, grids | LS-18 as designed, mA | Squeezed, mA |
+|---|---|---|---|
+| 0.3 ns | B, 0.5 to 0.18 mm | 0.19 to 0.24 | 0.09 to 0.11 |
+| 0.3 ns | A, 0.25 and 0.18 | 0.12 to 0.16 | 0.05 to 0.06 |
+| 0.17 ns | B, 0.5 to 0.18 mm | 0.46 to 0.56 | 0.25 to 0.29 |
+| 0.17 ns | A, 0.25 and 0.18 | 0.32 to 0.49 | 0.23 to 0.29 |
+| 0.085 ns | B, 0.5 mm | 1.83 | 1.41, still over the limit |
+
+Nobody has measured what squeezing does to this foam. The radio test in the home tests is set up to show it. The sleeve is not in the field models.
+
+**2. The peak with no averaging is stated: 2.6 to 3.8 mA into the palm.** It is over 1 mA for about 1 ns in all (`results/instrument-readings.txt`). The 1 ns average is unchanged at 0.24.
+
+**3. Plasma figures are lower for a 2 square meter suit and now cover 12.** The old ones held the plasma current constant. A suit that goes negative repels electrons, so the current falls. In shade: under 100 V in average solar wind wake, up to 130 V in the lobes, 210 V in the average plasma sheet and 420 V in the worst; at 12 square meters up to 165, 180, 360 and 1,550 V. "19 s in wake plasma" becomes up to 13 s. "4 to 23 kV back in 30 s" with an insulating glove becomes 0.6 kV in average plasma and 10 kV in the worst (`results/charge-balance.txt`).
+
+**4. A new risk, R23: the lander may not be able to shed the drained charge.** It needs 2.1 square meters of bare metal facing the Sun at 20 microamps per square meter, or 11 at 4. With a tenth of that the drain takes 7 to 8 s, with a hundredth over 30 s. In full shade the drain still takes 3 to 4 s, but suit and lander are both left 16 to 33 kV from their surroundings, a danger to anyone not joined to them.
+
+**5. The green light and the voltmeter in the grip are designed on paper and simulated together, not built** (`package-src/code/light-and-meter/`). With a sound path and up to 190 nA of plasma current, green came by ten seconds in at least 99 percent of 1,000 draws a case (half of them by 4.1 to 5.9 s). The meter is slower: LOW by ten seconds in 99.5 percent with no plasma, 94 at 155 nA, 77 on a drifted path. From about 170 to 200 nA the light can be green while the meter still says HIGH: the rule is not to climb. Neither was wrong in any break or early lift if what stayed on the wand held under 120 pF. **At 150 pF or more a break fools both together, in more than nine draws in ten.** A broken-off lead stays under that by formula. A tear in the suit's own conducting layer might not. A suit under 150 pF seldom gets a green light.
