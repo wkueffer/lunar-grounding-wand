@@ -5,7 +5,7 @@ Everything the entry needs is in its main files. This folder lets a reader check
 | File | What it is |
 |---|---|
 | `evidence-register.xlsx` | Each main claim, how we know it, where the evidence is, and its weak point |
-| `references.md` | 34 sources: what each one says, where, and what it does not show |
+| `references.md` | 35 sources: what each one says, where, and what it does not show |
 | `bench-test-log.xlsx` | Test steps with pass limits. **Blank: nothing has been tested** |
 | `code/` | The calculations, with saved results in `code/results/` |
 
