@@ -2,6 +2,22 @@
 
 The newest version is what `submission/` holds and what [centradiant.space/lunar/grounding](https://centradiant.space/lunar/grounding) shows. The entry closes January 15, 2027, and may change until then.
 
+## 2026-12-31, revision 5, second correction
+
+No size, no part and no crew step changes. A line by line check of the entry against its own programs and sources found statements that were wrong, too strong or incomplete.
+
+- **The declared 0.24 mA is now called over the 0.2 mA target everywhere, as well as under the 1.0 mA limit.**
+- **What a 2 GHz instrument would read is now stated: 1.3 to 2.3 mA into the palm, over the limit.** A test standard for equipment (IEC 61000-4-2) asks for at least that bandwidth. The declared figure is still the 1 ns average.
+- **The fault claim now carries both of its conditions wherever it appears:** the light and the meter share no parts, and a break leaves under 120 pF on the wand. Past 150 pF, such as a torn suit conductor, both can read safe on a charged suit.
+- The last blink of the lamp is a range, 2 to 3 s after contact with roughly 0.4 to 1.4 kV left, not one figure.
+- With the rail in hand, 93 V in the strongest plasma sheet is for 2 square meters of suit. At 12 it is about 500 V, and the green light may never come.
+- The electrical page now says that a green light and a meter reading LOW both come by ten seconds in 69 to 99 percent of tries, depending on plasma and drift, that suits under about 150 pF rarely get it, and that interference with the electronics is not analyzed.
+- The insulator sources are described as they are: a conditioned sample and a slow test. A scratch halved the voltage that acrylic held.
+- The first risk now quotes both of its figures: 2.5 mA for a fast spark, 8.6 for one that is also wide.
+- The solid model in the entry was one step old: its tip ended 1 mm short of the drawings. It is exported again. The physical page says which parts are not modeled.
+- Parts list and drawings: latch forces with the pad, the petal material, the guide's length, and notes that the lamp box circuit is not built and that the voltmeter is not drawn.
+- `instrument_reading.py` prints the 2 GHz reading.
+
 ## 2026-12-30, revision 5, corrected
 
 No size and no crew step changes. We found errors in our own text and one property that decides the result. [`rev5-spec.md`](rev5-spec.md) section 4 has the tables.

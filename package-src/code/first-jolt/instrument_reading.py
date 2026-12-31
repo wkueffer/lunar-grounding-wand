@@ -11,5 +11,5 @@ for f in sys.argv[1:]:
     gauss = lambda fc: np.abs(gaussian_filter1d(x, .1325/fc/dt)).max()
     X = np.abs(np.fft.rfft(x, 1 << 17))**2; fr = np.fft.rfftfreq(1 << 17, dt)/1e9; c = np.cumsum(X)/X.sum()
     print(f"{os.path.basename(f)[:-4]}: no averaging {np.abs(x).max():.2f} | 0.3 ns average {box(.3e-9):.2f} | 1 ns average {box(1e-9):.3f} | 1 GHz Gaussian {gauss(1e9):.2f} | "
-          f"350 MHz single pole {pole(.35e9):.2f}, Gaussian {gauss(.35e9):.3f} | time over 1 mA {(np.abs(x) > 1).sum()*dt*1e9:.2f} ns | largest charge moved {np.abs(q).max():.2f} pC | "
+          f"2 GHz single pole {pole(2e9):.2f}, Gaussian {gauss(2e9):.2f} | 350 MHz single pole {pole(.35e9):.2f}, Gaussian {gauss(.35e9):.3f} | time over 1 mA {(np.abs(x) > 1).sum()*dt*1e9:.2f} ns | largest charge moved {np.abs(q).max():.2f} pC | "
           f"energy 5 to 95 percent from {fr[np.searchsorted(c, .05)]:.1f} to {fr[np.searchsorted(c, .95)]:.1f} GHz")

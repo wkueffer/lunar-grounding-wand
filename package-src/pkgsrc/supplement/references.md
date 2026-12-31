@@ -119,6 +119,11 @@ What each source says, where to find it, and what it does not show. No copies ar
 - Says: Startle is defined as current just enough to make a muscle contract without intent. The limits follow IEC TR 60479-5, Table 1.
 - Does not show: Anything about short pulses, or an averaging window.
 
+**R35. IEC 61000-4-2:2008, Electromagnetic compatibility, electrostatic discharge immunity test.** https://www.itu.int/en/ITU-D/Technology/Documents/Events2016/CI_Training_ARB_Tunis_April16/Session8/IEC_61000-4-2_2008.pdf
+- Used for: What a 2 GHz instrument would read of the first pulse. Where: PDF pages 38 and 53. Read: pages used.
+- Says: Asks for an oscilloscope of at least 2 GHz to check the current of a contact discharge.
+- Does not show: Any limit for a person. It tests equipment, not suits.
+
 **R33. Hennings, Frahm, Petrini, Andersen, Arendt-Nielsen and Morch, Membrane properties in small cutaneous nerve fibers in humans, Muscle and Nerve 55(2), 195 to 201, 2017.** https://doi.org/10.1002/mus.25234
 - Used for: Reason for averaging the first pulse. Where: Accepted copy, PDF pages 3, 9 and 11. Read: full text.
 - Says: Large skin nerve fibers have a time constant of 0.58 ms. The charge needed to excite a nerve grows in a straight line with pulse length (Weiss law), so for very short pulses it is nearly constant.
