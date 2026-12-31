@@ -207,7 +207,7 @@ s.txt(344, 188, 'GRIP, 1 off: tube 38.1 OD x 31.75 ID x 200.\nGUARD DISC, 1 off:
 s.at(44, 66, .5, G_-60); s.sec(g['rod'], 'g10'); s.cl(G_-75, 0); s.dh(G_-60, -TIP_L, 24, 8, f'{EXPOSED+60-TIP_L:g} rod tube'); s.dh(G_, -TIP_L, -28, -8, f'{EXPOSED-TIP_L:g} ahead of the grip'); s.dh(G_-60, G_, -28, -8, '60'); s.dv(-W_OD/2, W_OD/2, G_-75, G_-60, '15.875')
 s.txt(44, 49, 'ROD TUBE, 1 off, 15.875 OD x 12.7 ID. Break both ends, no burrs.')
 # ================= 8 clip sleeve and lead
-s = Sheet('Clip sleeve and lead', 'sleeve G-10CR; lead silicone insulated, carbon core', '1:1, 1:4', notes=('Lead: rear of the grip to the suit clip is 1100, clip sleeve included. The lead cannot enter the 15.875 sleeve bore, so it ends at the sleeve.', 'The voltmeter LGC-220 is not drawn. It sits in the grip behind the hand, so the lead must then end behind it, about 40 inside the grip.'))
+s = Sheet('Clip sleeve and lead', 'sleeve G-10CR; lead silicone insulated, carbon core', '1:1, 1:4', notes=('Lead: rear of the grip to the suit clip is 1100, clip sleeve included. The lead cannot enter the 15.875 sleeve bore, so it ends at the sleeve.', 'The voltmeter LGC-220 is not drawn.'))
 s.at(46, 205, 1.0); s.sec(g['sleeve0'], 'g10')
 for i in range(N_CLIP): s.rect(16.6+i*RES_L, -RES_H/2, 16.6+(i+1)*RES_L, RES_H/2, 'res')
 s.cl(-10, 360); s.dh(0, 350, -30, -10, '350'); s.dh(16.6, 16.6+6*RES_L, 24, 5, '316.8: six resistors, 52.8 each'); s.dv(-CLIP_SOD/2, CLIP_SOD/2, -14, 0, '19.05'); s.dv(-CLIP_SID/2, CLIP_SID/2, 362, 350, '15.875', right=True)
